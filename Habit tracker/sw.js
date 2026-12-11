@@ -2,7 +2,7 @@
    The page (index.html) is fetched network-first so updates arrive on the next
    open; everything else is served from cache. Your data never passes through
    here: it lives in this device's localStorage. Bump VERSION after an update. */
-const VERSION = 'stoa-v4';
+const VERSION = 'stoa-v5';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
@@ -22,7 +22,9 @@ self.addEventListener('fetch', e => {
 
   // The app page: network first, cached copy when offline
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req)
+    // cache: 'no-store' skips the browser's HTTP cache (GitHub Pages caches pages ~10 min)
+    e.respondWith(fetch(req.url, { cache: 'no-store', credentials: 'same-origin' })
+      .then(res => { if (!res.ok) throw new Error('bad'); return res; })
       .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put('./index.html', copy)); return res; })
       .catch(() => caches.match('./index.html').then(r => r || caches.match('./'))));
     return;

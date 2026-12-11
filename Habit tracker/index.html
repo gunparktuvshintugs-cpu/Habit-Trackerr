@@ -861,6 +861,126 @@ body.ein-on main{padding-bottom:110px}
   .bk-c .btn{height:40px;font-size:12px}
 }
 
+/* Philosophy: mastery & reference system */
+.pm-compass{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.pm-step{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px;border-radius:12px;background:var(--raise);border:1px solid var(--line);transition:var(--tx)}
+.pm-step.cur{border-color:rgba(255,255,255,.28)}
+.pm-step.done{background:rgba(255,255,255,.04)}
+.pm-step .go{all:unset;cursor:pointer;display:flex;flex-direction:column;gap:3px}
+.pm-step .go small{font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--dim)}
+.pm-step .go b{font-size:12.5px;line-height:1.35;color:#fff;font-weight:600}
+.pm-step .go:focus-visible{outline:1px solid #fff;outline-offset:4px;border-radius:4px}
+.pm-chk{position:absolute;top:9px;right:9px;width:18px;height:18px;border-radius:50%;border:1px solid var(--line2);background:transparent;color:#0D0E12;font-size:11px;line-height:16px;text-align:center;cursor:pointer;padding:0}
+.pm-step.done .pm-chk{background:#fff;border-color:#fff}
+.pm-step.lock{opacity:.45}
+.pm-bar{height:2px;border-radius:2px;background:var(--line);margin-top:12px;overflow:hidden}
+.pm-bar i{display:block;height:100%;background:#fff;transition:width .3s var(--ease)}
+.pm-p{font-size:14px;line-height:1.7;color:var(--text);margin:0 0 10px}
+.pm-p b{color:#fff;font-weight:600}
+.pm-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.pm-col h4{margin:0 0 4px;font-size:15px;color:#fff;font-weight:600}
+.pm-col>p{margin:0 0 12px;font-size:12.5px;color:var(--silver);line-height:1.55}
+.pm-reg{padding:12px 0;border-top:1px solid var(--line)}
+.pm-reg>b{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;color:var(--dim);text-transform:uppercase;margin-bottom:8px}
+.pm-reg ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.pm-reg li{font-size:13px;line-height:1.5;color:var(--silver)}
+.pm-reg li strong{color:#fff;font-weight:600}
+.pm-reg li em{font-style:normal;font-size:11px;color:var(--dim);margin-left:4px}
+.pm-line{padding:14px;border-radius:14px;background:var(--raise);border:1px solid var(--line);margin-bottom:10px}
+.pm-line h4{margin:0 0 2px;font-size:14px;color:#fff;font-weight:600}
+.pm-line>p{margin:0 0 12px;font-size:12.5px;color:var(--silver);line-height:1.55}
+.pm-chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.pm-node{padding:7px 10px;border-radius:10px;border:1px solid var(--line2);background:#0D0E12;font-size:12.5px;color:#fff;line-height:1.3}
+.pm-node small{display:block;font-size:10.5px;color:var(--dim)}
+.pm-arr{font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--silver);text-transform:uppercase;white-space:nowrap}
+.pm-arr.r{color:#F87171}.pm-arr.i{color:var(--dim)}
+.pm-why{margin-top:12px;padding-top:10px;border-top:1px dashed var(--line2);font-size:13px;line-height:1.6;color:var(--text)}
+.pm-legend{display:flex;gap:14px;flex-wrap:wrap;font-size:11.5px;color:var(--silver);margin-bottom:12px}
+.pm-br{border-radius:14px;background:var(--raise);border:1px solid var(--line);margin-bottom:8px;overflow:hidden}
+.pm-br>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;gap:12px;align-items:baseline;padding:13px 14px}
+.pm-br>button:focus-visible{outline:1px solid #fff}
+.pm-br .n{font-size:11px;color:var(--dim);font-variant-numeric:tabular-nums;min-width:18px}
+.pm-br .t{flex:1;min-width:0}
+.pm-br .t b{display:block;font-size:14px;color:#fff;font-weight:600}
+.pm-br .t span{font-size:12.5px;color:var(--silver)}
+.pm-br .x{font-size:14px;color:var(--dim);transition:transform .2s}
+.pm-br.open .x{transform:rotate(45deg)}
+.pm-bd{display:none;padding:0 14px 14px 44px}
+.pm-br.open .pm-bd{display:block}
+.pm-k{font-size:10px;font-weight:700;letter-spacing:.14em;color:var(--dim);text-transform:uppercase;margin:12px 0 6px}
+.pm-bd ul{margin:0;padding-left:16px;font-size:13.5px;line-height:1.65;color:var(--text)}
+.pm-chips{display:flex;flex-wrap:wrap;gap:6px}
+.pm-chips span{font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line2);color:var(--silver)}
+.pm-lxbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pm-lxbar .seg{flex-wrap:wrap}
+.pm-q{flex:1;min-width:200px;background:var(--raise);border:1px solid var(--line);border-radius:10px;color:var(--text);padding:8px 12px;font-size:13px}
+.pm-q:focus{outline:none;border-color:var(--line2)}
+.pm-lxg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.pm-lx{padding:14px;border-radius:14px;background:var(--raise);border:1px solid var(--line);display:flex;flex-direction:column;gap:8px}
+.pm-lx[hidden],.pm-lxsec[hidden]{display:none}
+.pm-lxh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.pm-lxh b{font-size:14.5px;color:#fff;font-weight:600}
+.pm-lxh .ph{font-size:10.5px;color:var(--silver);border:1px solid var(--line2);border-radius:999px;padding:2px 8px}
+.pm-lx p{margin:0;font-size:13.5px;line-height:1.65;color:var(--text)}
+.pm-lit{font-size:12px;color:var(--silver);font-style:italic}
+.pm-lxk{font-size:12.5px;color:var(--silver);line-height:1.55}.pm-lxk b{color:#fff;font-weight:600}
+.pm-mast{display:flex;gap:4px;margin-top:auto;padding-top:4px}
+.pm-mast button{flex:1;font-size:11px;padding:5px 6px;border-radius:8px;border:1px solid var(--line);background:transparent;color:var(--dim);cursor:pointer;transition:var(--tx)}
+.pm-mast button:hover{color:#fff}
+.pm-mast button.on.u{color:#fff;border-color:var(--line2)}
+.pm-mast button.on.s{color:#0D0E12;background:#A1A1AA;border-color:#A1A1AA}
+.pm-mast button.on.i{color:#0D0E12;background:#fff;border-color:#fff}
+.pm-callout{padding:14px 16px;border-radius:12px;border-left:2px solid #fff;background:rgba(255,255,255,.035);font-size:13.5px;line-height:1.7;color:var(--text);margin-bottom:12px}
+.pm-callout b{color:#fff}
+.pm-who{display:flex;flex-wrap:wrap;gap:6px}
+.pm-who button{font-size:12.5px;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--silver);cursor:pointer;transition:var(--tx)}
+.pm-who button:hover{color:#fff;border-color:var(--line2)}
+.pm-who button.on{background:#fff;color:#0D0E12;border-color:#fff}
+.pm-who i{font-style:normal}
+.pm-blist{margin:0;padding-left:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 20px}
+.pm-blist li{font-size:13.5px;line-height:1.45;color:var(--text)}
+.pm-blist li b{font-weight:600;color:#fff;font-style:italic}.pm-blist li span{display:block;font-size:11.5px;color:var(--dim)}
+.pm-road{display:flex;flex-direction:column;gap:8px}
+.pm-rs{display:flex;gap:12px;padding:12px;border-radius:12px;background:var(--raise);border:1px solid var(--line)}
+.pm-rn{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line2);display:grid;place-items:center;font-size:12px;color:#fff}
+.pm-rs:first-child .pm-rn{background:#fff;color:#0D0E12;border-color:#fff}
+.pm-rs small{display:block;font-size:9.5px;font-weight:700;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+.pm-rs b{display:block;font-size:14px;color:#fff;font-weight:600;margin:2px 0}
+.pm-rs p{margin:0;font-size:13px;line-height:1.6;color:var(--silver)}
+.pm-qt{margin:0 0 16px}
+.pm-qt blockquote{margin:0;padding-left:16px;border-left:2px solid rgba(255,255,255,.25);font-family:ui-serif,Georgia,serif;font-size:16.5px;line-height:1.7;color:#ECECEE}
+.pm-qt figcaption{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:8px 0 0 18px;font-size:12px;color:var(--silver);font-style:italic}
+.pm-qt figcaption .btn{font-style:normal}
+.pm-note{width:100%;min-height:180px;resize:vertical;background:var(--raise);color:var(--text);border:1px solid var(--line);border-radius:12px;padding:14px;font-family:ui-serif,Georgia,serif;font-size:14.5px;line-height:1.7}
+.pm-note:focus{outline:none;border-color:var(--line2)}
+.pm-tl{all:unset;cursor:pointer;color:inherit;font:inherit;border-bottom:1px dotted rgba(255,255,255,.35);transition:var(--tx)}
+.pm-tl:hover,.pm-tl:focus-visible{color:#fff;border-bottom-color:#fff;border-bottom-style:solid}
+.pm-dbg{position:fixed;inset:0;background:rgba(0,0,0,.55);opacity:0;pointer-events:none;transition:opacity .25s var(--ease);z-index:900}
+.pm-dbg.open{opacity:1;pointer-events:auto}
+.pm-drawer{position:fixed;top:0;right:0;bottom:0;width:min(580px,100%);background:#0D0E12;border-left:1px solid var(--line2);box-shadow:-30px 0 60px rgba(0,0,0,.5);transform:translateX(102%);transition:transform .32s var(--ease);z-index:901;overflow-y:auto;overscroll-behavior:contain;outline:none}
+.pm-drawer.open{transform:none}
+.pm-dh{position:sticky;top:0;z-index:2;display:flex;gap:14px;align-items:center;padding:18px 20px;background:rgba(13,14,18,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.pm-dht{flex:1;min-width:0}
+.pm-dht h3{margin:0;font-family:ui-serif,Georgia,serif;font-size:23px;font-weight:500;color:#fff}
+.pm-dd{font-size:11.5px;color:var(--silver);margin:3px 0 6px}
+.pm-cat{font-size:9.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 8px;border-radius:999px;border:1px solid var(--line2);color:var(--silver)}
+.pm-dbody{padding:4px 20px 40px}
+.pm-wl{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:9px}
+.pm-wl li{font-size:13.5px;line-height:1.45;color:var(--text)}
+.pm-wl b{color:#fff;font-weight:600;font-style:italic}.pm-wl .dt{font-size:11.5px;color:var(--dim)}.pm-wl .sc{display:block;font-size:12.5px;color:var(--silver)}
+.pm-pt{flex:none;display:block}
+.pm-dir{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.pm-tc{position:relative;display:flex;gap:12px;align-items:center;text-align:left;padding:12px;border-radius:14px;background:var(--raise);border:1px solid var(--line);color:inherit;cursor:pointer;transition:var(--tx)}
+.pm-tc[hidden]{display:none}
+.pm-tc:hover{border-color:rgba(255,255,255,.22);transform:translateY(-1px)}
+.pm-tc b{display:block;font-size:14px;color:#fff;font-weight:600}
+.pm-tc small{display:block;font-size:11.5px;color:var(--silver);margin-top:2px}
+.pm-tc em{display:inline-block;font-style:normal;font-size:9.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:5px}
+.pm-hasn{position:absolute;top:10px;right:10px;width:6px;height:6px;border-radius:50%;background:#fff}
+@media (prefers-reduced-motion:reduce){.pm-drawer,.pm-dbg{transition:none}}@media (max-width:900px){.pm-lxg,.pm-blist{grid-template-columns:minmax(0,1fr)}}
+
+@media (max-width:900px){.pm-compass{grid-template-columns:minmax(0,1fr)}.pm-cols{grid-template-columns:minmax(0,1fr)}.pm-bd{padding-left:14px}}
+
 /* Media / Watchlist: earned-leisure gate, shelves, chapter badges, storycraft lock */
 .md-bar{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
 .md-bar .seg{max-width:100%;overflow-x:auto;scrollbar-width:none}
@@ -1266,6 +1386,7 @@ button,a,input,select,label{-webkit-tap-highlight-color:transparent;touch-action
       <button class="nav" data-act="nav" data-view="hobbies"><i data-ic="palette"></i>Hobbies &amp; Skills<span class="cnt" id="navHob"></span></button>
       <button class="nav" data-act="nav" data-view="books"><i data-ic="book"></i>Books<span class="cnt" id="navRead"></span></button>
       <button class="nav" data-act="nav" data-view="media"><i data-ic="film"></i>Media<span class="cnt" id="navMedia"></span></button>
+      <button class="nav" data-act="nav" data-view="philo"><i data-ic="sparkle"></i>Philosophy<span class="cnt" id="navPhilo"></span></button>
       <button class="nav" data-act="nav" data-view="fuel"><i data-ic="leaf"></i>Fuel &amp; Recovery<span class="cnt" id="navFuel"></span></button>
     </nav>
     <div class="side-foot">
@@ -1610,6 +1731,13 @@ button,a,input,select,label{-webkit-tap-highlight-color:transparent;touch-action
           </form>
         </div>
       </div>
+    </section>
+
+    <!-- ============ PHILOSOPHY ============ -->
+    <section class="view" id="view-philo">
+      <div class="vh"><div><h2>Philosophy</h2><p>Primary-source archive: verbatim texts, citations, terminology, marginalia.</p></div>
+        <div class="row" style="gap:8px"><span id="phSum"></span></div></div>
+      <div id="phBody"></div>
     </section>
 
     <!-- ============ FUEL ============ -->
@@ -4714,6 +4842,560 @@ function openMediaEdit(id) {
     </div><div class="row" style="justify-content:flex-end"><button type="button" class="btn ghost" data-act="modal-close">Cancel</button><button class="btn white" type="submit">Save</button></div></form>`, 'mdedit', 'wide');
 }
 
+/* ---------- Philosophy: mastery & reference system (isolated state: stoa_phil_v3) ---------- */
+const PM_KEY = 'stoa_phil_v3';
+const PM_TABS = [['trad', 'Traditions & Bloodlines', true], ['branch', 'The 10 Branches', true], ['lex', 'Lexicon & -isms', true], ['books', 'Books & Quotes', true]];
+const PM = (() => {
+  let s = {};
+  try { s = JSON.parse(localStorage.getItem(PM_KEY) || '{}') || {}; } catch (e) { s = {}; }
+  const o = v => (v && typeof v === 'object' && !Array.isArray(v)) ? v : {};
+  return { tab: PM_TABS.some(t => t[0] === s.tab && t[2]) ? s.tab : 'trad', done: o(s.done), open: typeof s.open === 'string' ? s.open : '', lexF: ['all', 'ism', 'con', 'psy'].includes(s.lexF) ? s.lexF : 'all', mast: o(s.mast), dirC: ['all', 'classical', 'literary', 'depth'].includes(s.dirC) ? s.dirC : 'all', th: '' };
+})();
+function pmSave() { try { localStorage.setItem(PM_KEY, JSON.stringify(PM)); } catch (e) {} }
+
+const PM_STEPS = [
+  { id: 's1', t: 'Why Philosophy Began', tab: 'trad', a: 'pm-why' },
+  { id: 's2', t: 'West vs. East & Teacher-Student Lineages', tab: 'trad', a: 'pm-lines' },
+  { id: 's3', t: 'The 10 Branches of Philosophy', tab: 'branch', a: 'pm-branches' },
+  { id: 's4', t: 'Core Terms & -isms', tab: 'lex', a: 'pm-lex' },
+  { id: 's5', t: 'Primary Books & Quotes', tab: 'books', a: 'pm-books' }
+];
+
+const PM_WHY = [
+  ['Before philosophy, there was myth.', 'For most of history, people explained the world with stories. Lightning was a god’s anger and plague was punishment. The stories worked socially, but you could not question them. You believed the priest or you were an outsider.'],
+  ['Around 600 BCE, something changed in three places at once.', 'In Greek trading cities, Indian forest schools and warring Chinese states, people began to ask for reasons instead of stories. The historian Karl Jaspers called this stretch (roughly 800–200 BCE) the Axial Age.'],
+  ['Why then?', 'Cities grew rich enough for some people to have free time. Writing spread, so arguments could be recorded and attacked. Trade showed people that other cultures had different gods, which made "our" story look like one option among many. War and collapsing kingdoms broke trust in old authorities.'],
+  ['The real invention was a method, not an answer.', 'Thales guessed that everything is water. He was wrong, but he gave a natural explanation that anyone could argue with. That habit of giving reasons, testing them and letting others push back is philosophy. Science, law and mathematics all grew out of it.']
+];
+
+const PM_WEST = [
+  { r: 'Ancient Greece · c. 600–300 BCE', p: [
+    ['Thales', 'first to explain nature without gods'], ['Heraclitus', 'everything flows; reality is change'], ['Parmenides', 'change is an illusion; being is one'], ['Pythagoras', 'reality is built on number'],
+    ['Socrates', 'questioning as a way of life'], ['Plato', 'the world of perfect Forms'], ['Aristotle', 'logic, biology, ethics; the great systematizer'],
+    ['Diogenes', 'Cynic: live by nature, mock convention'], ['Epicurus', 'calm pleasure, freedom from fear'], ['Zeno of Citium', 'founded Stoicism in the Painted Porch (Stoa)']] },
+  { r: 'Rome · c. 100 BCE – 200 CE', p: [
+    ['Lucretius', 'Epicurean atomism in verse'], ['Cicero', 'brought Greek philosophy into Latin'], ['Seneca', 'Stoic letters on time, anger, death'], ['Epictetus', 'former slave; control only what is yours'], ['Marcus Aurelius', 'Stoic emperor; private notebooks']] },
+  { r: 'Modern Europe · 1600–1950', p: [
+    ['Descartes', 'doubt everything; "I think, therefore I am"'], ['Spinoza', 'God and nature are one substance'], ['Locke', 'the mind starts as a blank slate'], ['Hume', 'reason is the slave of the passions'], ['Kant', 'the mind shapes how we experience reality'],
+    ['Hegel', 'history moves through contradiction'], ['Kierkegaard', 'the individual before God; anxiety'], ['Marx', 'economics drives history'], ['Nietzsche', 'the death of God; create your own values'], ['Wittgenstein', 'philosophy as untangling language'], ['Sartre & Camus', 'existence, freedom, the absurd']] }
+];
+const PM_EAST = [
+  { r: 'Ancient China · c. 550–200 BCE (and later)', p: [
+    ['Confucius', 'virtue, ritual and family order'], ['Laozi', 'the Dao; act without forcing'], ['Mozi', 'universal care; against waste and war'], ['Mencius', 'human nature is good'], ['Zhuangzi', 'freedom, relativity, playful Daoism'],
+    ['Xunzi', 'human nature is bad; education corrects it'], ['Han Feizi', 'Legalism: strict laws, strong state'], ['Zhu Xi (1130–1200)', 'Neo-Confucian synthesis'], ['Wang Yangming (1472–1529)', 'unity of knowing and acting']] },
+  { r: 'Ancient India · c. 800 BCE – 800 CE', p: [
+    ['The Upanishads', 'the self (Atman) is ultimate reality (Brahman)'], ['The Buddha', 'suffering, craving and liberation'], ['Mahavira', 'Jainism: non-violence, many-sidedness'], ['Bhagavad Gita', 'duty without attachment to results'],
+    ['Nagarjuna', 'emptiness; the Middle Way'], ['Nyaya school', 'Indian logic and theory of knowledge'], ['Shankara', 'Advaita: non-dual reality']] },
+  { r: 'Islamic Golden Age · c. 800–1400 CE', p: [
+    ['al-Kindi', 'first major philosopher writing in Arabic'], ['al-Farabi', '"the Second Teacher" after Aristotle'], ['Ibn Sina (Avicenna)', 'essence vs existence; the Floating Man'], ['al-Ghazali', 'critique of the philosophers; Sufi certainty'],
+    ['Ibn Rushd (Averroes)', 'defended Aristotle and reason'], ['Ibn Khaldun', 'philosophy of history and society']] }
+];
+
+/* kinds: t = taught directly, i = influenced / built on, r = rebelled against */
+const PM_LINES = [
+  { t: 'The Milesians: the first chain', d: 'Three thinkers from Miletus, each correcting his teacher’s guess about what the world is made of.',
+    n: [['Thales', 'water'], 't', ['Anaximander', 'the boundless (apeiron)'], 't', ['Anaximenes', 'air']],
+    w: 'This is the first known case of a student openly correcting a teacher. Disagreeing with your master became the engine of Western thought.' },
+  { t: 'The Athenian line', d: 'The most important three-generation chain in Western philosophy.',
+    n: [['Socrates', 'asked, never wrote'], 't', ['Plato', 'founded the Academy'], 't', ['Aristotle', 'founded the Lyceum'], 't', ['Alexander', 'his royal pupil']],
+    w: 'Aristotle studied with Plato for twenty years, then rejected his central idea. Plato put true reality in a separate world of Forms, and Aristotle brought it back to the things in front of us. Raphael’s "School of Athens" paints exactly this: Plato points up, Aristotle points down.' },
+  { t: 'From Socrates to the Stoa', d: 'How Socrates’ toughness turned into Cynicism and then into Stoicism.',
+    n: [['Socrates', ''], 't', ['Antisthenes', 'early Cynic'], 'i', ['Diogenes', 'lived in a jar'], 't', ['Crates', 'gave away his wealth'], 't', ['Zeno of Citium', 'founded the Stoa'], 'i', ['Epictetus', ''], 'i', ['Marcus Aurelius', '']],
+    w: 'Zeno kept the Cynics’ inner discipline but dropped their shock tactics and added logic and physics. That is why this app is called STOA. Marcus never met Epictetus, but he learned from Epictetus’s Discourses.' },
+  { t: 'Rationalists vs Empiricists', d: 'The great early-modern argument over where knowledge comes from.',
+    n: [['Descartes', 'innate ideas'], 'r', ['Locke', 'blank slate'], 'i', ['Berkeley', 'only minds exist'], 'i', ['Hume', 'radical doubt'], 'r', ['Kant', 'synthesis']],
+    w: 'Kant said Hume "interrupted my dogmatic slumber". His answer joins both sides: knowledge begins with experience, but the mind supplies the structure (space, time, cause).' },
+  { t: 'Nietzsche’s rebellion', d: 'The rebel who attacked 2,000 years of Platonism.',
+    n: [['Plato', 'true world beyond this one'], 'i', ['Kant', 'things-in-themselves'], 'i', ['Schopenhauer', 'blind will; pessimism'], 'r', ['Nietzsche', 'say yes to life']],
+    w: 'Nietzsche began as Schopenhauer’s devoted reader, then turned his pessimism upside down. His target was Plato’s idea that the real world is somewhere else. He called Christianity "Platonism for the people" and argued that there is only this world, so we must make our values here.' },
+  { t: 'Hegel and his rebels', d: 'One system, two famous revolts.',
+    n: [['Kant', ''], 'i', ['Hegel', 'reason unfolding in history'], 'r', ['Marx', 'material conditions, not ideas'], 'r', ['Kierkegaard', 'the single individual']],
+    w: 'Marx kept Hegel’s dialectic but said he had "stood it on its head", grounding it in economics instead of Spirit. Kierkegaard rejected the whole system as forgetting the anxious individual who must choose, and that seed grew into existentialism. (Both rebelled against Hegel independently. This is not a chain from Marx to Kierkegaard.)' },
+  { t: 'The Confucian split', d: 'One master, two disciples who disagreed about human nature, and a student who became the enemy.',
+    n: [['Confucius', ''], 'i', ['Mencius', 'nature is good'], 'r', ['Xunzi', 'nature is bad'], 't', ['Han Feizi', 'Legalism']],
+    w: 'Xunzi was a Confucian but argued that goodness must be trained into us. His own students Han Feizi and Li Si took that to the extreme: if people are bad, rule them with harsh laws. Li Si became chancellor of the Qin, which burned Confucian books.' },
+  { t: 'India: from the Upanishads to emptiness', d: 'Each school builds on, or breaks with, the one before.',
+    n: [['Upanishads', 'eternal Self (Atman)'], 'r', ['The Buddha', 'no fixed self (anatta)'], 'i', ['Nagarjuna', 'emptiness (shunyata)'], 'r', ['Shankara', 'non-dual Self']],
+    w: 'The Buddha rejected the eternal Self of the Upanishads and the authority of the Vedas. Nagarjuna pushed his insight to "nothing has fixed essence". Shankara answered by restoring the Upanishadic Self in its strongest, non-dual form.' },
+  { t: 'Aristotle’s journey through Islam', d: 'How Greek philosophy was preserved, debated and sent back to Europe.',
+    n: [['Aristotle', ''], 'i', ['al-Farabi', '"Second Teacher"'], 'i', ['Ibn Sina', 'essence & existence'], 'r', ['al-Ghazali', 'Incoherence of the Philosophers'], 'r', ['Ibn Rushd', 'Incoherence of the Incoherence'], 'i', ['Aquinas', 'Latin West']],
+    w: 'al-Ghazali attacked the philosophers for claiming more than reason can prove. Ibn Rushd replied point by point, a debate carried out across a century in book titles. His commentaries on Aristotle reached Paris and shaped medieval European universities.' }
+];
+
+const PM_BRANCHES = [
+  { id: 'meta', t: 'Metaphysics', q: 'What is ultimately real?',
+    asks: ['Is reality made of matter, mind, or both?', 'Do we have free will, or is everything determined?', 'What makes you the same person over time?', 'Why is there something rather than nothing?'],
+    who: ['Parmenides', 'Plato', 'Aristotle', 'Spinoza', 'Leibniz', 'Heidegger', 'Nagarjuna', 'Shankara'],
+    rel: 'Every worldview, religious or scientific, rests on metaphysical assumptions. When you say "it’s just chemicals" or "everything happens for a reason", you are doing metaphysics, usually without checking.' },
+  { id: 'epi', t: 'Epistemology', q: 'What can we know, and how?',
+    asks: ['What is the difference between knowledge and a lucky true belief?', 'Do we learn through reason, through the senses, or both?', 'Can we ever be certain of anything?', 'When should you trust an expert?'],
+    who: ['Plato', 'Descartes', 'Locke', 'Hume', 'Kant', 'Nyaya school', 'Edmund Gettier'],
+    rel: 'Misinformation, conspiracy theories and AI-generated content are epistemology problems. Knowing how to weigh evidence is the core skill of a clear mind.' },
+  { id: 'eth', t: 'Ethics', q: 'How should we live, and what do we owe each other?',
+    asks: ['Is morality about consequences, duties or character?', 'Are moral truths universal or cultural?', 'What is a good life, as opposed to a pleasant one?', 'What do we owe animals, strangers and future generations?'],
+    who: ['Aristotle', 'Confucius', 'the Stoics', 'Kant', 'Bentham', 'Mill', 'the Buddha', 'Peter Singer'],
+    rel: 'Every decision about money, honesty, relationships or work is ethical. The three major theories (virtue, duty, consequences) give you three lenses to test a hard choice.' },
+  { id: 'log', t: 'Logic', q: 'What makes reasoning valid?',
+    asks: ['When does a conclusion really follow from its premises?', 'What are the common fallacies (straw man, ad hominem, false dilemma)?', 'Can logic itself be justified?', 'What are the limits of formal systems?'],
+    who: ['Aristotle', 'Chrysippus', 'Dignaga', 'Frege', 'Russell', 'Gödel'],
+    rel: 'Logic is the toolkit behind mathematics, computer science and good argument. Spotting a fallacy in an advert or a debate is applied logic.' },
+  { id: 'aes', t: 'Aesthetics', q: 'What is beauty, and what is art for?',
+    asks: ['Is beauty in the object or in the eye of the beholder?', 'What makes something art rather than an object?', 'Why do we enjoy tragedy and sad music?', 'Can taste be better or worse?'],
+    who: ['Plato', 'Aristotle (Poetics)', 'Kant', 'Hume', 'Schopenhauer', 'Nietzsche'],
+    rel: 'Design, music, film and fashion all carry aesthetic judgements. Training your eye means asking why something moves you, not just whether it does.' },
+  { id: 'phys', t: 'Philosophy of Physics', q: 'What do our best physical theories say reality is like?',
+    asks: ['Is time real, or does it only seem to flow?', 'What does quantum mechanics say about observation and reality?', 'Are space and time things, or relations between things?', 'Is the universe deterministic?'],
+    who: ['Zeno of Elea', 'Aristotle', 'Newton', 'Leibniz', 'Einstein', 'Bohr', 'Hugh Everett'],
+    rel: 'Physics tells you how to calculate; philosophy of physics asks what the equations mean. The Newton–Leibniz quarrel over absolute space is still alive in modern cosmology.' },
+  { id: 'bio', t: 'Philosophy of Biology', q: 'What is life, and how should we explain living things?',
+    asks: ['What is a species: a real kind or a useful label?', 'Do organisms have purposes, or only appear to?', 'What is the unit of selection: gene, organism or group?', 'Does evolution explain morality?'],
+    who: ['Aristotle', 'Darwin', 'Ernst Mayr', 'Richard Dawkins', 'Elliott Sober'],
+    rel: 'Debates over genetics, human nature and evolutionary psychology all rest on these questions. Knowing them protects you from "it’s in our genes" oversimplifications.' },
+  { id: 'mind', t: 'Philosophy of Mind & Consciousness', q: 'What is the mind, and how does it relate to the body?',
+    asks: ['Is the mind just the brain?', 'Why is there subjective experience at all (the "hard problem")?', 'Could a machine be conscious?', 'Do we have a self, or just a stream of experiences?'],
+    who: ['Descartes', 'the Buddha', 'Gilbert Ryle', 'Thomas Nagel', 'David Chalmers', 'Daniel Dennett'],
+    rel: 'AI, neuroscience, meditation and mental health all meet here. "What is it like to be a bat?" (Nagel, 1974) is still the sharpest entry point.' },
+  { id: 'pol', t: 'Social & Political Philosophy', q: 'What makes power legitimate, and what is a just society?',
+    asks: ['Why should anyone obey the state?', 'What is fair: equal outcomes, equal chances or free exchange?', 'Where do rights come from?', 'When is rebellion justified?'],
+    who: ['Plato', 'Confucius', 'Han Feizi', 'Hobbes', 'Locke', 'Rousseau', 'Marx', 'John Rawls', 'Ibn Khaldun'],
+    rel: 'Taxes, elections, protests and free-speech fights are applied political philosophy. Rawls’s "veil of ignorance" is a useful test for any rule: would you accept it if you did not know your place in society?' },
+  { id: 'lang', t: 'Philosophy of Language', q: 'How do words connect to the world?',
+    asks: ['What is meaning?', 'How can "the morning star" and "the evening star" differ in meaning yet name the same planet?', 'Are many philosophical problems just confusions of language?', 'Do words shape thought?'],
+    who: ['Confucius (rectification of names)', 'Bhartṛhari', 'Frege', 'Russell', 'Wittgenstein', 'J. L. Austin'],
+    rel: 'Propaganda, marketing and online arguments often turn on shifting meanings. Wittgenstein’s point that meaning is use helps you notice when a word is doing hidden work.' }
+];
+
+const PM_NK = 'stoa_phil_notes_v3';
+const PM_NOTES = (() => {
+  let n = null;
+  try { n = JSON.parse(localStorage.getItem(PM_NK) || 'null'); } catch (e) { n = null; }
+  if (n && typeof n === 'object' && !Array.isArray(n)) return n;
+  n = {};
+  try { /* one-time read-only import of the earlier archive's notes */
+    const old = JSON.parse(localStorage.getItem('stoa_phil_notes_v2') || '{}') || {};
+    const map = { plato: 'plato', aristotle: 'aristotle', marcus: 'marcus', laozi: 'laozi', confucius: 'confucius', descartes: 'descartes' };
+    if (old.notes) Object.keys(map).forEach(k => { if (typeof old.notes[k] === 'string' && old.notes[k].trim()) n[map[k]] = old.notes[k]; });
+  } catch (e) {}
+  return n;
+})();
+function pmNotesSave() { try { localStorage.setItem(PM_NK, JSON.stringify(PM_NOTES)); } catch (e) {} }
+
+const PM_LEXF = [['all', 'All'], ['ism', '-ism / -ist Schools'], ['con', 'Foundational Concepts & Terms'], ['psy', 'Psychology vs. Philosophy']];
+const PM_MAST = [['u', 'Unexplored'], ['s', 'Studying'], ['i', 'Internalized']];
+
+const PM_ISMS = [
+  { id: 'stoicism', t: 'Stoicism', br: 'Ethics', who: 'Zeno of Citium, Seneca, Epictetus, Marcus Aurelius',
+    d: 'Some things are up to you (your judgements, choices and actions) and everything else is not. Suffering comes from mistaking the second for the first. Virtue, meaning wisdom, courage, justice and self-control, is the only true good, and it is always within your power.' },
+  { id: 'nihilism', t: 'Nihilism', br: 'Ethics / Metaphysics', who: 'Ivan Turgenev (popularized the term), Friedrich Nietzsche (diagnosed it)',
+    d: 'Life has no objective meaning, purpose or intrinsic value, and moral claims have no real foundation. Nietzsche did not endorse it. He treated it as the crisis that follows the collapse of religious belief, a problem to overcome rather than a place to stay.' },
+  { id: 'existentialism', t: 'Existentialism', br: 'Ethics / Metaphysics', who: 'Søren Kierkegaard, Jean-Paul Sartre, Simone de Beauvoir, Martin Heidegger',
+    d: 'Existence precedes essence: you are not born with a fixed purpose; you create yourself through choices. That freedom is total, which is why it brings anxiety. Blaming nature, society or God for who you are is "bad faith".' },
+  { id: 'absurdism', t: 'Absurdism', br: 'Ethics / Metaphysics', who: 'Albert Camus',
+    d: 'The absurd is the clash between our hunger for meaning and a universe that stays silent. Camus rejects both suicide and blind faith as escapes. The answer is revolt: live fully and lucidly anyway, like Sisyphus pushing his rock. "One must imagine Sisyphus happy."' },
+  { id: 'rationalism', t: 'Rationalism', br: 'Epistemology', who: 'René Descartes, Baruch Spinoza, Gottfried Leibniz',
+    d: 'Reason, not the senses, is the primary source of knowledge. Some truths, such as those of mathematics, logic and the existence of the self, can be known by thinking alone, and some ideas are innate.' },
+  { id: 'empiricism', t: 'Empiricism', br: 'Epistemology', who: 'John Locke, George Berkeley, David Hume',
+    d: 'All knowledge comes from experience through the senses. The mind begins blank, and even our most abstract ideas are built from impressions. Taken to its limit (Hume), it shows that we never directly observe causation, only one event following another.' },
+  { id: 'determinism', t: 'Determinism', br: 'Metaphysics', who: 'Democritus, Baruch Spinoza, Pierre-Simon Laplace',
+    d: 'Every event, including every human choice, is the necessary result of prior causes. Given the full state of the universe at one moment, everything after it is fixed. The central question is whether this leaves any room for free will; "compatibilists" argue that it does.' },
+  { id: 'utilitarianism', t: 'Utilitarianism', br: 'Ethics', who: 'Jeremy Bentham, John Stuart Mill, Peter Singer',
+    d: 'The right action is the one that produces the greatest happiness for the greatest number. Only consequences matter, and everyone’s wellbeing counts equally. Its critics point out that it can seem to justify sacrificing individuals for the total.' },
+  { id: 'taoism', t: 'Taoism (Daoism)', br: 'Metaphysics / Ethics', who: 'Laozi, Zhuangzi',
+    d: 'Reality flows according to the Dao, a nameless Way that cannot be grasped by words or force. Wisdom means aligning with it through simplicity, humility and wu wei (effortless action). Softness overcomes hardness, like water wearing down stone.' },
+  { id: 'buddhism', t: 'Buddhism (as philosophy)', br: 'Ethics / Metaphysics / Mind', who: 'Siddhattha Gotama (the Buddha), Nagarjuna, Vasubandhu',
+    d: 'Life involves dukkha (unsatisfactoriness), caused by craving and by clinging to a self that is not fixed (anatta). Since everything is impermanent and interdependent, the cause can be removed. The Eightfold Path of ethics, meditation and wisdom leads to nibbana, the end of craving.' },
+  { id: 'cynicism', t: 'Cynicism', br: 'Ethics', who: 'Antisthenes, Diogenes of Sinope, Crates of Thebes',
+    d: 'Virtue is living according to nature, and almost everything society values (wealth, status, manners) is an obstacle. The Cynics lived in radical simplicity and used public shock to expose hypocrisy. The modern word "cynical" (distrusting motives) is only a distant echo of it.' },
+  { id: 'epicureanism', t: 'Epicureanism', br: 'Ethics / Physics', who: 'Epicurus, Lucretius',
+    d: 'The goal of life is pleasure, understood as ataraxia (calm of mind) and the absence of pain, not luxury. That requires simple needs, friendship, and freedom from the fear of gods and death. "Death is nothing to us": where death is, we are not.' }
+];
+
+const PM_CONCEPTS = [
+  { id: 'logos', t: 'Logos', o: 'λόγος (Greek)', lit: 'word, account, reason; from legein, "to gather, to speak"', w: 'For Heraclitus and the Stoics it is the rational order running through the universe, and your own reason is a piece of it. It is the root of "logic" and of every "-logy" (biology, psychology). Philosophy itself is the practice of giving a logos, a reasoned account.' },
+  { id: 'tabula', t: 'Tabula Rasa', o: 'Latin', lit: '"scraped tablet": a wax writing tablet smoothed clean', w: 'The idea, linked to Locke, that the mind starts empty and experience writes everything on it. It sits at the centre of the nature-versus-nurture debate and underpins the case for education and environment shaping who you become.' },
+  { id: 'wuwei', t: 'Wu Wei', o: '無為 wúwéi (Chinese)', lit: '"without action / without forcing"', w: 'Not laziness, but action that fits the situation so well it feels effortless: a master craftsman, an athlete in flow. It is the Daoist answer to striving and the reason over-control usually backfires.' },
+  { id: 'dharma', t: 'Dharma', o: 'धर्म (Sanskrit); Pāli dhamma', lit: '"that which holds or upholds"; from the root dhṛ', w: 'In Hinduism: cosmic order and your duty within it (the Bhagavad Gita’s central theme). In Buddhism: the Buddha’s teaching and the nature of things. It is one of the most important words in Eastern thought.' },
+  { id: 'apriori', t: 'A Priori vs. A Posteriori', o: 'Latin', lit: '"from what comes before" vs. "from what comes after"', w: 'A priori knowledge is known without experience ("all bachelors are unmarried", 2 + 2 = 4). A posteriori knowledge needs experience ("water boils at 100°C at sea level"). The distinction is central to Kant and to the rationalism-versus-empiricism debate.' },
+  { id: 'dialectic', t: 'Dialectics', o: 'διαλεκτική (Greek)', lit: '"the art of conversation"; from dialegesthai, "to discuss"', w: 'For Socrates and Plato: reaching truth through question and answer. For Hegel: ideas and history develop through contradiction and resolution. For Marx: class conflict drives social change. It is the habit of growing a view by colliding it with its opposite.' },
+  { id: 'solipsism', t: 'Solipsism', o: 'Latin', lit: 'solus "alone" + ipse "self": "only myself"', w: 'The view that only your own mind is certain to exist; everything else might be an illusion. Almost no one holds it, but it is hard to refute, and Descartes’ method of doubt runs straight into it.' },
+  { id: 'axiom', t: 'Axiom', o: 'ἀξίωμα (Greek)', lit: '"that which is thought worthy"; a self-evident starting point', w: 'A principle accepted without proof, from which everything else is derived (Euclid’s geometry). Every argument rests on some axioms, so finding the hidden ones in an argument, including your own, is one of the most useful skills philosophy teaches.' },
+  { id: 'amorfati', t: 'Amor Fati', o: 'Latin (used by Nietzsche)', lit: '"love of fate"', w: 'Not just accepting what happens, but loving it, including suffering, as necessary to who you are. Nietzsche called it his "formula for greatness". It echoes, but goes beyond, the Stoic acceptance of fate.' },
+  { id: 'cogito', t: 'Cogito, Ergo Sum', o: 'Latin (Descartes; French "je pense, donc je suis", 1637)', lit: '"I think, therefore I am"', w: 'After doubting everything, Descartes found one thing he could not doubt: the act of doubting proves a doubter exists. It became the starting point of modern philosophy and the model for building knowledge on a single certain foundation.' }
+];
+
+const PM_PSY = [
+  { t: 'Narcissist', f: 'Clinical / personality psychology', d: 'Narcissistic Personality Disorder is a diagnosis in the DSM-5 (grandiosity, need for admiration, lack of empathy). "Narcissism" as a trait is measured on scales such as the NPI. It describes how a person is, not a theory of what is true or good.', p: 'Closest philosophical cousin: ethical egoism, the normative claim that one ought to act in one’s own interest. That is an argument about value; narcissism is a pattern of personality.' },
+  { t: 'Introvert / Extrovert', f: 'Personality psychology', d: 'Popularized by Carl Jung (1921) and measured today in the Big Five trait model as extraversion. It describes where a person’s energy and attention tend to go. It is an empirical claim about temperament, testable with data.', p: 'Philosophy does not ask whether you are introverted. It asks, for example, what a good life is for any temperament (ethics) or what a "self" even is (philosophy of mind).' },
+  { t: 'Sociopath / Psychopath', f: 'Clinical psychology & psychiatry', d: 'Informal terms associated with Antisocial Personality Disorder (DSM-5) and the Psychopathy Checklist (Hare, PCL-R): persistent disregard for others, deceit, lack of remorse.', p: 'Philosophy enters only with questions about such people: are they morally responsible if they cannot feel empathy? That is philosophy of action and moral responsibility.' }
+];
+
+function pmLex() {
+  const F = PM.lexF;
+  const row = (id, txt, inner) => `<div class="pm-lx" data-s="${esc(txt.toLowerCase())}">${inner}</div>`;
+  let h = `<div class="card" id="pm-lex"><div class="ch"><div class="ct">Step 4 · The Lexicon</div><div class="cm">Schools of thought, the core vocabulary, and what is not philosophy.</div></div>
+    <div class="pm-lxbar"><div class="seg" role="tablist" aria-label="Lexicon filter">${PM_LEXF.map(([v, l]) => `<button type="button" data-act="pm-lexf" data-v="${v}" class="${F === v ? 'on' : ''}" aria-selected="${F === v}">${esc(l)}</button>`).join('')}</div>
+    <input id="pmLexQ" class="pm-q" type="search" placeholder="Search terms, thinkers, branches…" aria-label="Search lexicon"></div></div>`;
+  if (F === 'all' || F === 'ism') {
+    const nI = PM_ISMS.filter(x => PM.mast[x.id] === 'i').length;
+    h += `<div class="card pm-lxsec"><div class="ch"><div class="ct">-ism / -ist schools</div><div class="cm">${nI}/${PM_ISMS.length} internalized</div></div><div class="pm-lxg">` + PM_ISMS.map(x => {
+      const m = PM.mast[x.id] || 'u';
+      return row(x.id, [x.t, x.br, x.who, x.d].join(' '), `<div class="pm-lxh"><b>${esc(x.t)}</b><span class="ph">${esc(x.br)}</span></div><p>${pmLink(esc(x.d))}</p><div class="pm-lxk"><b>Key thinkers:</b> ${pmLink(esc(x.who))}</div>
+        <div class="pm-mast" role="group" aria-label="Mastery">${PM_MAST.map(([v, l]) => `<button type="button" data-act="pm-mast" data-id="${x.id}" data-v="${v}" class="${m === v ? 'on ' + v : ''}" aria-pressed="${m === v}">${l}</button>`).join('')}</div>`);
+    }).join('') + `</div></div>`;
+  }
+  if (F === 'all' || F === 'con') {
+    h += `<div class="card pm-lxsec"><div class="ch"><div class="ct">Foundational concepts & terms</div><div class="cm">Not schools; these are the tools every school uses</div></div><div class="pm-lxg">` + PM_CONCEPTS.map(x =>
+      row(x.id, [x.t, x.o, x.lit, x.w].join(' '), `<div class="pm-lxh"><b>${esc(x.t)}</b><span class="ph">${esc(x.o)}</span></div><div class="pm-lit">Literally: ${esc(x.lit)}</div><p>${pmLink(esc(x.w))}</p>`)).join('') + `</div></div>`;
+  }
+  if (F === 'all' || F === 'psy') {
+    h += `<div class="card pm-lxsec"><div class="ch"><div class="ct">Psychology vs. philosophy</div></div>
+      <div class="pm-callout"><b>Why the line matters.</b> Psychology is an empirical science: it describes and measures how minds and behaviour actually work, with experiments and diagnostic criteria. Philosophy asks conceptual and normative questions (what is true, what is good, what is a self) that data alone cannot settle. A word ending in "-ist" is not automatically a philosophy. "Narcissist" names a personality pattern; "egoist" names a position in ethics.</div>
+      <div class="pm-lxg">` + PM_PSY.map(x => row('psy', [x.t, x.f, x.d, x.p].join(' '), `<div class="pm-lxh"><b>${esc(x.t)}</b><span class="ph">${esc(x.f)}</span></div><p>${esc(x.d)}</p><div class="pm-lxk"><b>Where philosophy comes in:</b> ${esc(x.p)}</div>`)).join('') + `</div></div>`;
+  }
+  h += `<div class="card empty" id="pmLexNone" hidden>No term matches that search.</div>`;
+  return h;
+}
+
+/* ---- Thinker profiles (drawer) ---- */
+const PM_CATS = [['all', 'All'], ['classical', 'Classical Philosophy'], ['literary', 'Literary Philosophy'], ['depth', 'Depth Psychology & Philosophy']];
+/* portrait spec: hair (curly|short|wild|recede|bald|knot|cap|ushnisha|long|wig), beard (full|short|long|curly|none|mous), em (emblem) */
+const PM_TH = [
+  { id: 'plato', n: 'Socrates & Plato', d: 'Socrates c. 470–399 BCE · Plato c. 428–348 BCE · Athens', era: 'Classical Greece', cat: 'classical', reg: 'west',
+    pt: { hair: 'curly', beard: 'full', em: 'tri' },
+    w: [['Apology', 'c. 399–390 BCE', 'Socrates’ defence at his trial for impiety and corrupting the youth.'], ['Crito', 'c. 399–390 BCE', 'Why Socrates refuses to escape prison: law, promise and justice.'], ['Euthyphro', 'c. 399–395 BCE', 'What is piety? The classic short Socratic dialogue.'], ['Meno', 'c. 385 BCE', 'Can virtue be taught? Introduces learning as recollection.'], ['Phaedo', 'c. 380s BCE', 'Socrates’ last day; arguments for the immortality of the soul.'], ['Symposium', 'c. 385–370 BCE', 'A drinking party of speeches on love, climbing to Beauty itself.'], ['Republic', 'c. 375 BCE', 'Justice in the soul and the city; the Forms, the Cave, philosopher-kings.'], ['Theaetetus', 'c. 369 BCE', 'What is knowledge? Tests perception and true belief.'], ['Timaeus', 'c. 360 BCE', 'A cosmology: how a divine craftsman ordered the world.'], ['Laws', 'c. 350 BCE', 'Plato’s last and longest work: a practical constitution.']],
+    r: [['Apology', 'Short, dramatic and complete in one sitting. It shows what Socrates lived and died for.'], ['Crito → Euthyphro → Phaedo', 'The trial-and-death sequence as one story, with the Socratic method in action.'], ['Republic', 'The masterpiece. Read one book at a time; Books I, II and VII first.']],
+    q: [['I am better off than he is,—for he knows nothing, and thinks that he knows; I neither know nor think that I know.', 'Plato, Apology, 21d — tr. Benjamin Jowett'], ['The unexamined life is not worth living.', 'Plato, Apology, 38a — tr. Benjamin Jowett'], ['Men of Athens, I honour and love you; but I shall obey God rather than you, and while I have life and strength I shall never cease from the practice and teaching of philosophy.', 'Plato, Apology, 29d — tr. Benjamin Jowett'], ['Wonder is the feeling of a philosopher, and philosophy begins in wonder.', 'Plato, Theaetetus, 155d — tr. Benjamin Jowett'], ['Behold! human beings living in a underground den, which has a mouth open towards the light and reaching all along the den.', 'Plato, Republic, Book VII, 514a — tr. Benjamin Jowett'], ['Until philosophers are kings, or the kings and princes of this world have the spirit and power of philosophy, and political greatness and wisdom meet in one, … cities will never have rest from their evils.', 'Plato, Republic, Book V, 473d — tr. Benjamin Jowett']] },
+  { id: 'aristotle', n: 'Aristotle', d: '384–322 BCE · Stagira; Athens', era: 'Classical Greece', cat: 'classical', reg: 'west',
+    pt: { hair: 'short', beard: 'short', em: 'circ' },
+    w: [['Categories', 'Organon, c. 350 BCE', 'The ten basic kinds of things that can be said about anything.'], ['Prior Analytics', 'Organon, c. 350 BCE', 'Invents formal logic: the syllogism.'], ['Posterior Analytics', 'Organon, c. 350 BCE', 'What scientific knowledge and demonstration are.'], ['Physics', 'c. 350 BCE', 'Nature, change, the four causes, time and motion.'], ['On the Soul (De Anima)', 'c. 350 BCE', 'Life, perception and mind as the form of a living body.'], ['History of Animals', 'c. 350 BCE', 'Founding work of biology: observation of hundreds of species.'], ['Metaphysics', 'compiled after 322 BCE', 'Being as being, substance, and the unmoved mover.'], ['Nicomachean Ethics', 'c. 340 BCE', 'Happiness, virtue as habit, the mean, friendship.'], ['Politics', 'c. 350 BCE', 'The city as natural, constitutions compared.'], ['Rhetoric', 'c. 350 BCE', 'Persuasion through ethos, pathos and logos.'], ['Poetics', 'c. 335 BCE', 'Tragedy, plot, catharsis.']],
+    r: [['Nicomachean Ethics, Books I–II', 'The most readable entry: what happiness is and how character is built by habit.'], ['Politics, Book I → Poetics', 'Short, concrete, quotable. They show the range of his method.'], ['Physics II → Metaphysics', 'Dense lecture notes on cause, change and being. Best read with a commentary.']],
+    q: [['All men by nature desire to know.', 'Metaphysics, Book I, 980a — tr. W. D. Ross'], ['We become just by doing just acts, temperate by doing temperate acts, brave by doing brave acts.', 'Nicomachean Ethics, Book II, 1, 1103b — tr. W. D. Ross'], ['For one swallow does not make a summer, nor does one day; and so too one day, or a short time, does not make a man blessed and happy.', 'Nicomachean Ethics, Book I, 7, 1098a — tr. W. D. Ross'], ['It is the mark of an educated man to look for precision in each class of things just so far as the nature of the subject admits.', 'Nicomachean Ethics, Book I, 3, 1094b — tr. W. D. Ross'], ['Hence it is evident that the state is a creation of nature, and that man is by nature a political animal.', 'Politics, Book I, 2, 1253a — tr. Benjamin Jowett'], ['Men do not think they know a thing till they have grasped the ‘why’ of it.', 'Physics, Book II, 3, 194b — tr. R. P. Hardie & R. K. Gaye']] },
+  { id: 'marcus', n: 'Marcus Aurelius', d: '121–180 CE · Rome; Danube frontier', era: 'Roman Empire', cat: 'classical', reg: 'west',
+    pt: { hair: 'curly', beard: 'curly', em: 'laurel' },
+    w: [['Meditations (Ta eis heauton, “To Himself”)', 'c. 170–180 CE', 'Twelve books of private Stoic exercises, written in Greek on campaign.'], ['Letters to Fronto', 'c. 139–166 CE', 'Latin correspondence with his rhetoric teacher: the young Marcus.']],
+    r: [['Meditations, Books II and IV', 'One numbered entry a day. Book II opens with his morning exercise.'], ['Meditations, complete', 'All twelve books; the repetition is deliberate, a training journal.'], ['Epictetus, Discourses & Enchiridion', 'The teacher behind Marcus’s ideas, sharper and more systematic.']],
+    q: [['Begin the morning by saying to thyself, I shall meet with the busy-body, the ungrateful, arrogant, deceitful, envious, unsocial.', 'Meditations, Book II, 1 — tr. George Long'], ['It is in thy power whenever thou shalt choose to retire into thyself.', 'Meditations, Book IV, 3 — tr. George Long'], ['The universe is transformation: life is opinion.', 'Meditations, Book IV, 3 — tr. George Long'], ['The best way of avenging thyself is not to become like the wrong doer.', 'Meditations, Book VI, 6 — tr. George Long'], ['If thou art pained by any external thing, it is not this thing that disturbs thee, but thy own judgement about it. And it is in thy power to wipe out this judgement now.', 'Meditations, Book VIII, 47 — tr. George Long'], ['No longer talk at all about the kind of man that a good man ought to be, but be such.', 'Meditations, Book X, 16 — tr. George Long']] },
+  { id: 'heraclitus', n: 'Heraclitus', d: 'c. 535–475 BCE · Ephesus, Ionia', era: 'Presocratic Greece', cat: 'classical', reg: 'west',
+    pt: { hair: 'wild', beard: 'long', em: 'flame' },
+    w: [['On Nature (Peri Physeos)', 'c. 500 BCE', 'His single book, lost; about 130 fragments survive in quotations by later authors.'], ['The Fragments (Diels–Kranz 22 B1–B126)', 'standard edition 1903', 'The modern numbering scholars use to cite him (e.g. DK B91).']],
+    r: [['The Fragments, read slowly', 'Read them as aphorisms, a few a day. Notice the themes: flux, fire, opposites, logos.'], ['Burnet, Early Greek Philosophy, ch. III', 'A clear public-domain translation with context on the Ionian thinkers around him.'], ['Kahn, The Art and Thought of Heraclitus', 'Deep dive: groups and interprets every fragment.']],
+    q: [['You cannot step twice into the same rivers; for fresh waters are ever flowing in upon you.', 'Fragment DK B91 — tr. John Burnet'], ['It is wise to hearken, not to me, but to my Word, and to confess that all things are one.', 'Fragment DK B50 — tr. John Burnet'], ['War is the father of all and the king of all; and some he has made gods and some men, some bond and some free.', 'Fragment DK B53 — tr. John Burnet'], ['The way up and the way down is one and the same.', 'Fragment DK B60 — tr. John Burnet'], ['Nature loves to hide.', 'Fragment DK B123 — tr. John Burnet'], ['A man’s character is his guardian spirit (ἦθος ἀνθρώπῳ δαίμων).', 'Fragment DK B119 — literal translation']] },
+  { id: 'epicurus', n: 'Epicurus', d: '341–270 BCE · Samos; Athens (the Garden)', era: 'Hellenistic Greece', cat: 'classical', reg: 'west',
+    pt: { hair: 'recede', beard: 'long', em: 'leaf' },
+    w: [['Letter to Menoeceus', 'c. 300 BCE', 'His ethics in a few pages: gods, death, desire and pleasure.'], ['Letter to Herodotus', 'c. 300 BCE', 'Summary of his atomist physics.'], ['Letter to Pythocles', 'c. 300 BCE', 'Natural explanations of the heavens, to remove fear of the gods.'], ['Principal Doctrines (Kyriai Doxai)', 'c. 300 BCE', 'Forty core maxims, preserved by Diogenes Laertius.'], ['Vatican Sayings', 'rediscovered 1888', 'Eighty-one further maxims of the school.'], ['On Nature', '37 books, c. 300 BCE', 'His major work, surviving only in charred papyri from Herculaneum.']],
+    r: [['Letter to Menoeceus', 'The whole ethic on a few pages. Read it twice.'], ['Principal Doctrines', 'The forty maxims: memorize the first four, the "fourfold cure".'], ['Lucretius, On the Nature of Things', 'The great Latin poem that carries his physics and calm to its fullest.']],
+    q: [['Let no one be slow to seek wisdom when he is young nor weary in the search thereof when he is grown old.', 'Letter to Menoeceus, 122 — tr. R. D. Hicks'], ['Accustom thyself to believe that death is nothing to us, for good and evil imply sentience, and death is the privation of all sentience.', 'Letter to Menoeceus, 124 — tr. R. D. Hicks'], ['By pleasure we mean the absence of pain in the body and of trouble in the soul.', 'Letter to Menoeceus, 131 — tr. R. D. Hicks'], ['Death is nothing to us; for that which is dissolved, is without sensation, and that which lacks sensation is nothing to us.', 'Principal Doctrines, II — tr. R. D. Hicks'], ['Of all the means which are procured by wisdom to ensure happiness throughout the whole of life, by far the most important is friendship.', 'Principal Doctrines, XXVII — tr. R. D. Hicks']] },
+  { id: 'laozi', n: 'Lao Tzu (Laozi)', d: 'trad. 6th c. BCE; text c. 4th c. BCE · Zhou China', era: 'Ancient China', cat: 'classical', reg: 'east',
+    pt: { hair: 'knot', beard: 'long', em: 'yy' },
+    w: [['Tao Te Ching (Dao De Jing)', 'c. 4th c. BCE', '81 short chapters on the Dao, its power (De), and rule by non-action.'], ['Guodian bamboo-slip text', 'c. 300 BCE', 'Earliest surviving partial manuscript, found 1993.'], ['Mawangdui silk manuscripts', 'c. 200 BCE', 'Two complete early copies, found 1973, with the De section first.']],
+    r: [['Tao Te Ching, chapters 1–20', 'One chapter a day. Compare two translations; each word carries several meanings.'], ['Tao Te Ching, complete', 'Read straight through; track the images of water, valley and uncarved block.'], ['Zhuangzi, Inner Chapters', 'The second great Daoist classic: stories and humour on the same Way.']],
+    q: [['The Tao that can be trodden is not the enduring and unchanging Tao. The name that can be named is not the enduring and unchanging name.', 'Tao Te Ching, Chapter 1 — tr. James Legge'], ['He who knows other men is discerning; he who knows himself is intelligent. He who overcomes others is strong; he who overcomes himself is mighty.', 'Tao Te Ching, Chapter 33 — tr. James Legge'], ['The Tao in its regular course does nothing (for the sake of doing it), and so there is nothing which it does not do.', 'Tao Te Ching, Chapter 37 — tr. James Legge'], ['He who knows (the Tao) does not (care to) speak (about it); he who is (ever ready to) speak about it does not know it.', 'Tao Te Ching, Chapter 56 — tr. James Legge'], ['The journey of a thousand li commenced with a single step.', 'Tao Te Ching, Chapter 64 — tr. James Legge'], ['There is nothing in the world more soft and weak than water, and yet for attacking things that are firm and strong there is nothing that can take precedence of it.', 'Tao Te Ching, Chapter 78 — tr. James Legge']] },
+  { id: 'confucius', n: 'Confucius (Kongzi)', d: '551–479 BCE · State of Lu', era: 'Ancient China', cat: 'classical', reg: 'east',
+    pt: { hair: 'cap', beard: 'long', em: 'sq' },
+    w: [['Analects (Lunyu)', 'compiled c. 475–221 BCE', '20 books of sayings and dialogues recorded by his disciples.'], ['Spring and Autumn Annals', 'traditionally edited by Confucius', 'Terse chronicle of the state of Lu, 722–481 BCE.'], ['Great Learning', 'chapter of the Book of Rites', 'From self-cultivation to ordering the family, the state and the world.'], ['Doctrine of the Mean', 'chapter of the Book of Rites', 'Balance and sincerity; attributed to his grandson Zisi.']],
+    r: [['Analects, Books I–IV', 'Learning, filial respect, ren (humaneness) and the junzi (exemplary person).'], ['Analects, complete', 'All twenty books. Notice how often he speaks about learning and self-correction.'], ['Mencius', 'His great follower’s longer arguments that human nature is good.']],
+    q: [['Is it not pleasant to learn with a constant perseverance and application?', 'Analects, Book I, 1 — tr. James Legge'], ['Learning without thought is labour lost; thought without learning is perilous.', 'Analects, Book II, 15 — tr. James Legge'], ['When you know a thing, to hold that you know it; and when you do not know a thing, to allow that you do not know it;—this is knowledge.', 'Analects, Book II, 17 — tr. James Legge'], ['At fifteen, I had my mind bent on learning. At thirty, I stood firm. At forty, I had no doubts. At fifty, I knew the decrees of Heaven. At sixty, my ear was an obedient organ for the reception of truth. At seventy, I could follow what my heart desired, without transgressing what was right.', 'Analects, Book II, 4 — tr. James Legge'], ['When we see men of worth, we should think of equalling them; when we see men of a contrary character, we should turn inwards and examine ourselves.', 'Analects, Book IV, 17 — tr. James Legge'], ['What you do not want done to yourself, do not do to others.', 'Analects, Book XV, 23 — tr. James Legge']] },
+  { id: 'buddha', n: 'The Buddha', d: 'c. 5th c. BCE · Lumbini; Magadha, North India', era: 'Ancient India', cat: 'classical', reg: 'east',
+    pt: { hair: 'ushnisha', beard: 'none', em: 'wheel' },
+    w: [['Dhammacakkappavattana Sutta', 'Saṃyutta Nikāya 56.11', 'The first discourse: the Four Noble Truths and the Middle Way.'], ['Anattalakkhaṇa Sutta', 'Saṃyutta Nikāya 22.59', 'The second discourse: the teaching of not-self.'], ['Satipaṭṭhāna Sutta', 'Majjhima Nikāya 10', 'The foundations of mindfulness: body, feelings, mind, phenomena.'], ['Kālāma Sutta', 'Aṅguttara Nikāya 3.65', 'On testing teachings for yourself rather than by authority.'], ['Dhammapada', 'Khuddaka Nikāya', '423 verses: the most widely read collection of his sayings.'], ['Sutta Nipāta', 'Khuddaka Nikāya', 'Among the oldest Buddhist poems.']],
+    r: [['Dhammapada', 'Short verses, practical and memorable. Read a chapter a day.'], ['First discourse → Kālāma Sutta', 'The core diagnosis, and his invitation to test it yourself.'], ['Satipaṭṭhāna Sutta → Majjhima Nikāya', 'The method of mindfulness, then the full middle-length discourses.']],
+    q: [['All that we are is the result of what we have thought: it is founded on our thoughts, it is made up of our thoughts.', 'Dhammapada, Verse 1 — tr. F. Max Müller'], ['For hatred does not cease by hatred at any time: hatred ceases by love—this is an old rule.', 'Dhammapada, Verse 5 — tr. F. Max Müller'], ['If one man conquer in battle a thousand times thousand men, and if another conquer himself, he is the greatest of conquerors.', 'Dhammapada, Verse 103 — tr. F. Max Müller'], ['Self is the lord of self, who else could be the lord?', 'Dhammapada, Verse 160 — tr. F. Max Müller'], ['‘All created things perish,’ he who knows and sees this becomes passive in pain; this is the way to purity.', 'Dhammapada, Verse 277 — tr. F. Max Müller'], ['Now this, O Bhikkhus, is the noble truth concerning suffering. Birth is attended with pain, decay is painful, disease is painful, death is painful.', 'Dhammacakkappavattana Sutta, §5 — tr. T. W. Rhys Davids']] },
+  { id: 'descartes', n: 'René Descartes', d: '1596–1650 · La Haye, France; Dutch Republic', era: 'Early Modern Europe', cat: 'classical', reg: 'west',
+    pt: { hair: 'long', beard: 'mous', em: 'axes' },
+    w: [['Rules for the Direction of the Mind', 'c. 1628, publ. 1701', 'Unfinished method for reasoning with mathematical rigour.'], ['The World (Le Monde)', 'c. 1633, publ. 1664', 'Mechanical physics, withheld after Galileo’s condemnation.'], ['Discourse on the Method', '1637', 'Autobiography of a method: doubt, four rules, the cogito.'], ['Geometry (La Géométrie)', '1637', 'Appendix to the Discourse that founded analytic geometry.'], ['Meditations on First Philosophy', '1641', 'Six meditations: doubt, the self, God, mind and body.'], ['Principles of Philosophy', '1644', 'His full system of metaphysics and physics as a textbook.'], ['The Passions of the Soul', '1649', 'A physiology and ethics of the emotions.']],
+    r: [['Discourse on the Method, Parts I–IV', 'Short and personal: why he decided to doubt everything.'], ['Meditations on First Philosophy', 'Six meditations meant for six days of careful thinking.'], ['Principles → Passions of the Soul', 'His systematic physics and his theory of emotions.']],
+    q: [['Good sense is, of all things among men, the most equally distributed.', 'Discourse on the Method, Part I — tr. John Veitch'], ['For to be possessed of a vigorous mind is not enough; the prime requisite is rightly to apply it.', 'Discourse on the Method, Part I — tr. John Veitch'], ['The first was never to accept anything for true which I did not clearly know to be such.', 'Discourse on the Method, Part II — tr. John Veitch'], ['This truth, I think, hence I am, was so certain and of such evidence that no ground of doubt, however extravagant, could be alleged by the sceptics capable of shaking it.', 'Discourse on the Method, Part IV — tr. John Veitch'], ['I had accepted, even from my youth, many false opinions for true.', 'Meditations, Meditation I — tr. John Veitch'], ['This proposition I am, I exist, is necessarily true each time it is expressed by me, or conceived in my mind.', 'Meditations, Meditation II — tr. John Veitch']] },
+  { id: 'kant', n: 'Immanuel Kant', d: '1724–1804 · Königsberg, Prussia', era: 'Enlightenment Europe', cat: 'classical', reg: 'west',
+    pt: { hair: 'wig', beard: 'none', em: 'star' },
+    w: [['Universal Natural History and Theory of the Heavens', '1755', 'Proposes that the solar system formed from a rotating nebula.'], ['Critique of Pure Reason', '1781; 2nd ed. 1787', 'What can we know? The mind structures experience.'], ['Prolegomena to Any Future Metaphysics', '1783', 'His own shorter guide to the first Critique.'], ['What Is Enlightenment?', '1784', 'Essay: dare to use your own understanding.'], ['Groundwork of the Metaphysics of Morals', '1785', 'The categorical imperative and human dignity.'], ['Critique of Practical Reason', '1788', 'Freedom, the moral law and the highest good.'], ['Critique of Judgment', '1790', 'Beauty, the sublime and purpose in nature.'], ['Perpetual Peace', '1795', 'A philosophical plan for peace between states.']],
+    r: [['What Is Enlightenment?', 'A few pages and his most direct call to think for yourself.'], ['Groundwork of the Metaphysics of Morals', 'His ethics in compact form: duty, universality, people as ends.'], ['Prolegomena → Critique of Pure Reason', 'The Prolegomena first, then the hardest book in modern philosophy.']],
+    q: [['Enlightenment is man’s release from his self-incurred tutelage.', 'What Is Enlightenment? (1784) — tr. Lewis White Beck'], ['Sapere aude! “Have courage to use your own reason!”—that is the motto of enlightenment.', 'What Is Enlightenment? (1784) — tr. Lewis White Beck'], ['Thoughts without content are void; intuitions without conceptions, blind.', 'Critique of Pure Reason, Transcendental Logic, Introduction (A51/B75) — tr. J. M. D. Meiklejohn'], ['Act only on that maxim whereby thou canst at the same time will that it should become a universal law.', 'Groundwork of the Metaphysics of Morals, Section II — tr. T. K. Abbott'], ['So act as to treat humanity, whether in thine own person or in that of any other, in every case as an end withal, never as means only.', 'Groundwork of the Metaphysics of Morals, Section II — tr. T. K. Abbott'], ['Two things fill the mind with ever new and increasing admiration and awe, the oftener and the more steadily we reflect on them: the starry heavens above and the moral law within.', 'Critique of Practical Reason, Conclusion — tr. T. K. Abbott']] },
+  { id: 'nietzsche', n: 'Friedrich Nietzsche', d: '1844–1900 · Röcken, Prussia; Basel; Sils Maria', era: 'Late Modern Europe', cat: 'classical', reg: 'west',
+    pt: { hair: 'short', beard: 'walrus', em: 'bolt' },
+    w: [['The Birth of Tragedy', '1872', 'Greek tragedy as the union of Apollonian order and Dionysian frenzy.'], ['Untimely Meditations', '1873–1876', 'Four essays, including "On the Uses and Disadvantages of History for Life".'], ['Human, All Too Human', '1878', 'Aphorisms marking his break with Wagner and metaphysics.'], ['Daybreak', '1881', 'Thoughts on the prejudices of morality.'], ['The Gay Science', '1882; Book V 1887', 'The death of God, eternal recurrence, amor fati.'], ['Thus Spoke Zarathustra', '1883–1885', 'A prophetic poem: the Übermensch and the will to power.'], ['Beyond Good and Evil', '1886', 'Prelude to a philosophy of the future; critique of dogmatism.'], ['On the Genealogy of Morality', '1887', 'Master and slave morality, guilt, the ascetic ideal.'], ['Twilight of the Idols', '1889', '"How to philosophize with a hammer": his late thought in brief.'], ['The Antichrist', 'written 1888, publ. 1895', 'His assault on Christian values.'], ['Ecce Homo', 'written 1888, publ. 1908', 'Ironic intellectual autobiography: "How one becomes what one is".']],
+    r: [['Twilight of the Idols', 'Short and punchy; "Maxims and Arrows" is the ideal way in.'], ['Beyond Good and Evil → On the Genealogy of Morality', 'His core arguments on truth, morality and the origin of "good" and "evil".'], ['Thus Spoke Zarathustra', 'Poetic and symbolic; it makes sense once you know the ideas it dramatizes.']],
+    q: [['God is dead. God remains dead. And we have killed him.', 'The Gay Science, §125 — tr. Walter Kaufmann'], ['He who fights with monsters should be careful lest he thereby become a monster. And if thou gaze long into an abyss, the abyss will also gaze into thee.', 'Beyond Good and Evil, §146 — tr. Helen Zimmern'], ['I tell you: one must still have chaos in one, to give birth to a dancing star.', 'Thus Spoke Zarathustra, Prologue, §5 — tr. Thomas Common'], ['Out of life’s school of war.—What does not destroy me, makes me stronger.', 'Twilight of the Idols, "Maxims and Arrows", §8 — tr. Walter Kaufmann'], ['If we have our own why of life, we shall get along with almost any how.', 'Twilight of the Idols, "Maxims and Arrows", §12 — tr. Walter Kaufmann'], ['My formula for greatness in a human being is amor fati: that one wants nothing to be different, not forward, not backward, not in all eternity.', 'Ecce Homo, "Why I Am So Clever", §10 — tr. Walter Kaufmann']] },
+  { id: 'dostoevsky', n: 'Fyodor Dostoevsky', d: '1821–1881 · Moscow; St Petersburg, Russia', era: '19th-century Russia', cat: 'literary', reg: 'west',
+    pt: { hair: 'recede', beard: 'long', em: 'book' },
+    w: [['Poor Folk', '1846', 'His debut: an epistolary novel of poverty and dignity.'], ['Notes from the House of the Dead', '1862', 'Fictionalized memoir of his four years in a Siberian prison camp.'], ['Notes from Underground', '1864', 'A bitter narrator attacks rational egoism: the first existentialist novel.'], ['Crime and Punishment', '1866', 'A student murders to prove he is "extraordinary", then faces his conscience.'], ['The Gambler', '1866', 'Compulsion and freedom, written in 26 days to pay debts.'], ['The Idiot', '1869', 'A truly good man in a corrupt society.'], ['Demons (The Possessed)', '1872', 'Political nihilism and revolutionary fanaticism.'], ['A Writer’s Diary', '1873–1881', 'Essays, sketches and short stories, including "The Dream of a Ridiculous Man".'], ['The Brothers Karamazov', '1880', 'Faith, doubt, freedom and guilt; includes "The Grand Inquisitor".']],
+    r: [['Notes from Underground', 'Short and shocking: the philosophical core of everything he wrote after.'], ['Crime and Punishment', 'The gripping novel where ideas become a matter of life and death.'], ['The Brothers Karamazov', 'His summit; read "Rebellion" and "The Grand Inquisitor" (Book V) twice.']],
+    q: [['I am a sick man.... I am a spiteful man. I am an unattractive man.', 'Notes from Underground, Part I, 1 — tr. Constance Garnett'], ['Twice two makes four is not life, gentlemen, but is the beginning of death.', 'Notes from Underground, Part I, 9 — tr. Constance Garnett'], ['Man grows used to everything, the scoundrel!', 'Crime and Punishment, Part I, Chapter 2 — tr. Constance Garnett'], ['Above all, don’t lie to yourself. The man who lies to himself and listens to his own lie comes to a point that he cannot distinguish the truth within him, or around him, and so loses all respect for himself and for others.', 'The Brothers Karamazov, Book II, Chapter 2 — tr. Constance Garnett'], ['Fathers and teachers, I ponder, ‘What is hell?’ I maintain that it is the suffering of being unable to love.', 'The Brothers Karamazov, Book VI, Chapter 3 — tr. Constance Garnett'], ['Is it true, prince, that you once declared that ‘beauty would save the world’?', 'The Idiot, Part III, Chapter 5 — tr. Constance Garnett']] },
+  { id: 'jung', n: 'Carl Jung', d: '1875–1961 · Kesswil; Küsnacht, Switzerland', era: '20th-century Europe', cat: 'depth', reg: 'west',
+    pt: { hair: 'specs', beard: 'mous', em: 'mandala' },
+    w: [['Psychology of the Unconscious (Symbols of Transformation)', '1912', 'The work that broke with Freud: libido as general psychic energy.'], ['Psychological Types', '1921', 'Introversion and extraversion; the four functions.'], ['Two Essays on Analytical Psychology', '1917/1928', 'The personal and collective unconscious; persona and individuation.'], ['Modern Man in Search of a Soul', '1933', 'Accessible lectures on dreams, the stages of life and religion.'], ['Psychology and Religion', '1938', 'The Terry Lectures on the religious function of the psyche.'], ['Psychology and Alchemy', '1944', 'Alchemical symbolism as a map of inner transformation.'], ['Aion', '1951', 'The Self, the shadow, anima and animus.'], ['Synchronicity', '1952', 'Meaningful coincidence, written with physicist Wolfgang Pauli.'], ['Answer to Job', '1952', 'A psychological reading of the Book of Job and God’s image.'], ['Memories, Dreams, Reflections', '1962 (posth.)', 'His autobiography, recorded with Aniela Jaffé.'], ['The Red Book (Liber Novus)', '1914–1930, publ. 2009', 'His private record of visions and active imagination.']],
+    r: [['Modern Man in Search of a Soul', 'His most accessible lectures: dreams, the stages of life, the soul.'], ['Memories, Dreams, Reflections', 'His life told from the inside; it shows where the theory came from.'], ['Aion → Psychological Types', 'The technical core: shadow, Self, archetypes and types.']],
+    q: [['Who looks outside, dreams; who looks inside, awakes.', 'Letter to Fanny Bowditch, 22 October 1916 — Letters, Vol. 1'], ['One does not become enlightened by imagining figures of light, but by making the darkness conscious.', '"The Philosophical Tree" (1945), Collected Works 13, §335 — tr. R. F. C. Hull'], ['Everyone carries a shadow, and the less it is embodied in the individual’s conscious life, the blacker and denser it is.', 'Psychology and Religion (1938), Collected Works 11, §131 — tr. R. F. C. Hull'], ['When an inner situation is not made conscious, it happens outside, as fate.', 'Aion (1951), Collected Works 9ii, §126 — tr. R. F. C. Hull'], ['The meeting of two personalities is like the contact of two chemical substances: if there is any reaction, both are transformed.', 'Modern Man in Search of a Soul, "Problems of Modern Psychotherapy" — tr. W. S. Dell & C. F. Baynes'], ['We cannot live the afternoon of life according to the programme of life’s morning; for what was great in the morning will be little at evening, and what in the morning was true will at evening have become a lie.', 'Modern Man in Search of a Soul, "The Stages of Life" — tr. W. S. Dell & C. F. Baynes']] },
+  { id: 'camus', n: 'Albert Camus', d: '1913–1960 · Mondovi, French Algeria; Paris', era: '20th-century France', cat: 'literary', reg: 'west',
+    pt: { hair: 'slick', beard: 'none', em: 'boulder' },
+    w: [['The Stranger (L’Étranger)', '1942', 'Meursault, a man who will not pretend to feel what he does not.'], ['The Myth of Sisyphus', '1942', 'The essay on the absurd: is life worth living without ultimate meaning?'], ['Caligula', 'play, 1944', 'An emperor pushes the logic of the absurd to murder.'], ['Letters to a German Friend', '1945', 'Resistance letters on why meaning must be fought for.'], ['The Plague (La Peste)', '1947', 'A city under quarantine; solidarity against senseless suffering.'], ['The Rebel (L’Homme révolté)', '1951', 'Rebellion versus revolution; the limits that keep revolt human.'], ['The Fall (La Chute)', '1956', 'A lawyer’s confession of guilt and hypocrisy.'], ['Exile and the Kingdom', '1957', 'Six short stories of solitude and belonging.'], ['The First Man', 'unfinished, publ. 1994', 'Autobiographical novel of his Algerian childhood.']],
+    r: [['The Stranger', 'A short novel that makes you feel the absurd before you define it.'], ['The Myth of Sisyphus', 'The philosophy behind it: the absurd, revolt, freedom, passion.'], ['The Plague → The Rebel', 'From the lone individual to solidarity and the ethics of revolt.']],
+    q: [['There is but one truly serious philosophical problem and that is suicide.', 'The Myth of Sisyphus, "An Absurd Reasoning" — tr. Justin O’Brien'], ['The absurd is born of this confrontation between the human need and the unreasonable silence of the world.', 'The Myth of Sisyphus, "An Absurd Reasoning" — tr. Justin O’Brien'], ['The struggle itself toward the heights is enough to fill a man’s heart. One must imagine Sisyphus happy.', 'The Myth of Sisyphus, "The Myth of Sisyphus" — tr. Justin O’Brien'], ['Mother died today. Or maybe yesterday; I can’t be sure.', 'The Stranger, Part One, Chapter 1 — tr. Matthew Ward'], ['The only means of fighting a plague is—common decency.', 'The Plague, Part II — tr. Stuart Gilbert'], ['What is a rebel? A man who says no, but whose refusal does not imply a renunciation.', 'The Rebel, Part One — tr. Anthony Bower']] },
+  { id: 'schopenhauer', n: 'Arthur Schopenhauer', d: '1788–1860 · Danzig; Frankfurt am Main', era: '19th-century Germany', cat: 'classical', reg: 'west',
+    pt: { hair: 'tufts', beard: 'none', em: 'drop' },
+    w: [['On the Fourfold Root of the Principle of Sufficient Reason', '1813', 'His doctoral thesis: the four kinds of explanation.'], ['On Vision and Colours', '1816', 'A theory of colour developed with Goethe.'], ['The World as Will and Representation, Vol. I', '1818/1819', 'The world is my representation; its inner nature is blind Will.'], ['On the Will in Nature', '1836', 'Evidence from the sciences for his metaphysics of will.'], ['The Two Fundamental Problems of Ethics', '1841', 'On freedom of the will, and compassion as the basis of morality.'], ['The World as Will and Representation, Vol. II', '1844', 'Supplementary essays on genius, death, love and the will to live.'], ['Parerga and Paralipomena', '1851', 'Popular essays and aphorisms that finally made him famous.']],
+    r: [['Essays from Parerga and Paralipomena', '"Counsels and Maxims" and "On the Suffering of the World": sharp, readable, quotable.'], ['On the Freedom of the Will', 'A short prize essay; a clear argument that we cannot will what we will.'], ['The World as Will and Representation, Vol. I', 'His system. Read Kant first, or at least a summary of him.']],
+    q: [['“The world is my idea:”—this is a truth which holds good for everything that lives and knows.', 'The World as Will and Idea, Vol. I, §1 — tr. R. B. Haldane & J. Kemp'], ['Its life swings like a pendulum backwards and forwards between pain and ennui.', 'The World as Will and Idea, Vol. I, §57 — tr. R. B. Haldane & J. Kemp'], ['Talent is like a marksman who hits a mark which others cannot hit; genius is like a marksman who hits a mark which others cannot even see.', 'The World as Will and Idea, Vol. II, Chapter 31 "On Genius" — tr. R. B. Haldane & J. Kemp'], ['Every day is a little life: every waking and rising a little birth, every fresh morning a little youth, every going to rest and sleep a little death.', 'Parerga and Paralipomena, "Counsels and Maxims" — tr. T. Bailey Saunders'], ['A man can be himself only so long as he is alone; and if he does not love solitude, he will not love freedom; for it is only when he is alone that he is really free.', 'Parerga and Paralipomena, "Counsels and Maxims" — tr. T. Bailey Saunders']] },
+  { id: 'spinoza', n: 'Baruch Spinoza', d: '1632–1677 · Amsterdam; The Hague, Dutch Republic', era: 'Early Modern Europe', cat: 'classical', reg: 'west',
+    pt: { hair: 'long', beard: 'mous', em: 'lens' },
+    w: [['Principles of Cartesian Philosophy', '1663', 'His geometrical exposition of Descartes; the only work published under his name in his lifetime.'], ['Treatise on the Emendation of the Intellect', 'unfinished, publ. 1677', 'On method: how to reach true ideas.'], ['Short Treatise on God, Man and His Well-Being', 'c. 1660', 'Early draft of the ideas of the Ethics.'], ['Theological-Political Treatise', '1670 (anonymous)', 'Bible criticism, and a defence of freedom of thought.'], ['Ethics, Demonstrated in Geometrical Order', 'publ. 1677 (posth.)', 'God or Nature, the mind, the emotions, and freedom through understanding.'], ['Political Treatise', 'unfinished, publ. 1677', 'Monarchy, aristocracy and democracy analysed without moralizing.']],
+    r: [['Ethics, Parts III–V (with a summary of I–II)', 'Start with his analysis of the emotions and freedom, the most alive part.'], ['Theological-Political Treatise, Chapter 20', 'His classic defence of freedom of thought and speech.'], ['Ethics, complete from Part I', 'Then go back to the geometrical start: God, substance and attributes.']],
+    q: [['Everything, in so far as it is in itself, endeavours to persist in its own being.', 'Ethics, Part III, Proposition 6 — tr. R. H. M. Elwes'], ['An emotion, which is a passion, ceases to be a passion, as soon as we form a clear and distinct idea thereof.', 'Ethics, Part V, Proposition 3 — tr. R. H. M. Elwes'], ['A free man thinks of nothing less than of death, and his wisdom is a meditation not of death but of life.', 'Ethics, Part IV, Proposition 67 — tr. R. H. M. Elwes'], ['All things excellent are as difficult as they are rare.', 'Ethics, Part V, Proposition 42, Scholium — tr. R. H. M. Elwes'], ['I have laboured carefully, not to mock, lament, or execrate, but to understand human actions.', 'Political Treatise, Chapter I, §4 — tr. R. H. M. Elwes'], ['The true aim of government is liberty.', 'Theological-Political Treatise, Chapter 20 — tr. R. H. M. Elwes']] },
+  { id: 'hume', n: 'David Hume', d: '1711–1776 · Edinburgh, Scotland', era: 'Scottish Enlightenment', cat: 'classical', reg: 'west',
+    pt: { hair: 'wig', beard: 'none', em: 'scale' },
+    w: [['A Treatise of Human Nature', '1739–1740', 'His masterwork: understanding, the passions, and morals.'], ['Essays, Moral and Political', '1741–1742', 'Popular essays on taste, politics and society.'], ['An Enquiry concerning Human Understanding', '1748', 'The Treatise’s epistemology, rewritten clearly: causation, miracles, scepticism.'], ['An Enquiry concerning the Principles of Morals', '1751', 'Morality grounded in sentiment and usefulness; his own favourite.'], ['Political Discourses', '1752', 'Essays on trade, money and the balance of power.'], ['The History of England', '1754–1762', 'Six volumes; his fame in his lifetime came from this.'], ['The Natural History of Religion', '1757', 'Religion explained by human hopes and fears.'], ['Dialogues concerning Natural Religion', 'publ. 1779 (posth.)', 'A dialogue that dismantles the design argument for God.']],
+    r: [['An Enquiry concerning Human Understanding', 'Clear and short. Sections IV, V, VII (causation) and X (miracles) are essential.'], ['Dialogues concerning Natural Religion', 'A brilliant three-voice debate on whether nature proves a designer.'], ['A Treatise of Human Nature', 'The full, radical version, including the self as a bundle of perceptions.']],
+    q: [['Reason is, and ought only to be the slave of the passions, and can never pretend to any other office than to serve and obey them.', 'A Treatise of Human Nature, Book 2, Part 3, Section 3'], ['’Tis not contrary to reason to prefer the destruction of the whole world to the scratching of my finger.', 'A Treatise of Human Nature, Book 2, Part 3, Section 3'], ['I never can catch myself at any time without a perception, and never can observe any thing but the perception.', 'A Treatise of Human Nature, Book 1, Part 4, Section 6'], ['Custom, then, is the great guide of human life.', 'An Enquiry concerning Human Understanding, Section V, Part 1'], ['A wise man, therefore, proportions his belief to the evidence.', 'An Enquiry concerning Human Understanding, Section X, Part 1'], ['Commit it then to the flames: for it can contain nothing but sophistry and illusion.', 'An Enquiry concerning Human Understanding, Section XII, Part 3']] },
+  { id: 'hobbes', n: 'Thomas Hobbes', d: '1588–1679 · Malmesbury, England; Paris in exile', era: 'Early Modern England', cat: 'classical', reg: 'west',
+    pt: { hair: 'long', beard: 'goatee', em: 'crown' },
+    w: [['Translation of Thucydides’ History', '1629', 'His first publication: a warning about democracy and faction.'], ['The Elements of Law, Natural and Politic', 'circulated 1640', 'First statement of his political theory.'], ['De Cive (On the Citizen)', '1642; English 1651', 'Natural law and the necessity of sovereign power.'], ['Leviathan', '1651', 'The state of nature, the social contract and the absolute sovereign.'], ['De Corpore (On Body)', '1655', 'His materialist philosophy of nature and logic.'], ['De Homine (On Man)', '1658', 'Optics, human nature and language.'], ['Behemoth', 'written c. 1668, publ. 1681', 'Dialogue history of the English Civil War.']],
+    r: [['Leviathan, Chapters 13–15', 'The state of nature and the laws of nature: the heart of his argument in a few pages.'], ['Leviathan, Part I complete', 'From sensation and language to power, building to the social contract.'], ['Leviathan, Part II → Behemoth', 'The sovereign’s rights, then the civil war that drove his theory.']],
+    q: [['I put for a generall inclination of all mankind, a perpetuall and restlesse desire of Power after power, that ceaseth onely in Death.', 'Leviathan, Chapter 11 (1651)'], ['During the time men live without a common Power to keep them all in awe, they are in that condition which is called Warre; and such a warre, as is of every man, against every man.', 'Leviathan, Chapter 13 (1651)'], ['And the life of man, solitary, poore, nasty, brutish, and short.', 'Leviathan, Chapter 13 (1651)'], ['Covenants, without the Sword, are but Words, and of no strength to secure a man at all.', 'Leviathan, Chapter 17 (1651)'], ['For words are wise mens counters, they do but reckon by them: but they are the mony of fooles.', 'Leviathan, Chapter 4 (1651)'], ['That Man to Man is a kind of God; and that Man to Man is an arrant Wolfe.', 'De Cive, Epistle Dedicatory (English ed., 1651)']] },
+  { id: 'rousseau', n: 'Jean-Jacques Rousseau', d: '1712–1778 · Geneva; Paris; Ermenonville', era: 'French Enlightenment', cat: 'classical', reg: 'west',
+    pt: { hair: 'wig2', beard: 'none', em: 'tree' },
+    w: [['Discourse on the Arts and Sciences', '1750', 'Prize essay: civilization has corrupted morals.'], ['Discourse on the Origin of Inequality', '1755', 'Natural man, property, and how inequality was invented.'], ['Julie, or the New Heloise', '1761', 'Best-selling novel of love, virtue and nature.'], ['The Social Contract', '1762', 'Legitimate authority, the general will and popular sovereignty.'], ['Emile, or On Education', '1762', 'Educating a child according to nature.'], ['Confessions', 'written 1765–1770, publ. 1782–1789', 'The first modern autobiography, unsparing about himself.'], ['Reveries of the Solitary Walker', 'unfinished, publ. 1782', 'Ten late walks and meditations on solitude and happiness.']],
+    r: [['Discourse on the Origin of Inequality', 'Short, vivid and radical: his diagnosis of what society does to us.'], ['The Social Contract, Books I–II', 'His cure: freedom through laws we give ourselves.'], ['Emile → Confessions', 'Education and the self, then the man behind it all.']],
+    q: [['Man is born free; and everywhere he is in chains.', 'The Social Contract, Book I, Chapter 1 — tr. G. D. H. Cole'], ['Whoever refuses to obey the general will shall be compelled to do so by the whole body. This means nothing less than that he will be forced to be free.', 'The Social Contract, Book I, Chapter 7 — tr. G. D. H. Cole'], ['The first man who, having enclosed a piece of ground, bethought himself of saying This is mine, and found people simple enough to believe him, was the real founder of civil society.', 'Discourse on the Origin of Inequality, Part II — tr. G. D. H. Cole'], ['God makes all things good; man meddles with them and they become evil.', 'Emile, Book I — tr. Barbara Foxley'], ['I have entered upon a performance which is without example, and whose accomplishment will have no imitator.', 'Confessions, Book I (anonymous English tr., 1903)']] },
+  { id: 'ibnsina', n: 'Ibn Sina (Avicenna)', d: '980–1037 · Afshana near Bukhara; Hamadan, Persia', era: 'Islamic Golden Age', cat: 'classical', reg: 'east',
+    pt: { hair: 'turban', beard: 'full', em: 'star8' },
+    w: [['The Book of Healing (Kitāb al-Shifāʾ)', 'c. 1014–1027', 'A vast philosophical encyclopedia: logic, natural sciences, mathematics, metaphysics.'], ['The Canon of Medicine (al-Qānūn fiʾṭ-Ṭibb)', 'completed 1025', 'Five books; the standard medical textbook in Europe and the Islamic world for centuries.'], ['The Book of Salvation (Kitāb al-Najāt)', 'c. 1027', 'His own abridgement of the Healing.'], ['Remarks and Admonitions (al-Ishārāt wa-l-Tanbīhāt)', 'late work', 'Compressed, mature statement of his philosophy.'], ['Danishnama-yi Alaʾī', 'c. 1027', 'Philosophy written in Persian.'], ['Autobiography (Sirat al-Shaykh al-Raʾīs)', 'completed by his student al-Jūzjānī', 'His education and career in his own words.']],
+    r: [['The Autobiography', 'A few pages: a self-taught genius at work. A vivid human entry point.'], ['The "Floating Man" and the essence/existence distinction', 'Read these two key passages (from the Healing) with a commentary.'], ['Remarks and Admonitions → Metaphysics of the Healing', 'His mature system: necessary existence and the proof of God.']],
+    q: [['By the time I was ten years old I had completed the Qurʾān and many works of literature.', 'Autobiography — tr. William E. Gohlman (1974)'], ['I read the Metaphysics [of Aristotle], but I did not understand what it contained … I reread it forty times and memorized it.', 'Autobiography — tr. William E. Gohlman (1974)'], ['One of us must suppose that he was just created at a stroke, fully developed and perfectly formed but with his vision shrouded from perceiving all external objects—created floating in the air.', 'The Book of Healing, On the Soul, I.1 ("Floating Man") — tr. after Michael E. Marmura'], ['The ideas of “the existent,” “the thing,” and “the necessary” are impressed in the soul in a primary way.', 'The Book of Healing, Metaphysics, I.5 — tr. Michael E. Marmura'], ['Medicine is the science by which we learn the various states of the human body, in health and when not in health, and the means by which health is likely to be lost, and, when lost, is likely to be restored.', 'The Canon of Medicine, Book I — tr. O. Cameron Gruner (1930)']] }
+,
+  { id: 'seneca', n: 'Seneca', d: 'c. 4 BCE – 65 CE · Corduba, Hispania; Rome', era: 'Roman Empire', cat: 'classical', reg: 'west',
+    pt: { hair: 'recede', beard: 'short', em: 'hourglass' },
+    w: [['On Anger (De Ira)', 'c. 41–49 CE', 'Three books on what anger is and how to stop it before it starts.'], ['Consolation to Helvia', 'c. 42 CE', 'Written from exile to comfort his own mother.'], ['On the Shortness of Life', 'c. 49 CE', 'Life is long enough if you know how to use it.'], ['On the Tranquillity of Mind', 'c. 49–62 CE', 'Restlessness, boredom and how to find steady calm.'], ['On Clemency', 'c. 55–56 CE', 'Advice on mercy addressed to the young emperor Nero.'], ['On the Happy Life', 'c. 58 CE', 'Virtue as happiness, and a defence of the wealthy philosopher.'], ['On Benefits', 'c. 56–64 CE', 'Seven books on giving, receiving and gratitude.'], ['Natural Questions', 'c. 62–64 CE', 'Stoic natural science: earthquakes, comets, weather.'], ['Moral Letters to Lucilius', 'c. 62–65 CE', '124 letters: the most readable course in Stoic living ever written.'], ['Tragedies (Medea, Phaedra, Thyestes …)', 'dates uncertain', 'Violent Latin dramas of passion out of control.']],
+    r: [['Moral Letters 1–20', 'Short, personal and practical. One letter a day is a complete Stoic training.'], ['On the Shortness of Life', 'A single essay that changes how you see your calendar.'], ['On Anger → the remaining Letters', 'His deepest psychology, then the rest of the 124 letters.']],
+    q: [['Hold every hour in your grasp. Lay hold of to-day’s task, and you will not need to depend so much upon to-morrow’s. While we are postponing, life speeds by.', 'Moral Letters to Lucilius, 1.2 — tr. Richard M. Gummere'], ['It is not the man who has too little, but the man who craves more, that is poor.', 'Moral Letters to Lucilius, 2.6 — tr. Richard M. Gummere'], ['Men learn while they teach.', 'Moral Letters to Lucilius, 7.8 — tr. Richard M. Gummere'], ['There are more things, Lucilius, likely to frighten us than there are to crush us; we suffer more often in imagination than in reality.', 'Moral Letters to Lucilius, 13.4 — tr. Richard M. Gummere'], ['If a man does not know to which port he is steering, no wind is favourable to him.', 'Moral Letters to Lucilius, 71.3 — tr. Richard M. Gummere'], ['It is not that we have a short space of time, but that we waste much of it.', 'On the Shortness of Life, 1.3 — tr. John W. Basore']] },
+  { id: 'epictetus', n: 'Epictetus', d: 'c. 50–135 CE · Hierapolis, Phrygia; Rome; Nicopolis', era: 'Roman Empire', cat: 'classical', reg: 'west',
+    pt: { hair: 'bald', beard: 'long', em: 'chain' },
+    w: [['Discourses', 'c. 108 CE, recorded by Arrian', 'Four surviving books of his classroom talks, taken down by his student Arrian.'], ['Enchiridion (Handbook)', 'c. 125 CE, compiled by Arrian', '53 short sections: the essential Stoic manual.'], ['Fragments', 'quoted by later authors', 'Sayings preserved by Stobaeus, Marcus Aurelius and others.']],
+    r: [['Enchiridion', 'One sitting, then reread forever. Section 1 is the whole of Stoicism in a paragraph.'], ['Discourses, Book I', 'The living voice of a former slave teaching freedom: blunt, funny, demanding.'], ['Discourses, Books II–IV', 'The full course; see how Marcus Aurelius absorbed it.']],
+    q: [['There are things which are within our power, and there are things which are beyond our power. Within our power are opinion, aim, desire, aversion, and, in one word, whatever affairs are our own.', 'Enchiridion, 1 — tr. Thomas Wentworth Higginson'], ['Men are disturbed not by things, but by the views which they take of things.', 'Enchiridion, 5 — tr. Thomas Wentworth Higginson'], ['Demand not that events should happen as you wish; but wish them to happen as they do happen, and you will go on well.', 'Enchiridion, 8 — tr. Thomas Wentworth Higginson'], ['If you would improve, be content to be thought foolish and dull with regard to externals.', 'Enchiridion, 13 — tr. Thomas Wentworth Higginson'], ['Never call yourself a philosopher, nor talk a great deal among the unlearned about theorems, but act conformably to them.', 'Enchiridion, 46 — tr. Thomas Wentworth Higginson'], ['Every habit and faculty is maintained and increased by the corresponding actions.', 'Discourses, Book II, 18 — tr. George Long']] },
+  { id: 'sartre', n: 'Jean-Paul Sartre', d: '1905–1980 · Paris, France', era: '20th-century France', cat: 'classical', reg: 'west',
+    pt: { hair: 'sartre', beard: 'none', em: 'pipe' },
+    w: [['The Transcendence of the Ego', '1936', 'The self is not inside consciousness but an object for it.'], ['Nausea (La Nausée)', '1938', 'A diary-novel of the shock of raw, meaningless existence.'], ['The Wall', '1939', 'Short stories of freedom and bad faith.'], ['Being and Nothingness', '1943', 'His major treatise: consciousness, freedom, bad faith, the Look.'], ['The Flies', 'play, 1943', 'Orestes claims his freedom against the gods.'], ['No Exit (Huis clos)', 'play, 1944', 'Three people trapped together forever in a room.'], ['The Roads to Freedom', 'trilogy, 1945–1949', 'Novels of freedom and commitment around the war.'], ['Existentialism Is a Humanism', 'lecture 1945, publ. 1946', 'The short popular statement of existentialism.'], ['What Is Literature?', '1948', 'Writing as committed action.'], ['Critique of Dialectical Reason', '1960', 'His attempt to join existentialism and Marxism.'], ['The Words (Les Mots)', '1964', 'Autobiography of his childhood; he declined the Nobel Prize that year.']],
+    r: [['Existentialism Is a Humanism', 'A short lecture: existence precedes essence, freedom, responsibility.'], ['Nausea → No Exit', 'Feel the ideas: the novel of existence, then the play about other people.'], ['Being and Nothingness', 'The dense core. Start with the chapter on bad faith (Part I, ch. 2).']],
+    q: [['Man first of all exists, encounters himself, surges up in the world—and defines himself afterwards.', 'Existentialism Is a Humanism — tr. Philip Mairet'], ['Man is nothing else but what he makes of himself.', 'Existentialism Is a Humanism — tr. Philip Mairet'], ['Man is condemned to be free. Condemned, because he did not create himself, yet is nevertheless at liberty, and from the moment that he is thrown into this world he is responsible for everything he does.', 'Existentialism Is a Humanism — tr. Philip Mairet'], ['Every existing thing is born without reason, prolongs itself out of weakness, and dies by chance.', 'Nausea — tr. Lloyd Alexander'], ['Hell is—other people!', 'No Exit — tr. Stuart Gilbert'], ['Man is a useless passion.', 'Being and Nothingness, Part Four, Chapter 2 — tr. Hazel E. Barnes']] },
+  { id: 'kafka', n: 'Franz Kafka', d: '1883–1924 · Prague, Bohemia', era: 'Early 20th-century Europe', cat: 'literary', reg: 'west',
+    pt: { hair: 'kafka', beard: 'none', em: 'beetle' },
+    w: [['Contemplation (Betrachtung)', '1912', 'His first book: brief prose pieces.'], ['The Judgment', '1913', 'Written in one night: a son, a father and a sentence.'], ['The Metamorphosis', '1915', 'Gregor Samsa wakes up as a monstrous insect.'], ['In the Penal Colony', '1919', 'A machine that writes the sentence on the condemned body.'], ['A Country Doctor', '1919', 'Short stories, including "Before the Law".'], ['A Hunger Artist', '1924', 'Stories of artists and isolation, finished on his deathbed.'], ['Letter to His Father', 'written 1919, publ. 1952', 'An unsent letter confronting his domineering father.'], ['The Trial', 'publ. 1925 (posth.)', 'Josef K. is arrested and prosecuted for a crime no one names.'], ['The Castle', 'publ. 1926 (posth.)', 'A land surveyor can never reach the authorities who summoned him.'], ['Amerika (The Man Who Disappeared)', 'publ. 1927 (posth.)', 'A young emigrant adrift in an imagined America.'], ['Diaries and the Zürau Aphorisms', '1910–1923, publ. posth.', 'Private notes and 109 spiritual aphorisms. Max Brod published them against Kafka’s instructions to burn everything.']],
+    r: [['The Metamorphosis', 'Short and unforgettable. It shows how he turns a feeling into a literal fact.'], ['"Before the Law" → The Trial', 'The parable first, then the novel built around it.'], ['The Castle → Letter to His Father → Zürau Aphorisms', 'His last novel, then the man and his most direct philosophical thoughts.']],
+    q: [['As Gregor Samsa awoke one morning from uneasy dreams he found himself transformed in his bed into a gigantic insect.', 'The Metamorphosis, Part I — tr. Willa & Edwin Muir'], ['Someone must have traduced Joseph K., for without having done anything wrong he was arrested one fine morning.', 'The Trial, Chapter 1 — tr. Willa & Edwin Muir'], ['No one but you could gain admittance through this door, since this door was intended only for you. I am now going to shut it.', 'The Trial, Chapter 9 ("Before the Law") — tr. Willa & Edwin Muir'], ['A book must be the axe for the frozen sea inside us.', 'Letter to Oskar Pollak, 27 January 1904'], ['The true way goes over a rope which is not stretched at any great height but just above the ground. It seems more designed to make people stumble than to be walked upon.', 'Zürau Aphorisms, No. 1'], ['Plenty of hope, an infinite amount of hope—but not for us.', 'Conversation reported by Max Brod, Franz Kafka: A Biography (1937)']] },
+  { id: 'freud', n: 'Sigmund Freud', d: '1856–1939 · Příbor, Moravia; Vienna; London', era: 'Late 19th–20th-century Europe', cat: 'depth', reg: 'west',
+    pt: { hair: 'short', beard: 'full', em: 'key' },
+    w: [['Studies on Hysteria (with Josef Breuer)', '1895', 'The "talking cure" and the case of Anna O.'], ['The Interpretation of Dreams', '1899 (dated 1900)', 'Dreams as disguised wish-fulfilment; the founding book of psychoanalysis.'], ['The Psychopathology of Everyday Life', '1901', 'Slips of the tongue, forgetting and mistakes as messages from the unconscious.'], ['Three Essays on the Theory of Sexuality', '1905', 'Infantile sexuality and the development of desire.'], ['Jokes and Their Relation to the Unconscious', '1905', 'Why jokes work, and what they release.'], ['Totem and Taboo', '1913', 'Psychoanalysis applied to religion and the origins of society.'], ['Introductory Lectures on Psycho-Analysis', '1916–1917', 'His own clear course of lectures on the whole theory.'], ['Beyond the Pleasure Principle', '1920', 'Repetition compulsion and the death drive.'], ['The Ego and the Id', '1923', 'The structural model: id, ego, superego.'], ['The Future of an Illusion', '1927', 'Religion as wish-fulfilment.'], ['Civilization and Its Discontents', '1930', 'Why civilization demands, and frustrates, our instincts.'], ['Moses and Monotheism', '1939', 'His last book: a speculative history of religion.']],
+    r: [['Introductory Lectures on Psycho-Analysis', 'Freud explaining Freud to a general audience: slips, dreams, neuroses.'], ['Civilization and Its Discontents', 'Short and dark: his philosophy of culture and happiness.'], ['The Interpretation of Dreams → The Ego and the Id', 'The founding work, then his mature model of the mind.']],
+    q: [['The interpretation of dreams is the royal road to a knowledge of the unconscious activities of the mind.', 'The Interpretation of Dreams, Chapter VII — tr. James Strachey'], ['The ego is not master in its own house.', '"A Difficulty in the Path of Psycho-Analysis" (1917) — tr. James Strachey'], ['Where id was, there ego shall be.', 'New Introductory Lectures on Psycho-Analysis, Lecture 31 (1933) — tr. James Strachey'], ['The voice of the intellect is a soft one, but it does not rest till it has gained a hearing.', 'The Future of an Illusion, Chapter X — tr. W. D. Robson-Scott'], ['The intention that man should be “happy” is not included in the plan of “Creation.”', 'Civilization and Its Discontents, Chapter II — tr. James Strachey']] }
+
+];
+
+/* extra portrait parts for later thinkers */
+function pmPtX(s, u) {
+  const f = s.replace('fill="none" ', '');
+  return {
+    hair: {
+      sartre: '<path d="M27 27c2-6 6-9 10-9 5 0 9 3 11 8-4-2-9-3-13-2-3 1-6 2-8 3z" fill="url(#' + u + ')" ' + f + '/><circle cx="32.2" cy="33" r="3.6" ' + s + '/><circle cx="41.8" cy="33" r="3.6" ' + s + '/><path d="M35.8 33h2.4" ' + s + '/>',
+      kafka: '<path d="M25 30c-1-8 5-13 12-13s13 5 12 13c-3-4-7-6-12-6s-9 2-12 6z" fill="url(#' + u + ')" ' + f + '/><path d="M25.5 31c-3 0-4 2-3.5 5s2 4 3.5 3.5M48.5 31c3 0 4 2 3.5 5s-2 4-3.5 3.5" ' + s + '/>',
+      specs: '<path d="M26 30c1-7 5-12 11-12s10 5 11 12" ' + s + '/><circle cx="32.2" cy="33" r="3.3" ' + s + '/><circle cx="41.8" cy="33" r="3.3" ' + s + '/><path d="M35.5 33h3" ' + s + '/>',
+      slick: '<path d="M25 31c0-9 5-14 12-14 6 0 10 3 12 9-5-4-10-5-15-3-4 2-7 5-9 8z" fill="url(#' + u + ')" ' + f + '/><path d="M30 24c4-3 9-4 14-3" stroke="#E4E4E7" stroke-width=".6" fill="none"/>',
+      tufts: '<path d="M25 33c-4-2-5-6-3-9 2 1 4 3 4 6M49 33c4-2 5-6 3-9-2 1-4 3-4 6" ' + s + '/><path d="M23 27l-3-3M51 27l3-3" ' + s + '/>',
+      wig2: '<path d="M25 30c0-8 5-13 12-13s12 5 12 13" fill="url(#' + u + ')" ' + f + '/><path d="M25 32c-3 0-3 4 0 4M49 32c3 0 3 4 0 4" ' + s + '/>',
+      turban: '<path d="M23 28c0-9 6-15 14-15s14 6 14 15c-4-2-9-3-14-3s-10 1-14 3z" fill="url(#' + u + ')" ' + f + '/><path d="M24 22c8-3 18-3 26 2M27 17c6-2 13-1 19 3" ' + s + '/>'
+    },
+    beard: {
+      walrus: '<path d="M29 43c2-3 5-3 8-2 3-1 6-1 8 2-1 3-4 4-8 3-4 1-7 0-8-3z" fill="url(#' + u + ')" ' + f + '/>',
+      goatee: '<path d="M32 42c2-1 3-1 5 0 2-1 3-1 5 0" ' + s + '/><path d="M35 47c0 3 1 5 2 6 1-1 2-3 2-6" ' + s + '/>'
+    },
+    em: {
+      hourglass: '<path d="M55 8h10M55 20h10M56 8c0 4 8 4 8 6s-8 2-8 6M64 8c0 4-8 4-8 6s8 2 8 6" ' + s + '/>',
+      chain: '<ellipse cx="57" cy="11" rx="3" ry="2" ' + s + '/><ellipse cx="60.5" cy="14.5" rx="2" ry="3" ' + s + '/><path d="M63 18l3 3" ' + s + '/>',
+      pipe: '<path d="M54 12h6l1 1v4c0 2-1 3-3 3h-1c-2 0-3-1-3-3zM61 14h5" ' + s + '/>',
+      beetle: '<ellipse cx="60" cy="15" rx="3.5" ry="5" ' + s + '/><path d="M60 10v10M56.5 13l-3-2M63.5 13l3-2M56.5 17l-3 2M63.5 17l3 2M58.5 10l-1-2M61.5 10l1-2" ' + s + '/>',
+      key: '<circle cx="57" cy="11" r="3" ' + s + '/><path d="M59 13l7 7M63 17l2-2M65 19l1.5-1.5" ' + s + '/>',
+      bolt: '<path d="M62 8l-5 7h4l-3 6 7-8h-4z" ' + s + '/>',
+      book: '<path d="M55 11c2-1 4-1 5 1 1-2 3-2 5-1v8c-2-1-4-1-5 1-1-2-3-2-5-1zM60 12v8" ' + s + '/>',
+      mandala: '<circle cx="60" cy="14" r="5.5" ' + s + '/><circle cx="60" cy="14" r="2.5" ' + s + '/><path d="M60 8.5v3M60 16.5v3M54.5 14h3M62.5 14h3" stroke="#E4E4E7" stroke-width=".6"/>',
+      boulder: '<path d="M54 21l12-8" ' + s + '/><circle cx="61" cy="13" r="3" ' + s + '/>',
+      drop: '<path d="M60 8c3 4 5 6 5 8.5a5 5 0 0 1-10 0C55 14 57 12 60 8z" ' + s + '/>',
+      lens: '<ellipse cx="60" cy="14" rx="6" ry="3.5" ' + s + '/><path d="M55 14h10" stroke="#E4E4E7" stroke-width=".6"/>',
+      scale: '<path d="M60 9v11M55 11h10M55 11l-2 4h4zM65 11l-2 4h4zM57 20h6" ' + s + '/>',
+      crown: '<path d="M55 18l-1-8 3.5 3.5L60 9l2.5 4.5L66 10l-1 8z" ' + s + '/>',
+      tree: '<path d="M60 21v-6M60 15c-4 0-6-2-5-5 1-2 3-2 5-1 2-1 4-1 5 1 1 3-1 5-5 5z" ' + s + '/>',
+      star8: '<path d="M60 8l1.8 3.7 4.2-.7-2.4 3.5 2.4 3.5-4.2-.7L60 21l-1.8-3.7-4.2.7 2.4-3.5-2.4-3.5 4.2.7z" ' + s + '/>'
+    }
+  };
+}
+
+/* engraved-style bust: hatched shading, single-weight strokes, emblem disc */
+function pmPortrait(id, size) {
+  const t = PM_TH.find(x => x.id === id); if (!t) return '';
+  const p = t.pt, u = 'pp' + id + size, s = 'stroke="#E4E4E7" stroke-width="1.2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const hair = {
+    curly: '<path d="M24 34c-3-8 2-17 12-18 10-1 16 6 15 16" ' + s + '/><circle cx="27" cy="22" r="2.6" ' + s + '/><circle cx="33" cy="18" r="2.6" ' + s + '/><circle cx="40" cy="17.5" r="2.6" ' + s + '/><circle cx="46" cy="21" r="2.6" ' + s + '/><circle cx="49" cy="27" r="2.4" ' + s + '/><circle cx="24" cy="28" r="2.4" ' + s + '/>',
+    short: '<path d="M24 32c-1-9 5-15 13-15s14 6 13 15c-3-5-8-7-13-7s-10 2-13 7z" fill="url(#' + u + ')" ' + s.replace('fill="none" ', '') + '/>',
+    wild: '<path d="M22 32l-4-6 5-1-3-6 6 1-1-6 6 3 2-6 4 5 4-5 2 6 6-3-1 6 6-1-3 6 5 1-4 6" ' + s + '/>',
+    recede: '<path d="M24 33c0-5 1-9 3-11M50 33c0-5-1-9-3-11" ' + s + '/><path d="M28 21c3-3 6-4 9-4s6 1 9 4" stroke="#E4E4E7" stroke-width=".6" fill="none" stroke-dasharray="1.5 2"/>',
+    bald: '',
+    knot: '<path d="M26 26c2-6 7-9 11-9s9 3 11 9" ' + s + '/><ellipse cx="37" cy="13" rx="4.5" ry="3.5" ' + s + '/><path d="M33 13h8" ' + s + '/>',
+    cap: '<path d="M25 25h24l-3-9H28z" fill="url(#' + u + ')" ' + s.replace('fill="none" ', '') + '/><path d="M30 16v-4h14v4" ' + s + '/><path d="M24 25h26" ' + s + '/>',
+    ushnisha: '<path d="M26 28c0-7 5-12 11-12s11 5 11 12" ' + s + '/><ellipse cx="37" cy="14.5" rx="5" ry="4" fill="url(#' + u + ')" ' + s.replace('fill="none" ', '') + '/><circle cx="31" cy="21" r="1.3" ' + s + '/><circle cx="37" cy="19.5" r="1.3" ' + s + '/><circle cx="43" cy="21" r="1.3" ' + s + '/><path d="M25.5 35c-1 4 0 8 1.5 10M48.5 35c1 4 0 8-1.5 10" ' + s + '/>',
+    long: '<path d="M25 30c0-8 5-13 12-13s12 5 12 13" ' + s + '/><path d="M25 29c-3 6-3 14-1 22M49 29c3 6 3 14 1 22" ' + s + '/><path d="M23 36c-1 5-1 10 0 14M51 36c1 5 1 10 0 14" stroke="#E4E4E7" stroke-width=".6" fill="none"/>',
+    wig: '<path d="M25 30c0-8 5-13 12-13s12 5 12 13" ' + s + '/><path d="M25 30c-2 1-3 3-2 5 1 2 3 2 3 2M25 37c-2 1-3 3-2 5M49 30c2 1 3 3 2 5-1 2-3 2-3 2M49 37c2 1 3 3 2 5" ' + s + '/><path d="M37 50l0 6M35 55h4" ' + s + '/>',
+    ...pmPtX(s, u).hair
+  }[p.hair] || '';
+  const beard = {
+    full: '<path d="M27 40c1 8 5 12 10 12s9-4 10-12" fill="url(#' + u + ')" ' + s.replace('fill="none" ', '') + '/>',
+    short: '<path d="M28 41c1 5 4 8 9 8s8-3 9-8" fill="url(#' + u + ')" ' + s.replace('fill="none" ', '') + '/>',
+    long: '<path d="M27 40c0 10 4 18 10 20 6-2 10-10 10-20" fill="url(#' + u + ')" ' + s.replace('fill="none" ', '') + '/><path d="M34 48l1 8M40 48l-1 8" stroke="#E4E4E7" stroke-width=".6"/>',
+    curly: '<path d="M28 40c0 7 4 11 9 11s9-4 9-11" ' + s + '/><circle cx="31" cy="46" r="2" ' + s + '/><circle cx="37" cy="49" r="2" ' + s + '/><circle cx="43" cy="46" r="2" ' + s + '/>',
+    mous: '<path d="M32 42c2-1 3-1 5 0 2-1 3-1 5 0" ' + s + '/><path d="M37 46v3" ' + s + '/>',
+    none: '',
+    ...pmPtX(s, u).beard
+  }[p.beard] || '';
+  const em = {
+    tri: '<path d="M60 10l5 9h-10z" ' + s + '/>', circ: '<circle cx="60" cy="14" r="5" ' + s + '/><circle cx="60" cy="14" r="1.5" fill="#E4E4E7"/>',
+    laurel: '<path d="M55 18c2-6 8-8 10-6M57 15l-2-2M59 13l-1-3M62 12l1-3" ' + s + '/>', flame: '<path d="M60 20c-4-2-4-6 0-11 1 3 4 4 3 8-1 2-2 3-3 3z" ' + s + '/>',
+    leaf: '<path d="M55 19c0-6 4-10 10-10 0 6-4 10-10 10zM55 19l6-6" ' + s + '/>', yy: '<circle cx="60" cy="14" r="5.5" ' + s + '/><path d="M60 8.5a2.75 2.75 0 0 1 0 5.5a2.75 2.75 0 0 0 0 5.5" ' + s + '/>',
+    sq: '<rect x="55" y="9" width="10" height="10" ' + s + '/><path d="M55 14h10M60 9v10" stroke="#E4E4E7" stroke-width=".6"/>', wheel: '<circle cx="60" cy="14" r="5.5" ' + s + '/><path d="M60 8.5v11M54.5 14h11M56 10l8 8M64 10l-8 8" stroke="#E4E4E7" stroke-width=".6"/>',
+    axes: '<path d="M55 20V9M55 20h11M56 18c3-1 5-4 8-8" ' + s + '/>', star: '<path d="M60 8l1.6 4.4 4.4.2-3.5 2.8 1.3 4.4L60 17.3l-3.8 2.5 1.3-4.4L54 12.6l4.4-.2z" ' + s + '/>',
+    ...pmPtX(s, u).em
+  }[p.em] || '';
+  return `<svg class="pm-pt" width="${size}" height="${size}" viewBox="0 0 74 74" role="img" aria-label="Portrait emblem of ${esc(t.n)}">
+    <defs><pattern id="${u}" width="2.4" height="2.4" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0v2.4" stroke="#A1A1AA" stroke-width=".55"/></pattern>
+    <clipPath id="${u}c"><circle cx="37" cy="37" r="35"/></clipPath></defs>
+    <circle cx="37" cy="37" r="36" fill="#0D0E12" stroke="#3F3F46"/>
+    <g clip-path="url(#${u}c)">
+      <path d="M8 76c2-13 11-19 21-21l3-5h10l3 5c10 2 19 8 21 21z" fill="url(#${u})" stroke="#E4E4E7" stroke-width="1.2"/>
+      <path d="M22 74c4-8 9-12 15-12M52 74c-4-8-9-12-15-12" stroke="#E4E4E7" stroke-width=".7" fill="none"/>
+      <path d="M32 46v6M42 46v6" stroke="#E4E4E7" stroke-width="1.2"/>
+      <ellipse cx="37" cy="35" rx="11.5" ry="14" fill="#0D0E12" stroke="#E4E4E7" stroke-width="1.2"/>
+      <path d="M46.5 30c1 4 1 9-1 13" stroke="url(#${u})" stroke-width="3" fill="none"/>
+      <path d="M31 33h3.5M39.5 33h3.5M37 34v5l-1.5 1" stroke="#E4E4E7" stroke-width="1" fill="none" stroke-linecap="round"/>
+      ${hair}${beard}
+    </g>${em}</svg>`;
+}
+
+const PM_ALIAS = [['Socrates & Plato', 'plato'], ['Jean-Paul Sartre', 'sartre'], ['Sartre', 'sartre'], ['Franz Kafka', 'kafka'], ['Kafka', 'kafka'], ['Sigmund Freud', 'freud'], ['Freud', 'freud'], ['Seneca', 'seneca'], ['Epictetus', 'epictetus'], ['Ibn Sina (Avicenna)', 'ibnsina'], ['Ibn Sina', 'ibnsina'], ['Avicenna', 'ibnsina'], ['Friedrich Nietzsche', 'nietzsche'], ['Nietzsche', 'nietzsche'], ['Fyodor Dostoevsky', 'dostoevsky'], ['Dostoevsky', 'dostoevsky'], ['Carl Jung', 'jung'], ['Jung', 'jung'], ['Albert Camus', 'camus'], ['Camus', 'camus'], ['Arthur Schopenhauer', 'schopenhauer'], ['Schopenhauer', 'schopenhauer'], ['Baruch Spinoza', 'spinoza'], ['Spinoza', 'spinoza'], ['David Hume', 'hume'], ['Hume', 'hume'], ['Thomas Hobbes', 'hobbes'], ['Hobbes', 'hobbes'], ['Jean-Jacques Rousseau', 'rousseau'], ['Rousseau', 'rousseau'], ['René Descartes', 'descartes'], ['Marcus Aurelius', 'marcus'], ['Immanuel Kant', 'kant'], ['Siddhattha Gotama', 'buddha'], ['The Buddha', 'buddha'], ['the Buddha', 'buddha'], ['Lao Tzu', 'laozi'], ['Laozi', 'laozi'], ['Socrates', 'plato'], ['Plato', 'plato'], ['Aristotle', 'aristotle'], ['Heraclitus', 'heraclitus'], ['Epicurus', 'epicurus'], ['Confucius', 'confucius'], ['Descartes', 'descartes'], ['Kant', 'kant']]
+  .filter(a => PM_TH.some(t => t.id === a[1]));
+const PM_ALIAS_MAP = Object.fromEntries(PM_ALIAS);
+const PM_ALIAS_RE = new RegExp('(^|[^\\wÀ-ɏ])(' + PM_ALIAS.map(a => a[0].replace(/[.*+?^${}()|[\]\\&]/g, m => m === '&' ? '&amp;' : '\\' + m)).join('|') + ')(?![\\wÀ-ɏ])', 'g');
+/* takes ALREADY-ESCAPED text and wraps known thinker names in profile links */
+function pmLink(escaped) {
+  return String(escaped).replace(PM_ALIAS_RE, (m, pre, name) => { const id = PM_ALIAS_MAP[name.replace(/&amp;/g, '&')]; return id ? `${pre}<button type="button" class="pm-tl" data-act="pm-th" data-id="${id}">${name}</button>` : m; });
+}
+
+function openThinkerProfile(id) {
+  const t = PM_TH.find(x => x.id === id); if (!t) return;
+  let dr = $('#thinker-drawer');
+  if (!dr) {
+    const bg = document.createElement('div'); bg.id = 'thinker-bg'; bg.className = 'pm-dbg'; bg.dataset.act = 'pm-thclose'; document.body.appendChild(bg);
+    dr = document.createElement('aside'); dr.id = 'thinker-drawer'; dr.className = 'pm-drawer'; dr.setAttribute('role', 'dialog'); dr.setAttribute('aria-modal', 'true'); dr.tabIndex = -1; document.body.appendChild(dr);
+    document.addEventListener('keydown', e => { if (e.key === 'Escape' && dr.classList.contains('open')) { e.stopPropagation(); closeThinkerProfile(); } }, true);
+  }
+  PM.th = id;
+  const cat = (PM_CATS.find(c => c[0] === t.cat) || ['', ''])[1], lab = ['Start here', 'Read next', 'Deep dive'];
+  dr.setAttribute('aria-label', t.n + ' profile');
+  dr.innerHTML = `<header class="pm-dh">${pmPortrait(t.id, 72)}<div class="pm-dht"><h3>${esc(t.n)}</h3><div class="pm-dd">${esc(t.d)}</div><span class="pm-cat">${esc(cat)}</span></div>
+      <button type="button" class="ib" data-act="pm-thclose" aria-label="Close profile">✕</button></header>
+    <div class="pm-dbody">
+      <div class="pm-k">1 · Major works</div>
+      <ol class="pm-wl">${t.w.map(w => `<li><b>${esc(w[0])}</b> <span class="dt">${esc(w[1])}</span><span class="sc">${esc(w[2])}</span></li>`).join('')}</ol>
+      <div class="pm-k">2 · Beginner reading order</div>
+      <div class="pm-road">${t.r.map((r, i) => `<div class="pm-rs"><span class="pm-rn">${i + 1}</span><div><small>${lab[i]}</small><b>${esc(r[0])}</b><p>${esc(r[1])}</p></div></div>`).join('')}</div>
+      <div class="pm-k">3 · Primary quotes</div>
+      ${t.q.map((q, i) => `<figure class="pm-qt"><blockquote>“${esc(q[0])}”</blockquote><figcaption><span>— ${esc(q[1])}</span><button type="button" class="btn sm" data-act="pm-qcopy" data-i="${i}">Copy</button></figcaption></figure>`).join('')}
+      <div class="pm-k">4 · Study notes <span id="pmNoteSt" style="letter-spacing:0;text-transform:none;font-weight:500;margin-left:6px"></span></div>
+      <textarea id="pmNote" class="pm-note" placeholder="Your reflections on ${esc(t.n)}…">${esc(PM_NOTES[t.id] || '')}</textarea>
+    </div>`;
+  const ta = $('#pmNote'); let tm;
+  ta.addEventListener('input', () => { PM_NOTES[id] = ta.value; clearTimeout(tm); tm = setTimeout(() => { pmNotesSave(); const s = $('#pmNoteSt'); if (s) s.textContent = '· saved'; }, 400); });
+  pmDrawerRet = document.activeElement;
+  requestAnimationFrame(() => { dr.classList.add('open'); $('#thinker-bg').classList.add('open'); dr.scrollTop = 0; dr.focus({ preventScroll: true }); });
+}
+let pmDrawerRet = null;
+function closeThinkerProfile() {
+  const dr = $('#thinker-drawer'); if (!dr) return;
+  const ta = $('#pmNote'); if (ta && PM.th) { PM_NOTES[PM.th] = ta.value; pmNotesSave(); }
+  dr.classList.remove('open'); $('#thinker-bg').classList.remove('open'); PM.th = '';
+  if (PM.tab === 'books') renderPhilo();
+  if (pmDrawerRet && pmDrawerRet.isConnected) pmDrawerRet.focus({ preventScroll: true });
+}
+
+function pmBooks() {
+  const C = PM.dirC || 'all';
+  const list = PM_TH.filter(t => C === 'all' || t.cat === C);
+  return `<div class="card" id="pm-books"><div class="ch"><div class="ct">Step 5 · Thinker directory</div><div class="cm">Open any thinker for books, reading order, quotes and your notes.</div></div>
+    <div class="pm-lxbar"><div class="seg" role="tablist" aria-label="Category">${PM_CATS.map(([v, l]) => `<button type="button" data-act="pm-dirc" data-v="${v}" class="${C === v ? 'on' : ''}" aria-selected="${C === v}">${esc(l)} <small>${PM_TH.filter(t => v === 'all' || t.cat === v).length}</small></button>`).join('')}</div>
+    <input id="pmDirQ" class="pm-q" type="search" placeholder="Search thinkers, eras, books…" aria-label="Search thinkers"></div></div>
+    <div class="pm-dir">${list.length ? list.map(t => `<button type="button" class="pm-tc" data-act="pm-th" data-id="${t.id}" data-s="${esc([t.n, t.era, t.d, ...t.w.map(w => w[0])].join(' ').toLowerCase())}">${pmPortrait(t.id, 52)}<span><b>${esc(t.n)}</b><small>${esc(t.era)}</small><em>${esc((PM_CATS.find(c => c[0] === t.cat) || ['', ''])[1])}</em></span>${(PM_NOTES[t.id] || '').trim() ? '<i class="pm-hasn" aria-label="has notes"></i>' : ''}</button>`).join('')
+      : `<div class="card empty" style="grid-column:1/-1">No thinkers in this category yet.</div>`}</div>
+    <div class="card empty" id="pmDirNone" hidden>No thinker matches that search.</div>`;
+}
+
+function pmWire() {
+  const q = $('#pmLexQ');
+  if (q) q.addEventListener('input', () => {
+    const v = q.value.trim().toLowerCase(); let any = false;
+    $$('#view-philo .pm-lx').forEach(el => { const on = !v || el.dataset.s.includes(v); el.hidden = !on; if (on) any = true; });
+    $$('#view-philo .pm-lxsec').forEach(sec => { sec.hidden = ![...sec.querySelectorAll('.pm-lx')].some(e => !e.hidden); });
+    const none = $('#pmLexNone'); if (none) none.hidden = any;
+  });
+  const d = $('#pmDirQ');
+  if (d) d.addEventListener('input', () => {
+    const v = d.value.trim().toLowerCase(); let any = false;
+    $$('#view-philo .pm-tc').forEach(el => { const on = !v || el.dataset.s.includes(v); el.hidden = !on; if (on) any = true; });
+    const none = $('#pmDirNone'); if (none) none.hidden = any;
+  });
+}
+
+function pmTab(t) {
+  return `<button type="button" data-act="pm-tab" data-v="${t[0]}" class="${PM.tab === t[0] ? 'on' : ''}" aria-selected="${PM.tab === t[0]}"${t[2] ? '' : ' disabled style="opacity:.4" title="Next build step"'}>${esc(t[1])}</button>`;
+}
+function pmChain(n) {
+  const lab = { t: 'taught', i: 'influenced', r: 'rebelled' };
+  return n.map(x => typeof x === 'string' ? `<span class="pm-arr ${x}">→ ${lab[x]}</span>` : `<span class="pm-node">${pmLink(esc(x[0]))}${x[1] ? `<small>${esc(x[1])}</small>` : ''}</span>`).join('');
+}
+function pmRegions(arr) {
+  return arr.map(g => `<div class="pm-reg"><b>${esc(g.r)}</b><ul>${g.p.map(p => `<li><strong>${pmLink(esc(p[0]))}</strong> — ${pmLink(esc(p[1]))}</li>`).join('')}</ul></div>`).join('');
+}
+
+function renderPhilo() {
+  const body = $('#phBody'); if (!body) return;
+  const nDone = PM_STEPS.filter(s => PM.done[s.id]).length;
+  $('#phSum').innerHTML = `<span class="tag">${nDone}/5 steps</span>`;
+  const nav = $('#navPhilo'); if (nav) nav.textContent = nDone ? String(nDone) : '';
+  const curStep = PM_STEPS.find(s => !PM.done[s.id]);
+  let h = `<div class="card"><div class="ch"><div class="ct">Start here · Beginner’s Compass</div><div class="cm">Follow the steps in order. Tick a step when you finish it.</div></div>
+    <div class="pm-compass">${PM_STEPS.map((s, i) => {
+      const open = PM_TABS.find(t => t[0] === s.tab)[2], d = !!PM.done[s.id];
+      return `<div class="pm-step${d ? ' done' : ''}${curStep === s ? ' cur' : ''}${open ? '' : ' lock'}">
+        <button type="button" class="go" data-act="pm-jump" data-id="${s.id}"${open ? '' : ' disabled'}><small>STEP ${i + 1}${open ? '' : ' · NEXT BUILD'}</small><b>${esc(s.t)}</b></button>
+        <button type="button" class="pm-chk" data-act="pm-done" data-id="${s.id}" aria-pressed="${d}" aria-label="Mark step ${i + 1} done">${d ? '✓' : ''}</button></div>`;
+    }).join('')}</div>
+    <div class="pm-bar"><i style="width:${nDone * 20}%"></i></div></div>`;
+  h += `<div class="md-bar"><div class="seg" role="tablist" aria-label="Philosophy sections">${PM_TABS.map(pmTab).join('')}</div></div>`;
+  if (PM.tab === 'trad') {
+    h += `<div class="card" id="pm-why"><div class="ch"><div class="ct">Step 1 · Why philosophy began</div></div>${PM_WHY.map(p => `<p class="pm-p"><b>${esc(p[0])}</b> ${pmLink(esc(p[1]))}</p>`).join('')}</div>`;
+    h += `<div class="card"><div class="ch"><div class="ct">Step 2 · West vs. East</div><div class="cm">The West mostly asked "what is true?". The East mostly asked "how do I live and become free?". Both asked both, but the emphasis differs.</div></div>
+      <div class="pm-cols"><div class="pm-col"><h4>Western Tradition</h4><p>Argument, debate, analysis. Truth is pursued by testing claims against each other.</p>${pmRegions(PM_WEST)}</div>
+      <div class="pm-col"><h4>Eastern Tradition</h4><p>Practice, harmony, liberation. Wisdom is something you live, not only prove. (The Islamic Golden Age bridges both: it preserved Greek logic inside a different world.)</p>${pmRegions(PM_EAST)}</div></div></div>`;
+    h += `<div class="card" id="pm-lines"><div class="ch"><div class="ct">Intellectual bloodlines</div><div class="cm">Philosophy is a family argument across centuries. Follow who taught whom, and who broke away.</div></div>
+      <div class="pm-legend"><span><b style="color:#fff">→ taught</b> direct teacher</span><span><b style="color:var(--dim)">→ influenced</b> built on their work</span><span><b style="color:#F87171">→ rebelled</b> broke away to found something new</span></div>
+      ${PM_LINES.map(l => `<div class="pm-line"><h4>${esc(l.t)}</h4><p>${pmLink(esc(l.d))}</p><div class="pm-chain">${pmChain(l.n)}</div><div class="pm-why">${pmLink(esc(l.w))}</div></div>`).join('')}</div>`;
+  } else if (PM.tab === 'branch') {
+    h += `<div class="card" id="pm-branches"><div class="ch"><div class="ct">Step 3 · The 10 branches of philosophy</div><div class="cm">Each branch is one big question. Open one at a time.</div></div>
+      ${PM_BRANCHES.map((b, i) => { const o = PM.open === b.id; return `<div class="pm-br${o ? ' open' : ''}">
+        <button type="button" data-act="pm-open" data-id="${b.id}" aria-expanded="${o}"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="t"><b>${esc(b.t)}</b><span>${esc(b.q)}</span></span><span class="x">+</span></button>
+        <div class="pm-bd"><div class="pm-k">Core questions</div><ul>${b.asks.map(a => `<li>${esc(a)}</li>`).join('')}</ul>
+          <div class="pm-k">Key thinkers</div><div class="pm-chips">${b.who.map(w => `<span>${pmLink(esc(w))}</span>`).join('')}</div>
+          <div class="pm-k">Why it matters</div><p class="pm-p" style="margin:0">${pmLink(esc(b.rel))}</p></div></div>`; }).join('')}</div>`;
+  }
+  else if (PM.tab === 'lex') h += pmLex();
+  else if (PM.tab === 'books') h += pmBooks();
+  body.innerHTML = h;
+  pmWire();
+}
+
 /* ---------- Books: quick edit (title, author, genre, pages, current page, cover) ---------- */
 function openBookEdit(id) {
   const b = S.books.find(x => x.id === id); if (!b) return;
@@ -5457,7 +6139,7 @@ function openQuickLog(tab = 'task') {
   setTimeout(() => { const i = $('#modalBox input'); if (i) i.focus(); }, 60);
 }
 function paletteItems() {
-  const v = [['home', 'Home'], ['plan', 'Day Planner'], ['workout', 'Workout'], ['habits', 'Habits'], ['gem', 'Gemini Gem Sync'], ['briefings', 'Briefings'], ['cali', 'Calisthenics'], ['hobbies', 'Hobbies & Skills'], ['books', 'Books'], ['media', 'Media / Watchlist'], ['fuel', 'Fuel & Recovery'], ['settings', 'Settings']].map(([id, l]) => ({ label: l, hint: 'Go to', run: () => setView(id) }));
+  const v = [['home', 'Home'], ['plan', 'Day Planner'], ['workout', 'Workout'], ['habits', 'Habits'], ['gem', 'Gemini Gem Sync'], ['briefings', 'Briefings'], ['cali', 'Calisthenics'], ['hobbies', 'Hobbies & Skills'], ['books', 'Books'], ['media', 'Media / Watchlist'], ['philo', 'Philosophy'], ['fuel', 'Fuel & Recovery'], ['settings', 'Settings']].map(([id, l]) => ({ label: l, hint: 'Go to', run: () => setView(id) }));
   const a = [
     { label: 'Start focus timer', hint: 'Action', run: openTimer },
     { label: 'Quick log', hint: 'Action', run: () => openQuickLog() },
@@ -5686,6 +6368,19 @@ const ACT = {
   'rd-ch': el => epChapter(+el.dataset.d),
   'rd-goto': el => { if (RD.mode === 'epub' && el.dataset.cfi) epGotoCfi(el.dataset.cfi); else rdGo(+el.dataset.p); },
   'rd-invert': () => { S.settings.pdfInvert = !S.settings.pdfInvert; save(); $('#rdStage').classList.toggle('inv', S.settings.pdfInvert); $('#rdInv').classList.toggle('on', S.settings.pdfInvert); if (RD.mode === 'epub') rdEpubTheme(); },
+  'pm-tab': el => { if (PM_TABS.some(t => t[0] === el.dataset.v && t[2])) { PM.tab = el.dataset.v; pmSave(); renderPhilo(); } },
+  'pm-lexf': el => { if (PM_LEXF.some(x => x[0] === el.dataset.v)) { PM.lexF = el.dataset.v; pmSave(); renderPhilo(); } },
+  'pm-mast': el => { const id = el.dataset.id, v = el.dataset.v; if (!PM_ISMS.some(x => x.id === id) || !['u', 's', 'i'].includes(v)) return; if (v === 'u') delete PM.mast[id]; else PM.mast[id] = v; pmSave(); renderPhilo(); },
+  'pm-th': el => openThinkerProfile(el.dataset.id),
+  'pm-thclose': () => closeThinkerProfile(),
+  'pm-dirc': el => { if (PM_CATS.some(c => c[0] === el.dataset.v)) { PM.dirC = el.dataset.v; pmSave(); renderPhilo(); } },
+  'pm-qcopy': el => { const t = PM_TH.find(x => x.id === PM.th), q = t && t.q[+el.dataset.i]; if (!q) return; const txt = '\u201c' + q[0] + '\u201d \u2014 ' + q[1];
+    const ok = () => { el.textContent = 'Copied'; setTimeout(() => { el.textContent = 'Copy'; }, 1400); };
+    const fb = () => { const a = document.createElement('textarea'); a.value = txt; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select(); try { document.execCommand('copy'); ok(); } catch (e) {} a.remove(); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(ok, fb); else fb(); },
+  'pm-open': el => { PM.open = PM.open === el.dataset.id ? '' : el.dataset.id; pmSave(); renderPhilo(); },
+  'pm-done': el => { const id = el.dataset.id; if (PM.done[id]) delete PM.done[id]; else PM.done[id] = 1; pmSave(); renderPhilo(); },
+  'pm-jump': el => { const s = PM_STEPS.find(x => x.id === el.dataset.id); if (!s || !PM_TABS.find(t => t[0] === s.tab)[2]) return; PM.tab = s.tab; pmSave(); renderPhilo(); const t = s.a && document.getElementById(s.a); if (t) t.scrollIntoView({ block: 'start', behavior: 'smooth' }); },
   'md-tab': el => { S.ui.mediaTab = el.dataset.v; save(); renderMedia(); },
   'md-shelf': el => { S.ui.mediaShelf = el.dataset.v; save(); renderMedia(); },
   'md-type': el => {
@@ -6130,7 +6825,11 @@ window.addEventListener('appinstalled', () => { installEvt = null; $('#installBt
 function setupApp() {
   if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) $('#installNote').textContent = 'Running as an installed app. Data stays on this device; export a backup now and then.';
   if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
-    navigator.serviceWorker.register('sw.js').then(r => { SWR = r; }).catch(() => { });
+    const hadSW = !!navigator.serviceWorker.controller;
+    navigator.serviceWorker.register('sw.js', { updateViaCache: 'none' }).then(r => { SWR = r; r.update().catch(() => { }); }).catch(() => { });
+    // a new version took over: reload once so the fresh page shows (only when updating, never on first install)
+    let swReloaded = false;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!hadSW || swReloaded) return; swReloaded = true; location.reload(); });
     navigator.serviceWorker.addEventListener('message', e => { if (e.data && e.data.type === 'stoa-view') setView(e.data.view); });
   }
   const q = new URLSearchParams(location.search);
@@ -6177,7 +6876,7 @@ function seedBriefings() { for (let i = 6; i >= 0; i--) { const k = dkey(addDays
   refreshWeather(false);
   setInterval(tick, 1000);
   setInterval(() => { renderHeader(); refreshWeather(false); renderReminders(); renderEinstein(); }, 60e3);
-  setupApp(); setupSpotlight(); setupSheet(); setupMagnetic(); setupPixels(); bkPreview(); setupReader(); mdPreview();
+  setupApp(); setupSpotlight(); setupSheet(); setupMagnetic(); setupPixels(); bkPreview(); setupReader(); mdPreview(); renderPhilo();
   if (GT().running && gtRem() <= 0) gtFinish(); else gtSync();   // a Gem timer that ended while the app was closed asks for its takeaway now
   const ein = $('#ein');
   ein.addEventListener('mouseenter', () => { ein.classList.remove('shut'); renderEinstein(); });
