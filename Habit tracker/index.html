@@ -861,6 +861,14 @@ body.ein-on main{padding-bottom:110px}
   .bk-c .btn{height:40px;font-size:12px}
 }
 
+.tb-pl{margin-bottom:12px}
+.tb-pl-bar{display:flex;height:8px;border-radius:999px;overflow:hidden;gap:2px;margin-bottom:10px}
+.tb-pl-bar i{display:block;min-width:3px}
+.tb-pl-l{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:12px;color:var(--silver)}
+.tb-pl-l span{display:inline-flex;align-items:center;gap:6px}
+.tb-pl-l span>i{width:8px;height:8px;border-radius:2px;display:inline-block}
+.tb-pl-l b{color:#fff;font-weight:600;font-variant-numeric:tabular-nums}
+.tb-pl-t{margin-left:auto}
 /* Philosophy: mastery & reference system */
 .pm-compass{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
 .pm-step{position:relative;display:flex;flex-direction:column;gap:4px;padding:12px 12px 12px;border-radius:12px;background:var(--raise);border:1px solid var(--line);transition:var(--tx)}
@@ -1541,11 +1549,11 @@ button,a,input,select,label{-webkit-tap-highlight-color:transparent;touch-action
       <div class="vh">
         <div><h2>Day Planner</h2><p id="tbSub">A different time-blocked schedule for every day of the week.</p></div>
         <div class="row tb-act">
-          <button class="btn" data-act="tb-copy"><i data-ic="copy" data-s="13"></i>Copy Day To…</button>
+          <button class="btn" data-act="tb-master" title="Replace all 7 days with the Master Schedule"><i data-ic="refresh" data-s="13"></i>Load Master Schedule</button><button class="btn" data-act="tb-copy"><i data-ic="copy" data-s="13"></i>Copy Day To…</button>
           <button class="btn" data-act="tb-ics"><i data-ic="caldown" data-s="13"></i>Export Day to Calendar (.ics)</button>
         </div>
       </div>
-      <div class="tb-days" id="tbDays" role="tablist" aria-label="Day of the week"></div>
+      <div class="tb-days" id="tbDays" role="tablist" aria-label="Day of the week"></div><div class="card tb-pl" id="tbPillars" hidden></div>
       <div class="tb-grid">
         <div class="card" id="tbCard"></div>
         <div class="col">
@@ -2581,10 +2589,48 @@ const TB_CATS = {
   gem: { label: 'Gem Mentor', c: '#F0ABFC' },
   workout: { label: 'Workout', c: '#86EFAC' },
   school: { label: 'School / Exam Prep', c: '#93C5FD' },
-  rest: { label: 'Rest', c: '#71717A' }
+  rest: { label: 'Rest', c: '#71717A' },
+  mathphys: { label: 'Math & Physics', c: '#FCD34D' },
+  english: { label: 'English Mastery', c: '#C4B5FD' },
+  iq: { label: 'IQ Logic', c: '#67E8F9' },
+  read: { label: 'Reading & Hobby', c: '#FDBA74' }
 };
 const TB_ORDER = [1, 2, 3, 4, 5, 6, 0], TB_LATE_GRACE = 10;   // minutes after the end that still count as on time
 const TB_TEMPLATE = [['07:30', '08:00', 'Morning recall', 'study'], ['08:00', '14:30', 'School', 'school'], ['16:30', '18:00', 'Deep study block', 'study'], ['18:15', '19:00', 'Workout', 'workout'], ['20:00', '20:25', 'Gem mentor session', 'gem'], ['22:30', '23:00', 'Wind down', 'rest']];
+/* Master week: locked school classes + 8 Gems + gym, reading and hobby slots. Keyed by Date.getDay() (0 = Sun). */
+const TB_MASTER = {
+  1: [['08:00', '09:35', 'Geography', 'school'], ['09:40', '11:25', 'Math', 'school'], ['11:30', '13:05', 'PE', 'school'], ['14:30', '16:05', 'Math 11A (306)', 'school'], ['16:10', '17:45', 'Physics 11AB (203)', 'school'],
+    ['18:45', '19:25', 'New Words + English Speaking', 'english'], ['19:45', '20:15', 'IQ Logic drill', 'iq'], ['21:30', '22:10', 'Philosophy & book reading (wind-down)', 'read']],
+  2: [['08:00', '09:35', 'Physics', 'school'], ['09:40', '11:25', 'English', 'school'], ['11:30', '13:05', 'Math (Elective)', 'school'],
+    ['14:00', '15:30', 'Greatest Mathematician: deep work', 'mathphys'], ['15:45', '16:30', 'Hobby / personal skill', 'read'], ['17:00', '18:30', 'Gym: strength training', 'workout'],
+    ['19:30', '20:45', 'English Immersion: Reading + Words + Grammar + Writing', 'english'], ['21:45', '22:30', 'Philosophy & book reading (wind-down)', 'read']],
+  3: [['08:00', '09:35', 'Chemistry', 'school'], ['09:40', '11:25', 'Social Studies', 'school'], ['11:30', '13:05', 'Traditional Script', 'school'], ['13:10', '13:55', 'English', 'school'], ['14:30', '16:05', 'English 11A (306)', 'school'],
+    ['17:00', '18:30', 'Greatest Physicist: deep work', 'mathphys'], ['19:30', '20:00', 'New Words + Grammar drill', 'english'], ['20:15', '20:45', 'IQ Logic drill', 'iq'],
+    ['21:00', '21:45', 'Hobby / personal skill', 'read'], ['21:50', '22:30', 'Philosophy & book reading (wind-down)', 'read']],
+  4: [['08:00', '08:45', 'Math', 'school'], ['08:50', '09:35', 'History', 'school'], ['09:40', '11:25', 'English (Elective)', 'school'], ['11:30', '13:05', 'Project Work', 'school'], ['14:30', '16:05', 'Physics 11AB (203)', 'school'],
+    ['17:00', '18:30', 'Gym: strength training', 'workout'], ['19:30', '20:30', 'Greatest Mathematician: problem set', 'mathphys'], ['20:45', '21:15', 'English Writing + Speaking drill', 'english'],
+    ['21:45', '22:30', 'Philosophy & book reading (wind-down)', 'read']],
+  5: [['08:00', '09:35', 'Biology', 'school'], ['09:40', '11:25', 'English (Elective)', 'school'], ['11:30', '13:05', 'Mongolian Lit', 'school'], ['14:30', '16:05', 'Math 11A (306)', 'school'], ['16:10', '17:45', 'Physics 11AB (306)', 'school'],
+    ['18:45', '19:25', 'New Words + English Speaking', 'english'], ['19:45', '20:45', 'Hobby / personal skill', 'read'], ['21:30', '22:10', 'Philosophy & book reading (wind-down)', 'read']],
+  6: [['08:30', '10:30', 'Lock-In: Greatest Mathematician', 'mathphys'], ['10:45', '12:15', 'Lock-In: Greatest Physicist', 'mathphys'], ['13:30', '14:45', 'English Immersion: Reading + Words + Grammar + Writing', 'english'],
+    ['15:00', '15:45', 'IQ Logic: puzzle set', 'iq'], ['17:00', '18:30', 'Gym: strength training', 'workout'], ['19:30', '21:00', 'Hobby / personal skill (long session)', 'read'], ['21:45', '22:30', 'Philosophy & book reading (wind-down)', 'read']],
+  0: [['09:00', '11:00', 'Lock-In: Physics + Math problem sets', 'mathphys'], ['11:15', '12:30', 'English Immersion: essay + speaking recording', 'english'], ['14:00', '15:30', 'Hobby / personal skill (long session)', 'read'],
+    ['16:00', '17:00', 'Light movement: walk / mobility', 'workout'], ['19:00', '19:45', 'Weekly review & plan next week', 'study'], ['20:00', '21:00', 'Book reading (long session)', 'read']]
+};
+const TB_PILLARS = [['School', ['school'], '#93C5FD'], ['Math / Physics', ['mathphys'], '#FCD34D'], ['English', ['english'], '#C4B5FD'], ['IQ Logic', ['iq'], '#67E8F9'], ['Gym & Health', ['workout'], '#86EFAC'], ['Reading & Hobby', ['read'], '#FDBA74'], ['Other', ['study', 'gem', 'rest'], '#71717A']];
+function tbPillarsHTML() {
+  const tot = {}; TB_PILLARS.forEach(p => { tot[p[0]] = 0; });
+  TB_ORDER.forEach(d => (S.timeBlocks[d] || []).forEach(b => { const p = TB_PILLARS.find(x => x[1].includes(b.cat)) || TB_PILLARS[TB_PILLARS.length - 1]; tot[p[0]] += tbDur(b); }));
+  const all = sum(Object.values(tot)); if (!all) return '';
+  const rows = TB_PILLARS.filter(p => tot[p[0]]);
+  return `<div class="tb-pl-bar" role="img" aria-label="Weekly hours by pillar">${rows.map(p => `<i style="flex:${tot[p[0]]};background:${p[2]}" title="${p[0]} · ${fmtDur(tot[p[0]])}"></i>`).join('')}</div>
+    <div class="tb-pl-l">${rows.map(p => `<span><i style="background:${p[2]}"></i>${p[0]} <b>${fmtDur(tot[p[0]])}</b></span>`).join('')}<span class="tb-pl-t">Week total <b>${fmtDur(all)}</b></span></div>`;
+}
+function tbLoadMaster() {
+  if (!confirm('Load the Master Schedule? This replaces the time blocks on all 7 days (Mon–Sun). Past check-offs stay in your history, and you can still edit any block afterwards.')) return;
+  for (let d = 0; d < 7; d++) S.timeBlocks[d] = (TB_MASTER[d] || []).map(([start, end, title, cat]) => ({ id: 'b' + uid(), start, end, title, cat }));
+  tbEdit = ''; commit(); toast('Master Schedule loaded · Mon–Sun');
+}
 let tbDay = new Date().getDay(), tbEdit = '', tbSig = '';
 const tbMin = t => { const m = /^(\d{2}):(\d{2})$/.exec(t || ''); return m ? +m[1] * 60 + +m[2] : NaN; };
 /* Duration in minutes; an end at or before the start runs past midnight (23:00 – 00:30 = 90) */
@@ -2645,6 +2691,7 @@ function renderSchedule() {
     const k = tbDateOf(d), st = tbStats(d, k);
     return `<button class="tb-d ${d === tbDay ? 'on' : ''} ${d === td ? 'today' : ''}" data-act="tb-day" data-d="${d}" role="tab" aria-selected="${d === tbDay}" title="${DOWL[d]} · ${plural(st.n, 'block')}"><b>${DOW[d]}</b><small>${parseKey(k).getDate()}</small><i style="--p:${st.n ? st.done / st.n : 0}"></i></button>`;
   }).join('');
+  { const pl = $('#tbPillars'), ph = tbPillarsHTML(); pl.hidden = !ph; pl.innerHTML = ph ? `<div class="ch"><div class="ct">Weekly balance · planned hours per pillar</div></div>${ph}` : ''; }
   /* Selected day */
   const d = tbDay, k = tbDateOf(d), bl = tbSorted(d), st = tbStats(d, k), isToday = k === tk;
   const card = $('#tbCard'), ae = document.activeElement, typing = card.contains(ae) && /^(INPUT|SELECT)$/.test(ae.tagName) && ae.form && ae.form.dataset.form === 'blk' && !ae.form.dataset.id;
@@ -6273,6 +6320,7 @@ const ACT = {
     S.timeBlocks[tbDay] = TB_TEMPLATE.map(([start, end, title, cat]) => ({ id: 'b' + uid(), start, end, title, cat }));
     commit(); toast(`School-day template added to ${DOWL[tbDay]}. Edit any block to fit.`);
   },
+  'tb-master': () => tbLoadMaster(),
   'tb-copy': () => { if (!(S.timeBlocks[tbDay] || []).length) { toast(`${DOWL[tbDay]} has no blocks to copy yet`); return; } openTbCopy(); },
   'tb-ics': () => {
     const r = tbICS(tbDay); if (!r) { toast(`${DOWL[tbDay]} has no blocks to export`); return; }
