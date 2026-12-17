@@ -2012,6 +2012,7 @@ const I18N = { mn: {
   'Batch translate': 'Багцаар орчуулах', 'sections': 'хэсэг', 'pages': 'хуудас', 'translated': 'орчуулсан', 'cached': 'хадгалагдсан', 'failed': 'амжилтгүй', 'paused': 'түр зогссон', 'Resume': 'Үргэлжлүүлэх', 'Pause': 'Түр зогсоох', 'Re-translate cached': 'Хадгалсныг дахин орчуулах', 'Start': 'Эхлэх', 'Last run': 'Сүүлийн удаа', 'Batch finished': 'Багц дууслаа', 'Dismiss': 'Хаах',
   'Open a page to translate.': 'Орчуулах хуудсаа нээ.', 'No extractable text on this page (scanned PDF) — paste text manually to translate': 'Энэ хуудаснаас текст гаргах боломжгүй (сканнердсан PDF) — орчуулахын тулд текстээ гараар буулга', 'Paste the English text of this page. Blank lines separate paragraphs.': 'Энэ хуудасны англи текстийг буулга. Хоосон мөр догол мөрийг тусгаарлана.', 'Save & translate': 'Хадгалаад орчуулах', 'Not translated yet.': 'Орчуулаагүй байна.', 'Edit saved': 'Засвар хадгалагдлаа', 'Already translated (cached)': 'Аль хэдийн орчуулсан (хадгалагдсан)', 'Translator settings saved': 'Орчуулагчийн тохиргоо хадгалагдлаа', 'Pick a range between': 'Хүрээ сонго:', 'Not a STOA reader translation pack': 'STOA уншигчийн орчуулгын багц биш',
   'Cannot reach Ollama (offline or blocked by CORS)': 'Ollama-д холбогдож чадсангүй (унтарсан эсвэл CORS хаасан)', 'No model selected': 'Загвар сонгоогүй', 'Ollama is running but has no models': 'Ollama ажиллаж байгаа ч загвар суулгаагүй', 'The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.': 'Хөтчийн өөрийн үзүүлэгч хуудасны текстийг өгдөггүй. PDF.js ачаалагдсан үед дахин нээ, эсвэл текстээ буулга.',
+  'AI prompt': 'AI prompt', 'Translate with Claude / Gemini / ChatGPT': 'Claude / Gemini / ChatGPT-ээр орчуулах', 'best quality · text is sent to that service': 'хамгийн сайн чанар · текст тэр үйлчилгээ рүү очно', 'Copy prompt': 'Prompt хуулах', '2. Paste it into Claude, Gemini or ChatGPT. 3. Copy the whole reply and paste it below.': '2. Claude, Gemini эсвэл ChatGPT руу буулга. 3. Хариуг бүтнээр нь хуулж доор буулга.', 'Keep it to about 5 pages per message so the reply is not cut off.': 'Хариу тасрахгүйн тулд нэг удаад 5 орчим хуудас явуул.', 'Save translation': 'Орчуулга хадгалах', 'At most 15 pages per prompt': 'Нэг prompt-д дээд тал нь 15 хуудас', 'Prompt copied — paste it into Claude or Gemini': 'Prompt хуулагдлаа — Claude эсвэл Gemini руу буулга', 'Paste the AI reply first': 'Эхлээд AI-ийн хариуг буулга', 'No [pg#.p#] tags found in the pasted reply': 'Буулгасан хариунд [pg#.p#] шошго олдсонгүй',
   /* weekdays */
   'Mon': 'Да', 'Tue': 'Мя', 'Wed': 'Лх', 'Thu': 'Пү', 'Fri': 'Ба', 'Sat': 'Бя', 'Sun': 'Ня', 'MON': 'ДА', 'TUE': 'МЯ', 'WED': 'ЛХ', 'THU': 'ПҮ', 'FRI': 'БА', 'SAT': 'БЯ', 'SUN': 'НЯ'
 } };
@@ -2640,7 +2641,7 @@ function setLang(l) {
       <button class="btn rd-tg" data-act="rd-notes" id="rdNotesBtn" aria-label="Book notes and quotes"><i data-ic="doc" data-s="13"></i><span id="rdNoteCnt">Notes</span></button>
       <button class="btn rd-tg" data-act="dict-open" id="rdDictBtn" aria-label="Dictionary"><span class="dict-aa">Aa</span><span class="dict-lbl">Dictionary</span></button>
       <div class="seg rt-seg" role="group" aria-label="Reading language" data-noi18n><button type="button" data-act="rt" data-op="mode" data-v="en">EN</button><button type="button" data-act="rt" data-op="mode" data-v="mn">MN</button><button type="button" data-act="rt" data-op="mode" data-v="split">EN | MN</button></div>
-      <button class="btn rd-tg rt-go" data-act="rt" data-op="tool-page" id="rtPageBtn">Translate Page</button><button class="btn rd-tg" data-act="rt" data-op="batch" id="rtBatchBtn">Batch</button><button class="btn icon rd-tg" data-act="rt" data-op="set" id="rtSetBtn" title="Translator Settings" aria-label="Translator Settings"><i data-ic="gear" data-s="14"></i></button>
+      <button class="btn rd-tg rt-go" data-act="rt" data-op="tool-page" id="rtPageBtn">Translate Page</button><button class="btn rd-tg" data-act="rt" data-op="batch" id="rtBatchBtn">Batch</button><button class="btn rd-tg" data-act="rt" data-op="ai" id="rtAiBtn">AI prompt</button><button class="btn icon rd-tg" data-act="rt" data-op="set" id="rtSetBtn" title="Translator Settings" aria-label="Translator Settings"><i data-ic="gear" data-s="14"></i></button>
     </div>
   </div>
   <div class="rd-body">
@@ -6660,7 +6661,7 @@ async function rtChat(text, onTok, signal) {
   if (!RT.set.model) { const e = new Error('No model selected'); e.nomodel = true; throw e; }
   const tg = /translategemma/i.test(RT.set.model);
   const messages = tg ? [{ role: 'user', content: RT_TG + text }] : [{ role: 'system', content: rtSystem(text) }, { role: 'user', content: text }];
-  const res = await fetch(rtBase() + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ model: RT.set.model, messages, stream: true, options: { temperature: 0.2 } }) });
+  const res = await fetch(rtBase() + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ model: RT.set.model, messages, stream: true, keep_alive: '30m', options: { temperature: 0.2, num_ctx: 2048 } }) });
   if (!res.ok) { let m = ''; try { m = (await res.json()).error || ''; } catch (e) { } const e = new Error(m || 'HTTP ' + res.status); e.http = res.status; throw e; }
   const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '', out = '';
   for (;;) {
@@ -6783,6 +6784,11 @@ function rtPane() {
         <div class="rt-row"><button class="btn sm" data-act="rt" data-op="pause">${J.paused ? t('Resume') : t('Pause')}</button><button class="btn ghost sm" data-act="rt" data-op="stop">${t('Stop')}</button></div>`
       : `<div class="rt-row rt-mono">${RD.mode === 'epub' ? '§' : 'p.'} <input class="inp num" id="rtFrom" type="number" min="1" max="${max}" value="${cur}"> → <input class="inp num" id="rtTo" type="number" min="1" max="${max}" value="${Math.min(max, cur + 20)}"><label class="rt-chk"><input type="checkbox" id="rtOver"> ${t('Re-translate cached')}</label><button class="btn sm white" data-act="rt" data-op="batch-go"${J ? ' disabled' : ''}>${t('Start')}</button></div>
         ${B && B.state !== 'run' ? `<div class="rt-row rt-mono">${t('Last run')}: ${B.done} ${t('translated')} · ${B.skip} ${t('cached')} · ${B.fail.length} ${t('failed')}${B.fail.length ? ` (${B.fail.slice(0, 8).map(f => RD.mode === 'epub' ? f.n + 1 : f.n).join(', ')}${B.fail.length > 8 ? '…' : ''})` : ''}</div>` : ''}`}</div>` : '';
+  const aip = RT.panel === 'ai' ? `<div class="rt-drw"><div class="rt-dh">${t('Translate with Claude / Gemini / ChatGPT')}<small>${t('best quality · text is sent to that service')}</small></div>
+      <div class="rt-row rt-mono">1. ${RD.mode === 'epub' ? '§' : 'p.'} <input class="inp num" id="rtAiFrom" type="number" min="1" max="${max}" value="${cur}"> → <input class="inp num" id="rtAiTo" type="number" min="1" max="${max}" value="${Math.min(max, cur + 4)}"><button class="btn sm white" data-act="rt" data-op="ai-copy">${t('Copy prompt')}</button><span>${RT.aiInfo ? esc(RT.aiInfo) : ''}</span></div>
+      <small class="rt-tip">${t('2. Paste it into Claude, Gemini or ChatGPT. 3. Copy the whole reply and paste it below.')} ${t('Keep it to about 5 pages per message so the reply is not cut off.')}</small>
+      <textarea class="ta rt-paste" id="rtAiReply" rows="5" placeholder="[pg4.p0] …"></textarea>
+      <div class="rt-row"><span style="flex:1"></span><button class="btn sm white" data-act="rt" data-op="ai-paste">${t('Save translation')}</button></div></div>` : '';
   const head = `<div class="rt-h"><span class="rt-mono">${u ? esc(u.label) : '—'}</span>${rtDone(r) ? `<span class="rt-badge">MN CACHED${r.model ? ' · ' + esc(r.model) : ''}</span>` : r && r.paras && r.paras.some(x => x.mn) ? `<span class="rt-badge part">MN ${r.paras.filter(x => x.mn).length}/${r.paras.length}</span>` : ''}<span style="flex:1"></span>
       <button class="btn icon" data-act="rt" data-op="font" data-d="-1" aria-label="Smaller text">A−</button><button class="btn icon" data-act="rt" data-op="font" data-d="1" aria-label="Larger text">A+</button>
       ${J && J.kind === 'page' ? `<button class="btn sm" data-act="rt" data-op="stop">${t('Stop')}</button>` : rtDone(r) ? `<button class="btn ghost sm" data-act="rt" data-op="retr"${J ? ' disabled' : ''}>${t('Re-translate Page')}</button>` : ''}</div>`;
@@ -6792,7 +6798,7 @@ function rtPane() {
   else if (RT.noText || u.kind === 'native' && !(r && r.paras)) body = `<div class="rt-empty">${u.kind === 'native' ? t('The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.') : t('No extractable text on this page (scanned PDF) — paste text manually to translate')}<textarea class="ta rt-paste" id="rtPaste" rows="7" placeholder="${t('Paste the English text of this page. Blank lines separate paragraphs.')}"></textarea><button class="btn sm white" data-act="rt" data-op="paste">${t('Save & translate')}</button></div>`;
   else if (!r || !r.paras) body = `<div class="rt-empty">${t('Not translated yet.')}<button class="btn sm white" data-act="rt" data-op="page"${J ? ' disabled' : ''}>${t('Translate Page')}</button></div>`;
   else body = `<div class="rt-col" id="rtBody" data-noi18n style="font-size:${S2.font}px">${r.paras.map((x, i) => `<p class="rt-p${x.mn ? '' : ' todo'}${/^[^a-zа-я]{3,70}$/.test(x.en) && x.en === x.en.toUpperCase() ? ' head' : ''}" data-i="${i}" title="${esc(x.en.slice(0, 300))}" ${x.mn && !J ? 'contenteditable="true" spellcheck="false"' : ''}>${x.mn ? esc(x.mn) : `<span class="rt-src">${esc(x.en)}</span>`}</p>`).join('')}</div>`;
-  p.innerHTML = head + diag + set + bt + `<div class="rt-scroll">${body}</div>`;
+  p.innerHTML = head + diag + set + bt + aip + `<div class="rt-scroll">${body}</div>`;
   const col = $('#rtBody');
   if (col) col.addEventListener('focusout', async e => {
     const el = e.target.closest('.rt-p[contenteditable]'); if (!el || !RT.rec) return;
@@ -6806,7 +6812,7 @@ function rtTool() {
   b.textContent = RT.job ? t('Translating…') : rtDone(RT.rec) && RT.unit && RT.unit.key === (rtUnitNow() || {}).key ? t('Re-translate Page') : t('Translate Page');
   b.disabled = !!RT.job;
   $$('#reader [data-act="rt"][data-op="mode"]').forEach(x => x.classList.toggle('on', x.dataset.v === RT.set.mode));
-  $('#rtBatchBtn').classList.toggle('on', RT.panel === 'batch'); $('#rtSetBtn').classList.toggle('on', RT.panel === 'set');
+  $('#rtBatchBtn').classList.toggle('on', RT.panel === 'batch'); $('#rtAiBtn').classList.toggle('on', RT.panel === 'ai'); $('#rtSetBtn').classList.toggle('on', RT.panel === 'set');
 }
 function rtShowPanel(name) { RT.panel = RT.panel === name ? '' : name; if (RT.set.mode === 'en' && RT.panel) { RT.set.mode = 'split'; rtSaveSet(); } rtApplyMode(); rtPane(); }
 async function rtExport() {
@@ -6864,10 +6870,86 @@ async function rtOp(op, el) {
       await rtPut(rtKey(RT.unit), { paras: paras.map(en => ({ en, mn: '' })), model: '', at: Date.now(), manual: true });
       RT.noText = false; RT.rec = await rtGet(rtKey(RT.unit)); return rtRunPage(false);
     }
+    case 'ai': return rtShowPanel('ai');
+    case 'ai-copy': {
+      const max = RD.mode === 'epub' ? RD.ep.spine.length : RD.pages, off = RD.mode === 'epub' ? 1 : 0;
+      const a = Math.round(+$('#rtAiFrom').value), z = Math.round(+$('#rtAiTo').value);
+      if (!(a >= 1 && z >= a && z <= max)) { toast(`Pick a range between 1 – ${max}`); return; }
+      if (z - a > 14) { toast(t('At most 15 pages per prompt')); return; }
+      try {
+        const r = await rtAiPrompt(a - off, z - off);
+        if (!r.count) { toast(t('No extractable text on this page (scanned PDF) — paste text manually to translate'), 4200); return; }
+        try { await navigator.clipboard.writeText(r.text); } catch (e) { const ta = document.createElement('textarea'); ta.value = r.text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); }
+        RT.aiInfo = `✓ ${r.count} ¶ · ${(r.text.length / 1000).toFixed(1)}k${r.skipped ? ` · ${r.skipped} no text` : ''}`; rtPane(); toast(t('Prompt copied — paste it into Claude or Gemini'), 3600);
+      } catch (e) { RT.diag = { t: e.message, steps: [] }; rtPane(); }
+      return;
+    }
+    case 'ai-paste': {
+      const v = $('#rtAiReply').value; if (!v.trim()) { toast(t('Paste the AI reply first')); return; }
+      try { const r = await rtAiApply(v); toast(`✓ ${r.n} ¶ · ${r.pages} ${t('pages')}${r.miss ? ` · ${r.miss} ${t('skipped')}` : ''}`, 3800); RT.aiInfo = ''; if (RT.set.mode === 'en') { RT.set.mode = 'split'; rtSaveSet(); rtApplyMode(); } await rtSync(true); }
+      catch (e) { toast(e.message, 4200); }
+      return;
+    }
     case 'exp': return rtExport();
     case 'imp': return rtImport();
   }
 }
+/* ---- External AI round-trip: copy a tagged prompt for N pages, paste the reply back into the cache ---- */
+async function rtAiPrompt(from, to) {
+  const b = rdBook(), parts = [], tags = []; let skipped = 0, allText = '';
+  for (let n = from; n <= to; n++) {
+    const u = rtUnitAt(n), key = rtKey(u); let rec = await rtGet(key);
+    if (!rec || !rec.paras || !rec.paras.length) {
+      const en = await rtExtract(u);
+      if (en === null) throw Object.assign(new Error('The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.'), { native: true });
+      if (!en.length) { skipped++; continue; }
+      rec = { paras: en.map(t => ({ en: t, mn: '' })), model: '', at: Date.now() }; await rtPut(key, rec);
+    }
+    rec.paras.forEach((p, i) => { if (!/[A-Za-z]/.test(p.en)) return; const tag = `${u.key}.p${i}`; tags.push(tag); parts.push(`[${tag}] ${p.en}`); allText += p.en + '\n'; });
+  }
+  if (!parts.length) return { text: '', count: 0, skipped };
+  const gl = typeof lbGlossFor === 'function' ? lbGlossFor(allText) : [];
+  const text = `You are an award-winning literary translator from English into modern Mongolian (Cyrillic script).
+
+Translate the passage below from "${b ? b.title : 'the book'}"${b && b.author ? ` by ${b.author}` : ''}.
+
+RULES
+1. Write natural, idiomatic, literary Mongolian with authentic SOV word order and active verbs. Never translate word-for-word; recast each sentence the way a skilled Mongolian novelist would write it.
+2. Preserve meaning, tone, irony, imagery and rhythm. Do not summarize, explain, soften, censor or add anything.
+3. Transliterate names consistently by standard Mongolian convention (e.g. Raskolnikov → Раскольников, Sonya → Соня, Petersburg → Петербург). Keep the same spelling every time.
+4. Dialogue: use the Mongolian dash convention (—) consistently.
+5. Headings stay headings (e.g. PART ONE → НЭГДҮГЭЭР ХЭСЭГ).${gl.length ? `
+6. Use these glossary renderings exactly:
+${gl.join('\n')}` : ''}
+
+OUTPUT FORMAT (strict)
+For every source line output exactly one line: the same tag in square brackets, one space, then the Mongolian translation of that paragraph. Keep the same order. All ${tags.length} tags must appear. No other text, no notes, no markdown, no code block.
+Example:
+[${tags[0]}] …
+
+SOURCE
+${parts.join('\n\n')}`;
+  return { text, count: tags.length, skipped };
+}
+function rtAiParse(reply) {
+  const out = {}, s = reply.replace(/\r/g, '').replace(/\*\*/g, '').replace(/^\s*```\w*\s*|\s*```\s*$/g, '');
+  const re = /\[((?:pg|s)\d+)\.p(\d+)\]\s*([\s\S]*?)(?=\n?\s*\[(?:pg|s)\d+\.p\d+\]|$)/g; let m;
+  while ((m = re.exec(s))) { const v = m[3].trim(); if (v) (out[m[1]] = out[m[1]] || {})[+m[2]] = v; }
+  return out;
+}
+async function rtAiApply(reply) {
+  const map = rtAiParse(reply), keys = Object.keys(map);
+  if (!keys.length) throw new Error(t('No [pg#.p#] tags found in the pasted reply'));
+  let n = 0, miss = 0;
+  for (const k of keys) {
+    const key = RD.id + '|' + k, rec = await rtGet(key);
+    if (!rec || !rec.paras) { miss += Object.keys(map[k]).length; continue; }
+    Object.entries(map[k]).forEach(([i, v]) => { const p = rec.paras[+i]; if (p) { p.mn = v.slice(0, 20000); p.ed = false; n++; } else miss++; });
+    rec.model = 'external AI'; rec.at = Date.now(); await rtPut(key, rec);
+  }
+  return { n, miss, pages: keys.length };
+}
+
 /* page changes in the reader → keep the MN pane on the same page */
 { const _rdBar = rdBar; rdBar = function () { _rdBar(); if (RD.id) { rtSync(); rtTool(); } }; }
 { const _close = closeReader; closeReader = function () { if (RT.job) { RT.job.stop = true; try { RT.job.ctl.abort(); } catch (e) { } } RT.unit = null; RT.rec = null; RT.panel = ''; RT.diag = null; _close(); }; }
