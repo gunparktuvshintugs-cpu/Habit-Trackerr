@@ -1404,7 +1404,7 @@ body.ein-on main{padding-bottom:110px}
 .rd-body{flex:1;display:flex;min-height:0;position:relative}
 .rd-stage{flex:1;overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:18px 14px calc(18px + env(safe-area-inset-bottom));min-width:0;overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 .rd-stage canvas{display:block;box-shadow:0 30px 60px -30px rgba(0,0,0,.9),0 0 0 1px rgba(255,255,255,.06);background:#EAE6DF;transition:opacity .18s var(--ease)}
-.rd-stage.inv canvas{filter:invert(.88) hue-rotate(180deg);box-shadow:none}   /* a shadow would invert into a glow */
+.rd-stage.inv canvas,.rd-stage.inv iframe{filter:invert(.91) hue-rotate(180deg);box-shadow:none}   /* a shadow would invert into a glow */
 .rd-stage canvas.busy{opacity:.55}
 .rd-stage iframe{width:100%;height:100%;border:0;background:#111111}
 .rd-stage.scroll{display:block;overflow-y:auto;scroll-behavior:auto}
@@ -1855,7 +1855,44 @@ html[lang=mn] .seg button{letter-spacing:.02em}
 .lb-pdf{width:100%;height:100%;min-height:70vh;border:0;background:var(--bg-surface)}
 .lb-next{display:block;margin:20px auto 0}
 html[lang=mn] .lb-txt .mn,.lb-txt.mn p{line-height:1.85}
-@media (max-width:900px){.lb-main{grid-template-columns:1fr}.lb-toc{display:none}.lb-pair{grid-template-columns:1fr;gap:4px}.lb-read{padding:16px 6px 80px}}</style>
+@media (max-width:900px){.lb-main{grid-template-columns:1fr}.lb-toc{display:none}.lb-pair{grid-template-columns:1fr;gap:4px}.lb-read{padding:16px 6px 80px}}/* Reader translation pane */
+.rt-seg button{height:26px;padding:0 9px;font-family:var(--font-mono);font-size:10.5px}
+.rd.tr-mn #rdStage{display:none}
+.rd-tr{flex:1;min-width:0;display:flex;flex-direction:column;background:#0E0E0E;border-left:1px solid var(--line-subtle)}
+.rd-tr[hidden]{display:none}
+.rd.tr-mn .rd-tr{border-left:0}
+.rt-h{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line-subtle);flex:none}
+.rt-mono,.rt-h .rt-mono{font-family:var(--font-mono);font-size:11px;color:var(--ink-secondary)}
+.rt-badge{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--accent);border:1px solid rgba(199,142,69,.4);padding:1px 6px}
+.rt-badge.part{color:var(--ink-secondary);border-color:var(--line-default)}
+.rt-scroll{flex:1;overflow-y:auto;padding:26px 22px 80px}
+.rt-col{max-width:68ch;margin:0 auto;font-family:Georgia,"Times New Roman","Segoe UI",serif;line-height:1.75;color:#EAE6DF}
+.rt-p{margin:0 0 1em;outline:none;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+.rt-p[contenteditable]:hover{border-left-color:var(--line-strong)}
+.rt-p[contenteditable]:focus{border-left-color:var(--accent);background:#121212}
+.rt-p.head{font-family:var(--font-mono);font-size:.72em;letter-spacing:.12em;color:var(--ink-secondary);text-align:center;margin:1.4em 0}
+.rt-p.busy{border-left-color:var(--accent)}
+.rt-src{color:var(--ink-muted)}
+.rt-empty{max-width:68ch;margin:40px auto;color:var(--ink-secondary);display:grid;gap:12px;justify-items:start;line-height:1.6}
+.rt-paste{width:100%;height:auto;padding:10px 12px;resize:vertical;line-height:1.6}
+.rt-diag{margin:10px 14px 0;padding:12px 14px;border:1px solid rgba(166,76,67,.55);background:rgba(166,76,67,.06);font-size:12.5px;flex:none}
+.rt-diag b{display:block;color:var(--ink-primary);margin-bottom:6px}
+.rt-diag ol{margin:0 0 8px 18px;color:var(--ink-secondary);line-height:1.7}
+.rt-diag code,.rt-tip code{font-family:var(--font-mono);font-size:11.5px;color:var(--accent);background:#151515;padding:1px 5px}
+.rt-drw{padding:12px 14px;border-bottom:1px solid var(--line-subtle);display:grid;gap:8px;flex:none;background:#111}
+.rt-dh{display:flex;align-items:baseline;gap:10px;font-size:13px}
+.rt-dh small{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted)}
+.rt-st{font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);margin-left:auto}
+.rt-st.ok{color:var(--sig-ok)}.rt-st.err{color:var(--sig-bad)}.rt-st.testing{color:var(--accent)}
+.rt-row{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.rt-row .inp{flex:1;min-width:160px}
+.rt-row .inp.num{flex:none;width:76px;min-width:0}
+.rt-row .sel{flex:1;min-width:160px}
+.rt-chk{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-secondary)}
+.rt-tip{font-size:11.5px;color:var(--ink-muted);line-height:1.6}
+.rt-prog{height:2px;background:var(--line-default)}
+.rt-prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
+@media (max-width:900px){.rd.tr-split .rd-body{flex-direction:column}.rd.tr-split .rd-tr{border-left:0;border-top:1px solid var(--line-subtle);max-height:55%}}</style>
 <script>
 /* ---------- Global EN ⇄ MN language engine (stoa_lang_v1) ----------
    Translates the rendered UI layer only: text nodes + placeholder/title/aria-label.
@@ -1970,6 +2007,11 @@ const I18N = { mn: {
   'Library storage is unavailable in this browser': 'Энэ хөтөч номын сангийн санах ойг дэмжихгүй байна', 'This pack was made for a different book. Import anyway?': 'Энэ багц өөр номынх. Тэгсэн ч импортлох уу?', 'Enable the local AI bridge first': 'Эхлээд дотоод AI холбоосыг асаа', 'Endpoint must be localhost or 127.0.0.1': 'Хаяг зөвхөн localhost эсвэл 127.0.0.1 байх ёстой', 'This chapter is already fully translated': 'Энэ бүлэг бүрэн орчуулагдсан', 'Translated': 'Орчуулсан', 'Local AI error': 'Дотоод AI алдаа', 'Is the server running with CORS allowed?': 'Сервер CORS зөвшөөрөөд ажиллаж байна уу?',
   'Local AI settings saved': 'Дотоод AI тохиргоо хадгалагдлаа', 'Stopping after the current batch…': 'Энэ багцын дараа зогсоно…', 'Paste some text first': 'Эхлээд текст буулга', 'Translation brief copied': 'Орчуулгын даалгавар хуулагдлаа', 'Clipboard blocked: brief downloaded instead': 'Санах самбар хаалттай тул файлаар татлаа', 'No translations to export yet': 'Экспортлох орчуулга алга', 'Imported': 'Импортолсон', 'paragraphs': 'догол мөр', 'skipped': 'алгассан', 'Pack import failed': 'Багц импортлоход алдаа гарлаа',
   'Scanned PDF: pages are images with no text layer.': 'Сканнердсан PDF: хуудсууд зураг бөгөөд текст давхаргагүй.', 'Fonts use custom (CID/hex) encoding that cannot be decoded without a full PDF engine.': 'Фонт нь тусгай (CID/hex) кодчилолтой тул бүрэн PDF хөдөлгүүргүйгээр тайлж чадахгүй.', 'No reliable text layer could be extracted.': 'Найдвартай текст гаргаж чадсангүй.', 'Text extracted best-effort: reading order and hyphenation may be imperfect.': 'Текстийг боломжоороо гаргалаа: дараалал, үг таслал алдаатай байж болно.',
+  'Translate Page': 'Хуудас орчуулах', 'Re-translate Page': 'Дахин орчуулах', 'Translating…': 'Орчуулж байна…', 'Batch': 'Багцаар', 'Dark Page': 'Бараан хуудас', 'Translator Settings': 'Орчуулагчийн тохиргоо', 'Connected': 'Холбогдсон', 'Not connected': 'Холбогдоогүй', 'Testing…': 'Шалгаж байна…', 'Not tested': 'Шалгаагүй', 'Test Connection': 'Холболт шалгах', 'Test connection to list models': 'Загваруудыг харахын тулд холболтоо шалга',
+  'Strict Literary Glossary': 'Нэр томьёоны хатуу толь', 'TranslateGemma uses its own fixed prompt; the glossary applies to other models.': 'TranslateGemma өөрийн тогтмол заавартай; толь бусад загварт үйлчилнэ.', 'If the test fails under file://, run': 'file:// дээр шалгалт амжилтгүй бол', 'restart Ollama, then': 'Ollama-г дахин эхлүүлээд', 'Export Book MN (.json)': 'Номын MN экспортлох (.json)', 'Import Translation Pack (.json)': 'Орчуулгын багц импортлох (.json)',
+  'Batch translate': 'Багцаар орчуулах', 'sections': 'хэсэг', 'pages': 'хуудас', 'translated': 'орчуулсан', 'cached': 'хадгалагдсан', 'failed': 'амжилтгүй', 'paused': 'түр зогссон', 'Resume': 'Үргэлжлүүлэх', 'Pause': 'Түр зогсоох', 'Re-translate cached': 'Хадгалсныг дахин орчуулах', 'Start': 'Эхлэх', 'Last run': 'Сүүлийн удаа', 'Batch finished': 'Багц дууслаа', 'Dismiss': 'Хаах',
+  'Open a page to translate.': 'Орчуулах хуудсаа нээ.', 'No extractable text on this page (scanned PDF) — paste text manually to translate': 'Энэ хуудаснаас текст гаргах боломжгүй (сканнердсан PDF) — орчуулахын тулд текстээ гараар буулга', 'Paste the English text of this page. Blank lines separate paragraphs.': 'Энэ хуудасны англи текстийг буулга. Хоосон мөр догол мөрийг тусгаарлана.', 'Save & translate': 'Хадгалаад орчуулах', 'Not translated yet.': 'Орчуулаагүй байна.', 'Edit saved': 'Засвар хадгалагдлаа', 'Already translated (cached)': 'Аль хэдийн орчуулсан (хадгалагдсан)', 'Translator settings saved': 'Орчуулагчийн тохиргоо хадгалагдлаа', 'Pick a range between': 'Хүрээ сонго:', 'Not a STOA reader translation pack': 'STOA уншигчийн орчуулгын багц биш',
+  'Cannot reach Ollama (offline or blocked by CORS)': 'Ollama-д холбогдож чадсангүй (унтарсан эсвэл CORS хаасан)', 'No model selected': 'Загвар сонгоогүй', 'Ollama is running but has no models': 'Ollama ажиллаж байгаа ч загвар суулгаагүй', 'The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.': 'Хөтчийн өөрийн үзүүлэгч хуудасны текстийг өгдөггүй. PDF.js ачаалагдсан үед дахин нээ, эсвэл текстээ буулга.',
   /* weekdays */
   'Mon': 'Да', 'Tue': 'Мя', 'Wed': 'Лх', 'Thu': 'Пү', 'Fri': 'Ба', 'Sat': 'Бя', 'Sun': 'Ня', 'MON': 'ДА', 'TUE': 'МЯ', 'WED': 'ЛХ', 'THU': 'ПҮ', 'FRI': 'БА', 'SAT': 'БЯ', 'SUN': 'НЯ'
 } };
@@ -2594,13 +2636,16 @@ function setLang(l) {
       <button class="btn icon rd-ep" data-act="rd-font" data-d="-10" title="Smaller text" aria-label="Smaller text" style="font-size:12px;font-weight:600">A−</button>
       <button class="btn icon rd-ep" data-act="rd-font" data-d="10" title="Larger text" aria-label="Larger text" style="font-size:15px;font-weight:600">A+</button>
       <button class="btn icon" data-act="rd-flow" id="rdFlow" title="Scroll or page turns" aria-label="Scroll or page turns" style="font-size:17px">↕</button>
-      <button class="btn icon rd-tg" data-act="rd-invert" id="rdInv" title="Dark pages" aria-label="Toggle dark pages"><i data-ic="moon" data-s="14"></i></button>
+      <button class="btn rd-tg" data-act="rd-invert" id="rdInv" title="Dark Page" aria-label="Toggle dark pages"><i data-ic="moon" data-s="13"></i><span class="dict-lbl">Dark Page</span></button>
       <button class="btn rd-tg" data-act="rd-notes" id="rdNotesBtn" aria-label="Book notes and quotes"><i data-ic="doc" data-s="13"></i><span id="rdNoteCnt">Notes</span></button>
       <button class="btn rd-tg" data-act="dict-open" id="rdDictBtn" aria-label="Dictionary"><span class="dict-aa">Aa</span><span class="dict-lbl">Dictionary</span></button>
+      <div class="seg rt-seg" role="group" aria-label="Reading language" data-noi18n><button type="button" data-act="rt" data-op="mode" data-v="en">EN</button><button type="button" data-act="rt" data-op="mode" data-v="mn">MN</button><button type="button" data-act="rt" data-op="mode" data-v="split">EN | MN</button></div>
+      <button class="btn rd-tg rt-go" data-act="rt" data-op="tool-page" id="rtPageBtn">Translate Page</button><button class="btn rd-tg" data-act="rt" data-op="batch" id="rtBatchBtn">Batch</button><button class="btn icon rd-tg" data-act="rt" data-op="set" id="rtSetBtn" title="Translator Settings" aria-label="Translator Settings"><i data-ic="gear" data-s="14"></i></button>
     </div>
   </div>
   <div class="rd-body">
     <div class="rd-stage" id="rdStage"></div>
+    <section class="rd-tr" id="rdTr" hidden aria-label="Mongolian translation"></section>
     <button class="btn white rd-selbtn" id="rdSel" data-act="rd-sel-save" hidden>❝ Save as quote</button>
     <div class="dict" id="dictPop" role="dialog" aria-label="Dictionary" hidden></div>
     <button class="btn rd-chbtn top" id="rdChPrev" data-act="rd-ch" data-d="-1" hidden>↑ Previous chapter</button>
@@ -6207,8 +6252,8 @@ LB.ai = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(LB_AIK) |
 function lbDB() {
   return LB.dbP || (LB.dbP = new Promise((res, rej) => {
     if (!window.indexedDB) return rej(new Error('IndexedDB unavailable'));
-    const r = indexedDB.open(LB_DBN, 1);
-    r.onupgradeneeded = () => { const d = r.result; ['books', 'text', 'blobs', 'trans'].forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s); }); };
+    const r = indexedDB.open(LB_DBN, 2);
+    r.onupgradeneeded = () => { const d = r.result; ['books', 'text', 'blobs', 'trans', 'rtrans'].forEach(s => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s); }); };
     r.onsuccess = () => res(r.result); r.onerror = () => { LB.dbP = null; rej(r.error); };
   }));
 }
@@ -6548,6 +6593,285 @@ async function lbOp(op, el) {
     }
   }
 }
+
+/* ---------- Reader translation: EN / MN / EN|MN pane, local Ollama engine, IndexedDB page cache ----------
+   Cache: stoa_library_db › rtrans, key "<bookId>|pg<N>" (PDF page) or "<bookId>|s<N>" (EPUB section).
+   Network: only the user-configured localhost URL, only on Translate / Batch / Test. */
+const RTK = 'stoa_reader_tr_v1';
+const RT_TG = 'You are a professional English (en) to Mongolian (mn) translator. Your goal is to accurately convey the meaning and nuances of the original English text while adhering to Mongolian grammar, vocabulary, and literary sensitivities. Produce only the Mongolian translation, without any additional explanations or commentary.\n\nPlease translate the following English text into Mongolian:\n\n\n';
+const RT = (() => { let s = {}; try { s = JSON.parse(localStorage.getItem(RTK) || '{}') || {}; } catch (e) { s = {}; }
+  return { set: { url: String(s.url || 'http://localhost:11434'), model: String(s.model || ''), strict: s.strict !== false, font: Math.min(24, Math.max(14, +s.font || 17)), mode: ['en', 'mn', 'split'].includes(s.mode) ? s.mode : 'en' },
+    models: [], status: '', diag: null, panel: '', unit: null, rec: null, noText: false, loading: false, job: null, batch: null, uGen: 0 }; })();
+function rtSaveSet() { try { localStorage.setItem(RTK, JSON.stringify(RT.set)); } catch (e) { } }
+const rtBase = () => RT.set.url.trim().replace(/\/+$/, '').replace(/\/api(\/.*)?$/, '');
+const rtKey = u => RD.id + '|' + u.key;
+const rtGet = k => lbGet('rtrans', k), rtPut = (k, v) => lbPut('rtrans', k, v);
+const rtDone = r => !!(r && r.paras && r.paras.length && r.paras.every(p => p.mn || !/[A-Za-z]/.test(p.en)));
+
+function rtUnitNow() {
+  if (!RD.id) return null;
+  if (RD.mode === 'pdfjs' || RD.mode === 'native') return { key: 'pg' + RD.n, n: RD.n, kind: RD.mode === 'pdfjs' ? 'pdf' : 'native', label: `p. ${RD.n}` };
+  if (RD.mode === 'epub' && RD.ep) { let i = 0; try { const s = RD.cfi ? RD.ep.spine.get(RD.cfi) : null; i = s ? s.index : 0; } catch (e) { i = 0; } return { key: 's' + i, n: i, kind: 'epub', label: `§ ${i + 1}` }; }
+  return null;
+}
+function rtUnitAt(n) { return RD.mode === 'epub' ? { key: 's' + n, n, kind: 'epub', label: `§ ${n + 1}` } : { key: 'pg' + n, n, kind: RD.mode === 'pdfjs' ? 'pdf' : 'native', label: `p. ${n}` }; }
+
+/* ---- text extraction: PDF text layer → lines → paragraphs (headings + dialogue kept) ---- */
+async function rtExtract(u) {
+  if (u.kind === 'native') return null;
+  if (u.kind === 'epub') {
+    const sec = RD.ep.spine.get(u.n); if (!sec) return [];
+    const el = await sec.load(RD.ep.load.bind(RD.ep)); const body = (el.querySelector && el.querySelector('body')) || el;
+    const out = lbBlocks(body); try { sec.unload(); } catch (e) { } return out;
+  }
+  const page = await RD.doc.getPage(u.n), tc = await page.getTextContent(); try { page.cleanup(); } catch (e) { }
+  const lines = []; let cur = null;
+  tc.items.forEach(it => {
+    if (typeof it.str !== 'string') return;
+    const x = it.transform[4], y = it.transform[5], h = Math.abs(it.transform[3]) || it.height || 10;
+    if (!cur || Math.abs(y - cur.y) > h * .5) { cur = { x, y, h, t: '' }; lines.push(cur); }
+    else if (cur.t && !/\s$/.test(cur.t) && it.str && !/^\s/.test(it.str) && x > cur.endX + h * .15) cur.t += ' ';
+    cur.t += it.str; cur.endX = x + (it.width || 0); if (it.hasEOL) cur = null;
+  });
+  const L = lines.map(l => ({ ...l, t: l.t.replace(/\s+/g, ' ').trim() })).filter(l => l.t && !/^[-–—\s]*\d{1,4}[-–—\s]*$/.test(l.t));
+  if (!L.length) return [];
+  const minX = Math.min(...L.map(l => l.x)), gaps = []; for (let i = 1; i < L.length; i++) { const g = L[i - 1].y - L[i].y; if (g > 0) gaps.push(g); }
+  gaps.sort((a, b) => a - b); const med = gaps.length ? gaps[gaps.length >> 1] : 14;
+  const isHead = t => t.length < 70 && /[A-ZА-Я]{3}/.test(t) && t === t.toUpperCase();
+  const paras = []; let buf = '';
+  L.forEach((l, i) => {
+    const prev = L[i - 1], gap = prev ? prev.y - l.y : 0;
+    const brk = !prev || isHead(l.t) || isHead(prev.t) || gap > med * 1.45 || gap < 0 || (l.x > minX + l.h * 1.1 && /[.!?…:"”»]$/.test(prev.t)) || (/^[—–"“«]/.test(l.t) && /[.!?…"”»]$/.test(prev.t));
+    if (brk && buf) { paras.push(buf); buf = ''; }
+    buf = !buf ? l.t : /[A-Za-zА-Яа-я]-$/.test(buf) && /^[a-zа-я]/.test(l.t) ? buf.slice(0, -1) + l.t : buf + ' ' + l.t;
+  });
+  if (buf) paras.push(buf);
+  return paras;
+}
+
+/* ---- Ollama chat, streamed ---- */
+function rtSystem(text) {
+  let s = 'You are a literary translator from English into modern Mongolian (Cyrillic). Output ONLY the Mongolian translation of the user\'s text: no English, no notes, no quotes, no introduction or closing remarks. Write natural, idiomatic literary Mongolian with authentic SOV word order; never translate word-for-word. Preserve tone, imagery, dialogue punctuation and paragraph breaks. Transliterate personal names consistently (e.g. Raskolnikov → Раскольников).';
+  if (RT.set.strict && typeof lbGlossFor === 'function') { const g = lbGlossFor(text); if (g.length) s += '\nUse these glossary renderings exactly:\n' + g.join('\n'); }
+  return s;
+}
+async function rtChat(text, onTok, signal) {
+  if (!lbLocalOK(rtBase())) { const e = new Error('Endpoint must be localhost or 127.0.0.1'); e.local = true; throw e; }
+  if (!RT.set.model) { const e = new Error('No model selected'); e.nomodel = true; throw e; }
+  const tg = /translategemma/i.test(RT.set.model);
+  const messages = tg ? [{ role: 'user', content: RT_TG + text }] : [{ role: 'system', content: rtSystem(text) }, { role: 'user', content: text }];
+  const res = await fetch(rtBase() + '/api/chat', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal, body: JSON.stringify({ model: RT.set.model, messages, stream: true, options: { temperature: 0.2 } }) });
+  if (!res.ok) { let m = ''; try { m = (await res.json()).error || ''; } catch (e) { } const e = new Error(m || 'HTTP ' + res.status); e.http = res.status; throw e; }
+  const rd = res.body.getReader(), dec = new TextDecoder(); let buf = '', out = '';
+  for (;;) {
+    const { done, value } = await rd.read(); if (done) break;
+    buf += dec.decode(value, { stream: true }); let i;
+    while ((i = buf.indexOf('\n')) >= 0) { const line = buf.slice(0, i).trim(); buf = buf.slice(i + 1); if (!line) continue; const j = JSON.parse(line); if (j.error) throw new Error(j.error); const c = (j.message && j.message.content) || ''; if (c) { out += c; onTok(out); } }
+  }
+  return out.replace(/^\s*```\w*\s*|\s*```\s*$/g, '').replace(/^["“«]([\s\S]*)["”»]$/, '$1').trim();
+}
+function rtDiagnose(e) {
+  if (e && e.name === 'AbortError') return null;
+  if (e && e.local) return { t: 'Endpoint must be localhost or 127.0.0.1', steps: [] };
+  if (e && e.nomodel) return { t: 'No model selected', steps: ['Open Translator Settings → Test Connection, then pick a model.', 'Install one: ollama pull translategemma:4b'] };
+  if (e && e.http === 404) return { t: `Model “${RT.set.model}” is not installed`, steps: [`ollama pull ${RT.set.model || 'translategemma:4b'}`, 'Then Test Connection again.'] };
+  if (e instanceof TypeError || /Failed to fetch|NetworkError|Load failed/i.test(e && e.message)) return { t: 'Cannot reach Ollama (offline or blocked by CORS)', steps: ['Make sure Ollama is running (tray icon, or run: ollama serve).', 'Allow this page to call it: setx OLLAMA_ORIGINS "*"', 'Quit Ollama completely from the tray and start it again (setx only applies to new processes).', 'Install the translator: ollama pull translategemma:4b', `Check the URL in Translator Settings: ${rtBase()}`] };
+  return { t: (e && e.message) || 'Translation failed', steps: [] };
+}
+async function rtTest() {
+  RT.status = 'testing'; RT.diag = null; rtPane();
+  try {
+    if (!lbLocalOK(rtBase())) throw Object.assign(new Error('x'), { local: true });
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 6000);
+    const r = await fetch(rtBase() + '/api/tags', { signal: ctl.signal }); clearTimeout(to);
+    if (!r.ok) throw Object.assign(new Error('HTTP ' + r.status), { http: r.status === 404 ? 0 : r.status });
+    const j = await r.json(); RT.models = (j.models || []).map(m => m.name || m.model).filter(Boolean);
+    const pref = ['translategemma:12b', 'translategemma:4b'].find(m => RT.models.includes(m)) || RT.models.find(m => /translategemma/i.test(m));
+    if (!RT.set.model || !RT.models.includes(RT.set.model)) RT.set.model = pref || RT.models[0] || '';
+    rtSaveSet(); RT.status = 'ok';
+    if (!RT.models.length) RT.diag = { t: 'Ollama is running but has no models', steps: ['ollama pull translategemma:4b'] };
+  } catch (e) { RT.status = 'err'; RT.diag = e.name === 'AbortError' ? { t: 'Ollama did not answer within 6 s', steps: ['Is it running? Try: ollama serve', `URL: ${rtBase()}`] } : rtDiagnose(e); }
+  rtPane();
+}
+
+/* ---- translate one unit (page / section), live, cached per paragraph ---- */
+async function rtTranslate(u, opt = {}) {
+  const key = rtKey(u); let rec = await rtGet(key);
+  if (!rec || opt.force || !rec.paras || !rec.paras.length) {
+    const en = rec && rec.paras && rec.paras.length && (opt.force || rec.manual) ? rec.paras.map(p => p.en) : await rtExtract(u);
+    if (en === null) throw Object.assign(new Error('The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.'), { native: true });
+    if (!en.length) return { noText: true };
+    rec = { paras: en.map(t => ({ en: t, mn: '' })), model: '', at: Date.now(), manual: !!(rec && rec.manual) };
+  } else if (rtDone(rec)) return { rec, cached: true };
+  rec.model = RT.set.model;
+  const live = RT.unit && RT.unit.key === u.key;
+  if (live) { RT.rec = rec; RT.noText = false; rtPane(); }
+  for (let i = 0; i < rec.paras.length; i++) {
+    const p = rec.paras[i]; if (p.mn && !opt.force) continue;
+    if (!/[A-Za-z]/.test(p.en)) { p.mn = p.en; continue; }
+    while (RT.job && RT.job.paused && !RT.job.stop) await new Promise(r => setTimeout(r, 250));
+    if (RT.job && RT.job.stop) break;
+    const slot = () => RT.unit && RT.unit.key === u.key ? document.querySelector(`#rtBody [data-i="${i}"]`) : null;
+    const s0 = slot(); if (s0) s0.classList.add('busy');
+    p.mn = await rtChat(p.en, txt => { const s = slot(); if (s) s.textContent = txt; }, RT.job && RT.job.ctl.signal);
+    p.ed = false; rec.at = Date.now(); await rtPut(key, rec);
+    const s1 = slot(); if (s1) { s1.classList.remove('busy'); s1.textContent = p.mn; }
+  }
+  await rtPut(key, rec);
+  return { rec };
+}
+async function rtRunPage(force) {
+  const u = rtUnitNow(); if (!u || RT.job) return;
+  if (RT.set.mode === 'en') { RT.set.mode = 'split'; rtSaveSet(); rtApplyMode(); }
+  RT.job = { ctl: new AbortController(), stop: false, paused: false, kind: 'page' }; RT.diag = null; rtPane();
+  try { const r = await rtTranslate(u, { force }); if (r.noText) { RT.noText = true; RT.rec = null; } else if (RT.unit && RT.unit.key === u.key) RT.rec = r.rec; if (r.cached) toast(t('Already translated (cached)')); }
+  catch (e) { RT.diag = e.native ? { t: e.message, steps: [] } : rtDiagnose(e); }
+  RT.job = null; rtPane();
+}
+
+/* ---- batch queue ---- */
+async function rtBatch(from, to, overwrite) {
+  if (RT.job) return;
+  const B = RT.batch = { from, to, i: from, done: 0, skip: 0, fail: [], total: to - from + 1, state: 'run' };
+  RT.job = { ctl: new AbortController(), stop: false, paused: false, kind: 'batch' }; RT.diag = null; rtPane();
+  for (let n = from; n <= to && !RT.job.stop; n++) {
+    B.i = n; rtPane();
+    const u = rtUnitAt(n), cached = await rtGet(rtKey(u));
+    if (rtDone(cached) && !overwrite) { B.skip++; continue; }
+    let ok = false, last = null;
+    for (let a = 0; a < 3 && !ok && !RT.job.stop; a++) {
+      try { const r = await rtTranslate(u, { force: overwrite && a === 0 }); ok = true; if (r.noText) B.fail.push({ n, why: 'no text' }); else B.done++; }
+      catch (e) { last = e; if (e.name === 'AbortError' || e instanceof TypeError || e.local || e.nomodel || e.http === 404 || e.native) break; await new Promise(r => setTimeout(r, 1200)); }
+    }
+    if (!ok && !RT.job.stop) { const d = rtDiagnose(last); if (last && (last instanceof TypeError || last.local || last.nomodel || last.http === 404 || last.native)) { RT.diag = last.native ? { t: last.message, steps: [] } : d; break; } B.fail.push({ n, why: d ? d.t : 'error' }); }
+  }
+  B.state = RT.job.stop ? 'stopped' : 'done'; RT.job = null;
+  if (RT.unit) { RT.rec = await rtGet(rtKey(RT.unit)); }
+  rtPane(); toast(`${t('Batch finished')}: ${B.done} ${t('translated')}, ${B.skip} ${t('cached')}, ${B.fail.length} ${t('failed')}`, 4200);
+}
+
+/* ---- pane ---- */
+function rtApplyMode() {
+  const r = $('#reader'), m = RT.set.mode; if (!r) return;
+  r.classList.toggle('tr-mn', m === 'mn'); r.classList.toggle('tr-split', m === 'split');
+  const p = $('#rdTr'); if (p) p.hidden = m === 'en' && !RT.panel;
+  $$('#reader [data-act="rt"][data-op="mode"]').forEach(b => b.classList.toggle('on', b.dataset.v === m));
+  if (RD.mode === 'pdfjs') { clearTimeout(RT.rsT); RT.rsT = setTimeout(rdRender, 60); }
+  rtSync(true);
+}
+async function rtSync(force) {
+  const p = $('#rdTr'); if (!p || p.hidden) return;
+  const u = rtUnitNow(); if (!u) { RT.unit = null; RT.rec = null; return rtPane(); }
+  if (!force && RT.unit && RT.unit.key === u.key) return;
+  const g = ++RT.uGen; RT.unit = u; RT.loading = true; RT.noText = false; rtPane();
+  let rec = null; try { rec = await rtGet(rtKey(u)); } catch (e) { }
+  if (g !== RT.uGen) return; RT.rec = rec; RT.loading = false; rtPane();
+}
+function rtPane() {
+  const p = $('#rdTr'); if (!p || p.hidden) { rtTool(); return; }
+  const u = RT.unit, r = RT.rec, J = RT.job, B = RT.batch, S2 = RT.set;
+  const diag = RT.diag ? `<div class="rt-diag"><b>${esc(t(RT.diag.t))}</b>${RT.diag.steps.length ? `<ol>${RT.diag.steps.map(s => `<li>${esc(t(s)).replace(/(setx OLLAMA_ORIGINS (?:&quot;|")\*(?:&quot;|")|ollama (?:pull|serve)(?: [\w:.\-]+)?)/g, '<code>$1</code>')}</li>`).join('')}</ol>` : ''}<button class="btn ghost sm" data-act="rt" data-op="diag-x">${t('Dismiss')}</button></div>` : '';
+  const set = RT.panel === 'set' ? `<div class="rt-drw"><div class="rt-dh">${t('Translator Settings')}<span class="rt-st ${RT.status}">${RT.status === 'ok' ? t('Connected') : RT.status === 'err' ? t('Not connected') : RT.status === 'testing' ? t('Testing…') : t('Not tested')}</span></div>
+      <div class="rt-row"><input class="inp" id="rtUrl" value="${esc(S2.url)}" placeholder="http://localhost:11434" aria-label="Ollama URL"><button class="btn sm" data-act="rt" data-op="test">${t('Test Connection')}</button></div>
+      <div class="rt-row"><select class="sel" id="rtModel" aria-label="Model">${(RT.models.length ? RT.models : S2.model ? [S2.model] : []).map(m => `<option ${m === S2.model ? 'selected' : ''}>${esc(m)}</option>`).join('') || `<option value="">${t('Test connection to list models')}</option>`}</select>
+      <label class="rt-chk"><input type="checkbox" id="rtStrict" ${S2.strict ? 'checked' : ''}> ${t('Strict Literary Glossary')}</label></div>
+      <small class="rt-tip">${t('TranslateGemma uses its own fixed prompt; the glossary applies to other models.')} ${t('If the test fails under file://, run')} <code>setx OLLAMA_ORIGINS "*"</code>, ${t('restart Ollama, then')} <code>ollama pull translategemma:4b</code>.</small>
+      <div class="rt-row"><button class="btn ghost sm" data-act="rt" data-op="exp">${t('Export Book MN (.json)')}</button><button class="btn ghost sm" data-act="rt" data-op="imp">${t('Import Translation Pack (.json)')}</button><span style="flex:1"></span><button class="btn sm white" data-act="rt" data-op="set-save">${t('Save')}</button></div></div>` : '';
+  const max = RD.mode === 'epub' ? (RD.ep && RD.ep.spine ? RD.ep.spine.length : 1) : RD.pages || 1, cur = u ? (RD.mode === 'epub' ? u.n + 1 : u.n) : 1;
+  const bt = RT.panel === 'batch' ? `<div class="rt-drw"><div class="rt-dh">${t('Batch translate')}<small>${RD.mode === 'epub' ? t('sections') : t('pages')} 1–${max}</small></div>
+      ${J && J.kind === 'batch' && B ? `<div class="rt-prog"><i style="width:${Math.round((B.i - B.from + (B.state === 'run' ? 0 : 1)) / B.total * 100)}%"></i></div><div class="rt-row rt-mono">${RD.mode === 'epub' ? '§' : 'p.'} ${RD.mode === 'epub' ? B.i + 1 : B.i} · ${B.done} ${t('translated')} · ${B.skip} ${t('cached')} · ${B.fail.length} ${t('failed')}${J.paused ? ' · ' + t('paused') : ''}</div>
+        <div class="rt-row"><button class="btn sm" data-act="rt" data-op="pause">${J.paused ? t('Resume') : t('Pause')}</button><button class="btn ghost sm" data-act="rt" data-op="stop">${t('Stop')}</button></div>`
+      : `<div class="rt-row rt-mono">${RD.mode === 'epub' ? '§' : 'p.'} <input class="inp num" id="rtFrom" type="number" min="1" max="${max}" value="${cur}"> → <input class="inp num" id="rtTo" type="number" min="1" max="${max}" value="${Math.min(max, cur + 20)}"><label class="rt-chk"><input type="checkbox" id="rtOver"> ${t('Re-translate cached')}</label><button class="btn sm white" data-act="rt" data-op="batch-go"${J ? ' disabled' : ''}>${t('Start')}</button></div>
+        ${B && B.state !== 'run' ? `<div class="rt-row rt-mono">${t('Last run')}: ${B.done} ${t('translated')} · ${B.skip} ${t('cached')} · ${B.fail.length} ${t('failed')}${B.fail.length ? ` (${B.fail.slice(0, 8).map(f => RD.mode === 'epub' ? f.n + 1 : f.n).join(', ')}${B.fail.length > 8 ? '…' : ''})` : ''}</div>` : ''}`}</div>` : '';
+  const head = `<div class="rt-h"><span class="rt-mono">${u ? esc(u.label) : '—'}</span>${rtDone(r) ? `<span class="rt-badge">MN CACHED${r.model ? ' · ' + esc(r.model) : ''}</span>` : r && r.paras && r.paras.some(x => x.mn) ? `<span class="rt-badge part">MN ${r.paras.filter(x => x.mn).length}/${r.paras.length}</span>` : ''}<span style="flex:1"></span>
+      <button class="btn icon" data-act="rt" data-op="font" data-d="-1" aria-label="Smaller text">A−</button><button class="btn icon" data-act="rt" data-op="font" data-d="1" aria-label="Larger text">A+</button>
+      ${J && J.kind === 'page' ? `<button class="btn sm" data-act="rt" data-op="stop">${t('Stop')}</button>` : rtDone(r) ? `<button class="btn ghost sm" data-act="rt" data-op="retr"${J ? ' disabled' : ''}>${t('Re-translate Page')}</button>` : ''}</div>`;
+  let body;
+  if (!u) body = `<div class="rt-empty">${t('Open a page to translate.')}</div>`;
+  else if (RT.loading) body = `<div class="rt-empty">…</div>`;
+  else if (RT.noText || u.kind === 'native' && !(r && r.paras)) body = `<div class="rt-empty">${u.kind === 'native' ? t('The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.') : t('No extractable text on this page (scanned PDF) — paste text manually to translate')}<textarea class="ta rt-paste" id="rtPaste" rows="7" placeholder="${t('Paste the English text of this page. Blank lines separate paragraphs.')}"></textarea><button class="btn sm white" data-act="rt" data-op="paste">${t('Save & translate')}</button></div>`;
+  else if (!r || !r.paras) body = `<div class="rt-empty">${t('Not translated yet.')}<button class="btn sm white" data-act="rt" data-op="page"${J ? ' disabled' : ''}>${t('Translate Page')}</button></div>`;
+  else body = `<div class="rt-col" id="rtBody" data-noi18n style="font-size:${S2.font}px">${r.paras.map((x, i) => `<p class="rt-p${x.mn ? '' : ' todo'}${/^[^a-zа-я]{3,70}$/.test(x.en) && x.en === x.en.toUpperCase() ? ' head' : ''}" data-i="${i}" title="${esc(x.en.slice(0, 300))}" ${x.mn && !J ? 'contenteditable="true" spellcheck="false"' : ''}>${x.mn ? esc(x.mn) : `<span class="rt-src">${esc(x.en)}</span>`}</p>`).join('')}</div>`;
+  p.innerHTML = head + diag + set + bt + `<div class="rt-scroll">${body}</div>`;
+  const col = $('#rtBody');
+  if (col) col.addEventListener('focusout', async e => {
+    const el = e.target.closest('.rt-p[contenteditable]'); if (!el || !RT.rec) return;
+    const i = +el.dataset.i, v = el.innerText.trim(); if (!v || v === RT.rec.paras[i].mn) return;
+    RT.rec.paras[i].mn = v; RT.rec.paras[i].ed = true; RT.rec.at = Date.now(); await rtPut(rtKey(RT.unit), RT.rec); toast(t('Edit saved'));
+  });
+  rtTool();
+}
+function rtTool() {
+  const b = $('#rtPageBtn'); if (!b) return;
+  b.textContent = RT.job ? t('Translating…') : rtDone(RT.rec) && RT.unit && RT.unit.key === (rtUnitNow() || {}).key ? t('Re-translate Page') : t('Translate Page');
+  b.disabled = !!RT.job;
+  $$('#reader [data-act="rt"][data-op="mode"]').forEach(x => x.classList.toggle('on', x.dataset.v === RT.set.mode));
+  $('#rtBatchBtn').classList.toggle('on', RT.panel === 'batch'); $('#rtSetBtn').classList.toggle('on', RT.panel === 'set');
+}
+function rtShowPanel(name) { RT.panel = RT.panel === name ? '' : name; if (RT.set.mode === 'en' && RT.panel) { RT.set.mode = 'split'; rtSaveSet(); } rtApplyMode(); rtPane(); }
+async function rtExport() {
+  const b = rdBook(); if (!b) return;
+  const keys = await lbTx('rtrans', 'readonly', st => st.getAllKeys(IDBKeyRange.bound(RD.id + '|', RD.id + '|￿')));
+  if (!keys || !keys.length) return toast(t('No translations to export yet'));
+  const units = {}; for (const k of keys) { const r = await rtGet(k); if (r && r.paras && r.paras.some(p => p.mn)) units[k.slice(RD.id.length + 1)] = { model: r.model || '', paras: r.paras.map(p => ({ en: p.en, mn: p.mn })) }; }
+  lbDownload(`${lbSlug(b.title)}-mn-reader.json`, JSON.stringify({ format: 'stoa-reader-translation', v: 1, title: b.title, exported: new Date().toISOString(), units }, null, 1), 'application/json');
+}
+function rtImport() {
+  const i = document.createElement('input'); i.type = 'file'; i.accept = '.json,application/json';
+  i.onchange = async () => {
+    const f = i.files[0]; if (!f) return;
+    try {
+      const j = JSON.parse((await f.text()).replace(/^\s*```(?:json)?\s*|\s*```\s*$/g, ''));
+      if (!j || typeof j.units !== 'object') throw new Error(t('Not a STOA reader translation pack'));
+      const b = rdBook(); if (j.title && b && j.title !== b.title && !confirm(t('This pack was made for a different book. Import anyway?'))) return;
+      let n = 0;
+      for (const [k, u] of Object.entries(j.units)) {
+        if (!/^(pg\d+|s\d+)$/.test(k) || !u || !Array.isArray(u.paras)) continue;
+        const paras = u.paras.filter(p => p && typeof p.en === 'string').map(p => ({ en: p.en.slice(0, 20000), mn: typeof p.mn === 'string' ? p.mn.slice(0, 20000) : '' }));
+        if (paras.length) { await rtPut(RD.id + '|' + k, { paras, model: String(u.model || 'import'), at: Date.now() }); n++; }
+      }
+      toast(`${t('Imported')} ${n} ${RD.mode === 'epub' ? t('sections') : t('pages')}`); rtSync(true);
+    } catch (e) { toast(`${t('Pack import failed')}: ${e.message}`, 4200); }
+  };
+  i.click();
+}
+async function rtOp(op, el) {
+  switch (op) {
+    case 'mode': RT.set.mode = el.dataset.v; if (RT.set.mode === 'en') RT.panel = ''; rtSaveSet(); return rtApplyMode();
+    case 'page': return rtRunPage(false);
+    case 'tool-page': return rtRunPage(rtDone(RT.rec) && RT.unit && RT.unit.key === (rtUnitNow() || {}).key);
+    case 'retr': return rtRunPage(true);
+    case 'batch': return rtShowPanel('batch');
+    case 'set': return rtShowPanel('set');
+    case 'diag-x': RT.diag = null; return rtPane();
+    case 'test': RT.set.url = $('#rtUrl').value.trim() || RT.set.url; return rtTest();
+    case 'set-save': {
+      const url = $('#rtUrl').value.trim(); if (!lbLocalOK(url.replace(/\/+$/, ''))) { toast(t('Endpoint must be localhost or 127.0.0.1')); return; }
+      RT.set.url = url; RT.set.model = $('#rtModel').value || RT.set.model; RT.set.strict = $('#rtStrict').checked; rtSaveSet(); RT.panel = ''; toast(t('Translator settings saved')); return rtApplyMode();
+    }
+    case 'font': RT.set.font = Math.min(24, Math.max(14, RT.set.font + +el.dataset.d)); rtSaveSet(); { const c = $('#rtBody'); if (c) c.style.fontSize = RT.set.font + 'px'; } return;
+    case 'stop': if (RT.job) { RT.job.stop = true; RT.job.paused = false; try { RT.job.ctl.abort(); } catch (e) { } } return;
+    case 'pause': if (RT.job) { RT.job.paused = !RT.job.paused; rtPane(); } return;
+    case 'batch-go': {
+      const max = RD.mode === 'epub' ? RD.ep.spine.length : RD.pages, off = RD.mode === 'epub' ? 1 : 0;
+      let a = Math.round(+$('#rtFrom').value), z = Math.round(+$('#rtTo').value);
+      if (!(a >= 1 && z >= a && z <= max)) { toast(`${t('Pick a range between')} 1 – ${max}`); return; }
+      return rtBatch(a - off, z - off, $('#rtOver').checked);
+    }
+    case 'paste': {
+      const txt = $('#rtPaste').value.trim(); if (!txt) { toast(t('Paste some text first')); return; }
+      const paras = (/\n\s*\n/.test(txt) ? txt.split(/\n\s*\n/) : txt.split('\n')).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
+      await rtPut(rtKey(RT.unit), { paras: paras.map(en => ({ en, mn: '' })), model: '', at: Date.now(), manual: true });
+      RT.noText = false; RT.rec = await rtGet(rtKey(RT.unit)); return rtRunPage(false);
+    }
+    case 'exp': return rtExport();
+    case 'imp': return rtImport();
+  }
+}
+/* page changes in the reader → keep the MN pane on the same page */
+{ const _rdBar = rdBar; rdBar = function () { _rdBar(); if (RD.id) { rtSync(); rtTool(); } }; }
+{ const _close = closeReader; closeReader = function () { if (RT.job) { RT.job.stop = true; try { RT.job.ctl.abort(); } catch (e) { } } RT.unit = null; RT.rec = null; RT.panel = ''; RT.diag = null; _close(); }; }
+{ const _open = openReader; openReader = async function (id) { await _open(id); rtApplyMode(); }; }
 
 /* ---------- Vault: local-first second brain (isolated state: stoa_vault_v1) ---------- */
 /* Multiple vaults: registry in stoa_vaults_meta. "default" (Main Vault) keeps the original key stoa_vault_v1; others use stoa_vault_<id>. */
@@ -8679,7 +9003,7 @@ const ACT = {
   'fa-sdel': el => { if (!confirm('Delete this session record?')) return; FA.sessions = FA.sessions.filter(s => s.id !== el.dataset.id); faSave(); renderExec(); },
   'dl': el => dlOp(el.dataset.op, el),
   'lang': el => setLang(el.dataset.v),
-  'lb-open': () => lbShow(), 'lb': el => lbOp(el.dataset.op, el),
+  'lb-open': () => lbShow(), 'lb': el => lbOp(el.dataset.op, el), 'rt': el => rtOp(el.dataset.op, el),
   'gl-open': () => glOpen(), 'gl-close': () => glOp('close'), 'gl-new': () => glOp('new'), 'gl-edit': el => glOp('edit', el), 'gl-cancel': () => glOp('cancel'), 'gl-save': () => glOp('save'), 'gl-del': el => glOp('del', el), 'gl-exp': () => glOp('exp'), 'gl-imp': () => glOp('imp'),
   'v-open': el => vOpen(el.dataset.id),
   'v-vsw': () => { const p = $('#vVpop'); p && !p.hidden ? vVswClose() : vVswOpen(); },
