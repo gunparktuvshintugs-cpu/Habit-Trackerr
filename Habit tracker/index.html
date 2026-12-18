@@ -5282,7 +5282,8 @@ function rdOnScroll() {
   RD.scT = requestAnimationFrame(() => {
     RD.scT = 0; const st = $('#rdStage'), pgs = st.querySelectorAll('.rd-pg'); if (!pgs.length) return;
     let n;
-    if (st.scrollTop + st.clientHeight >= st.scrollHeight - 4) n = pgs.length;   // bottom of the book
+    if (!st.clientHeight || !st.offsetParent) return;   // stage hidden (MN view): heights are 0, never treat that as the end of the book
+    if (st.scrollHeight > st.clientHeight + 4 && st.scrollTop + st.clientHeight >= st.scrollHeight - 4) n = pgs.length;   // bottom of the book
     else { const mark = st.scrollTop + st.clientHeight * .33; let lo = 0, hi = pgs.length - 1; while (lo < hi) { const m = (lo + hi + 1) >> 1; if (pgs[m].offsetTop <= mark) lo = m; else hi = m - 1; } n = lo + 1; }
     if (n !== RD.n) { RD.n = n; rdBar(); clearTimeout(RD.syncT); RD.syncT = setTimeout(rdSync, 450); }
     dictOnScroll();
