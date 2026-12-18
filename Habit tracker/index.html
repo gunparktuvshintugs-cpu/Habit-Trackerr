@@ -1858,21 +1858,25 @@ html[lang=mn] .lb-txt .mn,.lb-txt.mn p{line-height:1.85}
 @media (max-width:900px){.lb-main{grid-template-columns:1fr}.lb-toc{display:none}.lb-pair{grid-template-columns:1fr;gap:4px}.lb-read{padding:16px 6px 80px}}/* Reader translation pane */
 .rt-seg button{height:26px;padding:0 9px;font-family:var(--font-mono);font-size:10.5px}
 .rd.tr-mn #rdStage{display:none}
-.rd-tr{flex:1;min-width:0;display:flex;flex-direction:column;background:#0E0E0E;border-left:1px solid var(--line-subtle)}
+.rd-tr{flex:1;min-width:0;min-height:0;overflow:hidden;display:flex;flex-direction:column;background:#0E0E0E;border-left:1px solid var(--line-subtle)}
 .rd-tr[hidden]{display:none}
 .rd.tr-mn .rd-tr{border-left:0}
 .rt-h{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid var(--line-subtle);flex:none}
 .rt-mono,.rt-h .rt-mono{font-family:var(--font-mono);font-size:11px;color:var(--ink-secondary)}
 .rt-badge{font-family:var(--font-mono);font-size:10px;letter-spacing:.06em;color:var(--accent);border:1px solid rgba(199,142,69,.4);padding:1px 6px}
 .rt-badge.part{color:var(--ink-secondary);border-color:var(--line-default)}
-.rt-scroll{flex:1;overflow-y:auto;padding:26px 22px 80px}
-.rt-col{max-width:68ch;margin:0 auto;font-family:Georgia,"Times New Roman","Segoe UI",serif;line-height:1.75;color:#EAE6DF}
-.rt-p{margin:0 0 1em;outline:none;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
+.rt-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:26px 22px 80px}
+.rt-pgb+.rt-pgb{margin-top:1.6em}
+.rt-pgl{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.08em;color:var(--ink-muted);text-align:center;margin:0 0 1.2em;display:flex;align-items:center;gap:12px}
+.rt-pgl::before,.rt-pgl::after{content:'';flex:1;border-top:1px solid var(--line-subtle)}
+.rt-more{max-width:68ch;margin:1.6em auto 0;display:grid;gap:10px}
+.rt-col{max-width:var(--rp-measure,64ch);margin:0 auto;font-family:var(--rp-font,"Segoe UI",system-ui,sans-serif);font-size:var(--rp-size,17px);line-height:var(--rp-lh,1.75);font-weight:400;font-synthesis:none;text-rendering:optimizeLegibility;color:var(--rp-ink);letter-spacing:.003em;hyphens:manual;overflow-wrap:break-word}
+.rt-p{margin:0 0 var(--rp-gap,1.5em);white-space:pre-line;outline:none;transition:opacity .2s;border-left:2px solid transparent;padding-left:10px;margin-left:-12px}
 .rt-p[contenteditable]:hover{border-left-color:var(--line-strong)}
-.rt-p[contenteditable]:focus{border-left-color:var(--accent);background:#121212}
-.rt-p.head{font-family:var(--font-mono);font-size:.72em;letter-spacing:.12em;color:var(--ink-secondary);text-align:center;margin:1.4em 0}
+.rt-p[contenteditable]:focus{border-left-color:var(--rp-mut);background:rgba(127,127,127,.07)}
+.rt-p.head{font-size:.78em;font-weight:600;letter-spacing:.14em;color:var(--rp-mut);text-align:center;margin:2em 0 1.6em}
 .rt-p.busy{border-left-color:var(--accent)}
-.rt-src{color:var(--ink-muted)}
+.rt-src{color:var(--rp-mut)}
 .rt-empty{max-width:68ch;margin:40px auto;color:var(--ink-secondary);display:grid;gap:12px;justify-items:start;line-height:1.6}
 .rt-paste{width:100%;height:auto;padding:10px 12px;resize:vertical;line-height:1.6}
 .rt-diag{margin:10px 14px 0;padding:12px 14px;border:1px solid rgba(166,76,67,.55);background:rgba(166,76,67,.06);font-size:12.5px;flex:none}
@@ -1892,7 +1896,41 @@ html[lang=mn] .lb-txt .mn,.lb-txt.mn p{line-height:1.85}
 .rt-tip{font-size:11.5px;color:var(--ink-muted);line-height:1.6}
 .rt-prog{height:2px;background:var(--line-default)}
 .rt-prog i{display:block;height:100%;background:var(--accent);transition:width .3s}
-@media (max-width:900px){.rd.tr-split .rd-body{flex-direction:column}.rd.tr-split .rd-tr{border-left:0;border-top:1px solid var(--line-subtle);max-height:55%}}</style>
+@media (max-width:900px){.rd.tr-split .rd-body{flex-direction:column}.rd.tr-split .rd-tr{border-left:0;border-top:1px solid var(--line-subtle);max-height:55%}}/* Reader reading surface themes (scoped to #reader) */
+#reader{--rp-bg:#1A1A1A;--rp-ink:#D2CEC6;--rp-mut:#8A857C;--rp-div:#2A2A2A}
+#reader.rp-paper{--rp-bg:#EFE9DC;--rp-ink:#23201B;--rp-mut:#6B6356;--rp-div:#DCD4C3}
+#reader.rp-dim{--rp-bg:#121212;--rp-ink:#B9B4AA;--rp-mut:#8A857C;--rp-div:#222222}
+#reader .rd-stage{background:var(--rp-bg)}
+#reader .rd-tr,#reader .rt-scroll{background:var(--rp-bg)}
+#reader .rt-scroll{padding:clamp(28px,6vh,64px) clamp(24px,6vw,72px) 120px}
+#reader .rt-pgl{color:var(--rp-mut)}
+#reader .rt-pgl::before,#reader .rt-pgl::after{border-top-color:var(--rp-div)}
+#reader .rt-empty,#reader .rt-more{color:var(--rp-mut)}
+#reader.rp-paper .rt-empty .ta{background:#F7F3EA;color:#23201B;border-color:#DCD4C3}
+#reader.rp-paper .rd-stage canvas,#reader.rp-paper .rd-stage iframe{filter:sepia(.18) brightness(.95)}
+#reader.rp-charcoal .rd-stage.inv canvas,#reader.rp-charcoal .rd-stage.inv iframe{filter:invert(.89) hue-rotate(180deg) brightness(.95)}
+#reader.rp-dim .rd-stage.inv canvas,#reader.rp-dim .rd-stage.inv iframe{filter:invert(.89) hue-rotate(180deg) brightness(.8)}
+#reader.rp-focus .rt-p{opacity:.45}
+#reader.rp-focus .rt-p:hover,#reader.rp-focus .rt-p.act,#reader.rp-focus .rt-p:focus{opacity:1}
+/* calm split: one quiet rule, draggable */
+.rt-drag{display:none;flex:none;width:9px;margin:0 -4px;cursor:col-resize;position:relative;z-index:3;touch-action:none}
+.rt-drag::after{content:"";position:absolute;left:4px;top:0;bottom:0;width:1px;background:var(--rp-div)}
+.rt-drag:hover::after,.rp-dragging .rt-drag::after{background:var(--line-strong)}
+#reader.tr-split .rt-drag{display:block}
+#reader.tr-split .rd-tr{flex:0 0 var(--rp-split,55%);border-left:0}
+#reader.rp-dragging{cursor:col-resize;user-select:none}
+#reader.rp-dragging iframe{pointer-events:none}
+/* quiet chrome next to prose */
+#reader .seg button.on{border-bottom-color:var(--ink-secondary)!important;color:var(--ink-primary)!important}
+#reader .rt-badge{color:var(--ink-secondary);border-color:var(--line-default)}
+#reader .rt-p.busy{border-left-color:var(--rp-mut)}
+.rp-aa{font-family:var(--font-serif);font-size:14px;letter-spacing:0}
+.rp-aa.on{background:var(--bg-hover)}
+.rp-grid{display:grid;grid-template-columns:120px minmax(0,1fr);gap:8px 14px;align-items:center}
+.rp-grid>small{font-family:var(--font-mono);font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink-muted)}
+.rp-grid .seg{flex-wrap:wrap}
+.rp-tg.on{color:var(--ink-primary);border-color:var(--line-strong)}
+@media (max-width:900px){#reader.tr-split .rd-tr{flex:1 1 auto}.rt-drag{display:none!important}}</style>
 <script>
 /* ---------- Global EN ⇄ MN language engine (stoa_lang_v1) ----------
    Translates the rendered UI layer only: text nodes + placeholder/title/aria-label.
@@ -2013,6 +2051,8 @@ const I18N = { mn: {
   'Open a page to translate.': 'Орчуулах хуудсаа нээ.', 'No extractable text on this page (scanned PDF) — paste text manually to translate': 'Энэ хуудаснаас текст гаргах боломжгүй (сканнердсан PDF) — орчуулахын тулд текстээ гараар буулга', 'Paste the English text of this page. Blank lines separate paragraphs.': 'Энэ хуудасны англи текстийг буулга. Хоосон мөр догол мөрийг тусгаарлана.', 'Save & translate': 'Хадгалаад орчуулах', 'Not translated yet.': 'Орчуулаагүй байна.', 'Edit saved': 'Засвар хадгалагдлаа', 'Already translated (cached)': 'Аль хэдийн орчуулсан (хадгалагдсан)', 'Translator settings saved': 'Орчуулагчийн тохиргоо хадгалагдлаа', 'Pick a range between': 'Хүрээ сонго:', 'Not a STOA reader translation pack': 'STOA уншигчийн орчуулгын багц биш',
   'Cannot reach Ollama (offline or blocked by CORS)': 'Ollama-д холбогдож чадсангүй (унтарсан эсвэл CORS хаасан)', 'No model selected': 'Загвар сонгоогүй', 'Ollama is running but has no models': 'Ollama ажиллаж байгаа ч загвар суулгаагүй', 'The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.': 'Хөтчийн өөрийн үзүүлэгч хуудасны текстийг өгдөггүй. PDF.js ачаалагдсан үед дахин нээ, эсвэл текстээ буулга.',
   'AI prompt': 'AI prompt', 'Translate with Claude / Gemini / ChatGPT': 'Claude / Gemini / ChatGPT-ээр орчуулах', 'best quality · text is sent to that service': 'хамгийн сайн чанар · текст тэр үйлчилгээ рүү очно', 'Copy prompt': 'Prompt хуулах', '2. Paste it into Claude, Gemini or ChatGPT. 3. Copy the whole reply and paste it below.': '2. Claude, Gemini эсвэл ChatGPT руу буулга. 3. Хариуг бүтнээр нь хуулж доор буулга.', 'Keep it to about 5 pages per message so the reply is not cut off.': 'Хариу тасрахгүйн тулд нэг удаад 5 орчим хуудас явуул.', 'Save translation': 'Орчуулга хадгалах', 'At most 15 pages per prompt': 'Нэг prompt-д дээд тал нь 15 хуудас', 'Prompt copied — paste it into Claude or Gemini': 'Prompt хуулагдлаа — Claude эсвэл Gemini руу буулга', 'Paste the AI reply first': 'Эхлээд AI-ийн хариуг буулга', 'No [pg#.p#] tags found in the pasted reply': 'Буулгасан хариунд [pg#.p#] шошго олдсонгүй',
+  'End of book': 'Номын төгсгөл', 'Go to this page': 'Энэ хуудас руу очих', 'Use the chapter arrows to reach this section': 'Энэ хэсэгт хүрэхийн тулд бүлгийн сумаар шилж',
+  'Reading surface': 'Унших гадаргуу', 'Reader only · the rest of STOA stays dark': 'Зөвхөн уншигч · STOA-гийн бусад хэсэг бараан хэвээр', 'Theme': 'Өнгө', 'Paper': 'Цаас', 'Charcoal': 'Нүүрсэн', 'Dim': 'Бүдэг', 'Font': 'Фонт', 'Sans (Clean)': 'Sans (цэвэр)', 'Serif (Book)': 'Serif (ном)', 'Size': 'Хэмжээ', 'Line height': 'Мөр хоорондын зай', 'Paragraph gap': 'Догол мөрийн зай', 'Compact': 'Нягт', 'Book': 'Ном', 'Airy': 'Сэвэлгэр', 'Line width': 'Мөрийн өргөн', 'Narrow': 'Нарийн', 'Optimal': 'Оновчтой', 'Wide': 'Өргөн', 'Paragraph Focus': 'Догол мөрт төвлөрөх',
   /* weekdays */
   'Mon': 'Да', 'Tue': 'Мя', 'Wed': 'Лх', 'Thu': 'Пү', 'Fri': 'Ба', 'Sat': 'Бя', 'Sun': 'Ня', 'MON': 'ДА', 'TUE': 'МЯ', 'WED': 'ЛХ', 'THU': 'ПҮ', 'FRI': 'БА', 'SAT': 'БЯ', 'SUN': 'НЯ'
 } };
@@ -2646,7 +2686,7 @@ function setLang(l) {
   </div>
   <div class="rd-body">
     <div class="rd-stage" id="rdStage"></div>
-    <section class="rd-tr" id="rdTr" hidden aria-label="Mongolian translation"></section>
+    <div class="rt-drag" id="rtDrag" title="Drag to resize · double-click to reset"></div> aria-label="Mongolian translation"></section>
     <button class="btn white rd-selbtn" id="rdSel" data-act="rd-sel-save" hidden>❝ Save as quote</button>
     <div class="dict" id="dictPop" role="dialog" aria-label="Dictionary" hidden></div>
     <button class="btn rd-chbtn top" id="rdChPrev" data-act="rd-ch" data-d="-1" hidden>↑ Previous chapter</button>
@@ -6623,7 +6663,7 @@ async function rtExtract(u) {
   if (u.kind === 'epub') {
     const sec = RD.ep.spine.get(u.n); if (!sec) return [];
     const el = await sec.load(RD.ep.load.bind(RD.ep)); const body = (el.querySelector && el.querySelector('body')) || el;
-    const out = lbBlocks(body); try { sec.unload(); } catch (e) { } return out;
+    const out = lbBlocks(body); try { sec.unload(); } catch (e) { } return rtReflow(out);
   }
   const page = await RD.doc.getPage(u.n), tc = await page.getTextContent(); try { page.cleanup(); } catch (e) { }
   const lines = []; let cur = null;
@@ -6647,7 +6687,7 @@ async function rtExtract(u) {
     buf = !buf ? l.t : /[A-Za-zА-Яа-я]-$/.test(buf) && /^[a-zа-я]/.test(l.t) ? buf.slice(0, -1) + l.t : buf + ' ' + l.t;
   });
   if (buf) paras.push(buf);
-  return paras;
+  return rtReflow(paras);
 }
 
 /* ---- Ollama chat, streamed ---- */
@@ -6712,7 +6752,7 @@ async function rtTranslate(u, opt = {}) {
     if (!/[A-Za-z]/.test(p.en)) { p.mn = p.en; continue; }
     while (RT.job && RT.job.paused && !RT.job.stop) await new Promise(r => setTimeout(r, 250));
     if (RT.job && RT.job.stop) break;
-    const slot = () => RT.unit && RT.unit.key === u.key ? document.querySelector(`#rtBody [data-i="${i}"]`) : null;
+    const slot = () => document.querySelector(`#rtBody [data-k="${u.key}"] [data-i="${i}"]`);
     const s0 = slot(); if (s0) s0.classList.add('busy');
     p.mn = await rtChat(p.en, txt => { const s = slot(); if (s) s.textContent = txt; }, RT.job && RT.job.ctl.signal);
     p.ed = false; rec.at = Date.now(); await rtPut(key, rec);
@@ -6790,22 +6830,59 @@ function rtPane() {
       <textarea class="ta rt-paste" id="rtAiReply" rows="5" placeholder="[pg4.p0] …"></textarea>
       <div class="rt-row"><span style="flex:1"></span><button class="btn sm white" data-act="rt" data-op="ai-paste">${t('Save translation')}</button></div></div>` : '';
   const head = `<div class="rt-h"><span class="rt-mono">${u ? esc(u.label) : '—'}</span>${rtDone(r) ? `<span class="rt-badge">MN CACHED${r.model ? ' · ' + esc(r.model) : ''}</span>` : r && r.paras && r.paras.some(x => x.mn) ? `<span class="rt-badge part">MN ${r.paras.filter(x => x.mn).length}/${r.paras.length}</span>` : ''}<span style="flex:1"></span>
-      <button class="btn icon" data-act="rt" data-op="font" data-d="-1" aria-label="Smaller text">A−</button><button class="btn icon" data-act="rt" data-op="font" data-d="1" aria-label="Larger text">A+</button>
+      <button class="btn sm rp-aa${RT.panel === 'type' ? ' on' : ''}" data-act="rt" data-op="type" title="Reading typography" aria-label="Reading typography">Aa</button>
       ${J && J.kind === 'page' ? `<button class="btn sm" data-act="rt" data-op="stop">${t('Stop')}</button>` : rtDone(r) ? `<button class="btn ghost sm" data-act="rt" data-op="retr"${J ? ' disabled' : ''}>${t('Re-translate Page')}</button>` : ''}</div>`;
   let body;
   if (!u) body = `<div class="rt-empty">${t('Open a page to translate.')}</div>`;
   else if (RT.loading) body = `<div class="rt-empty">…</div>`;
   else if (RT.noText || u.kind === 'native' && !(r && r.paras)) body = `<div class="rt-empty">${u.kind === 'native' ? t('The browser’s built-in viewer gives no access to page text. Reopen when PDF.js loads, or paste the text.') : t('No extractable text on this page (scanned PDF) — paste text manually to translate')}<textarea class="ta rt-paste" id="rtPaste" rows="7" placeholder="${t('Paste the English text of this page. Blank lines separate paragraphs.')}"></textarea><button class="btn sm white" data-act="rt" data-op="paste">${t('Save & translate')}</button></div>`;
   else if (!r || !r.paras) body = `<div class="rt-empty">${t('Not translated yet.')}<button class="btn sm white" data-act="rt" data-op="page"${J ? ' disabled' : ''}>${t('Translate Page')}</button></div>`;
-  else body = `<div class="rt-col" id="rtBody" data-noi18n style="font-size:${S2.font}px">${r.paras.map((x, i) => `<p class="rt-p${x.mn ? '' : ' todo'}${/^[^a-zа-я]{3,70}$/.test(x.en) && x.en === x.en.toUpperCase() ? ' head' : ''}" data-i="${i}" title="${esc(x.en.slice(0, 300))}" ${x.mn && !J ? 'contenteditable="true" spellcheck="false"' : ''}>${x.mn ? esc(x.mn) : `<span class="rt-src">${esc(x.en)}</span>`}</p>`).join('')}</div>`;
-  p.innerHTML = head + diag + set + bt + aip + `<div class="rt-scroll">${body}</div>`;
+  else body = `<div class="rt-col" id="rtBody" data-noi18n>${rtBlock(u, r, J)}</div><div class="rt-more" id="rtMore"></div>`;
+  p.innerHTML = head + diag + set + bt + aip + (RT.panel === 'type' ? rpDrawer() : '') + `<div class="rt-scroll" id="rtScroll">${body}</div>`;
+  RT.recs = {}; RT.chainEnd = false; RT.appending = false;
   const col = $('#rtBody');
-  if (col) col.addEventListener('focusout', async e => {
-    const el = e.target.closest('.rt-p[contenteditable]'); if (!el || !RT.rec) return;
-    const i = +el.dataset.i, v = el.innerText.trim(); if (!v || v === RT.rec.paras[i].mn) return;
-    RT.rec.paras[i].mn = v; RT.rec.paras[i].ed = true; RT.rec.at = Date.now(); await rtPut(rtKey(RT.unit), RT.rec); toast(t('Edit saved'));
+  if (col && r) {
+    RT.recs[u.key] = r; RT.chain = [u.n];
+    col.addEventListener('focusout', async e => {
+      const el = e.target.closest('.rt-p[contenteditable]'), blk = el && el.closest('.rt-pgb'); if (!blk) return;
+      const k = blk.dataset.k, rec = RT.recs[k], i = +el.dataset.i, v = el.innerText.trim(); if (!rec || !v || v === rec.paras[i].mn) return;
+      rec.paras[i].mn = v; rec.paras[i].ed = true; rec.at = Date.now(); await rtPut(RD.id + '|' + k, rec); toast(t('Edit saved'));
+    });
+    col.addEventListener('click', e => { const el = e.target.closest('.rt-p'); if (!el) return; col.querySelectorAll('.rt-p.act').forEach(x => x !== el && x.classList.remove('act')); el.classList.add('act'); });
+    const sc = $('#rtScroll'); sc.onscroll = rtOnScroll;
+    if (rtDone(r) && !J) setTimeout(rtFill, 0);
+  }  rtTool();
+}
+function rtBlock(u, r, J) {
+  return `<section class="rt-pgb" data-k="${u.key}" data-n="${u.n}"><div class="rt-pgl">${esc(u.label)}</div>${r.paras.map((x, i) => `<p class="rt-p${x.mn ? '' : ' todo'}${/^[^a-zа-я]{3,70}$/.test(x.en) && x.en === x.en.toUpperCase() ? ' head' : ''}" data-i="${i}" title="${esc(x.en.slice(0, 300))}" ${x.mn && !J ? 'contenteditable="true" spellcheck="false"' : ''}>${x.mn ? esc(rtMnFlow(x.mn)) : `<span class="rt-src">${esc(x.en)}</span>`}</p>`).join('')}</section>`;
+}
+const rtMax = () => RD.mode === 'epub' ? (RD.ep && RD.ep.spine ? RD.ep.spine.length - 1 : 0) : RD.pages || 1;
+async function rtAppendNext() {
+  if (RT.appending || RT.chainEnd || RT.job) return; RT.appending = true;
+  const col = $('#rtBody'), more = $('#rtMore'); if (!col || !RT.chain || !RT.chain.length) { RT.appending = false; return; }
+  const n = RT.chain[RT.chain.length - 1] + 1;
+  if (n > rtMax()) { RT.chainEnd = true; if (more) more.innerHTML = `<div class="rt-pgl">${t('End of book')}</div>`; RT.appending = false; return; }
+  const u = rtUnitAt(n), rec = await rtGet(rtKey(u));
+  if (!$('#rtBody') || col !== $('#rtBody')) { RT.appending = false; return; }
+  if (rec && rec.paras && rec.paras.some(p => p.mn)) { RT.recs[u.key] = rec; RT.chain.push(n); col.insertAdjacentHTML('beforeend', rtBlock(u, rec, RT.job)); }
+  else { RT.chainEnd = true; if (more) more.innerHTML = `<div class="rt-pgl">${esc(u.label)} · ${t('not translated yet')}</div><div class="rt-row" style="justify-content:center"><button class="btn sm" data-act="rt" data-op="goto" data-n="${n}">${t('Go to this page')}</button><button class="btn sm white" data-act="rt" data-op="goto-tr" data-n="${n}">${t('Translate Page')}</button></div>`; }
+  RT.appending = false;
+}
+/* keep loading while the column is shorter than the viewport, so short pages still scroll */
+async function rtFill() { const sc = $('#rtScroll'); for (let k = 0; k < 6 && sc && !RT.chainEnd && sc.scrollHeight <= sc.clientHeight + 300; k++) await rtAppendNext(); }
+function rtOnScroll() {
+  const sc = $('#rtScroll'); if (!sc) return;
+  if (sc.scrollTop + sc.clientHeight > sc.scrollHeight - 600) rtAppendNext();
+  if (RT.scT) return;
+  RT.scT = requestAnimationFrame(() => {
+    RT.scT = 0; const blocks = sc.querySelectorAll('.rt-pgb'), mark = sc.scrollTop + sc.clientHeight * .25; let cur = blocks[0];
+    blocks.forEach(b => { if (b.offsetTop <= mark) cur = b; });
+    if (!cur || !RT.unit || cur.dataset.k === RT.unit.key) return;
+    const n = +cur.dataset.n; RT.unit = rtUnitAt(n); RT.rec = RT.recs[cur.dataset.k] || RT.rec;
+    const lab = $('#rdTr .rt-h .rt-mono'); if (lab) lab.textContent = RT.unit.label;
+    if (RD.mode !== 'epub') { clearTimeout(RT.goT); RT.goT = setTimeout(() => { if (RT.unit && RT.unit.n === n && RD.n !== n) rdGo(n); }, 250); }
+    rtTool();
   });
-  rtTool();
 }
 function rtTool() {
   const b = $('#rtPageBtn'); if (!b) return;
@@ -6867,9 +6944,12 @@ async function rtOp(op, el) {
     case 'paste': {
       const txt = $('#rtPaste').value.trim(); if (!txt) { toast(t('Paste some text first')); return; }
       const paras = (/\n\s*\n/.test(txt) ? txt.split(/\n\s*\n/) : txt.split('\n')).map(s => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
-      await rtPut(rtKey(RT.unit), { paras: paras.map(en => ({ en, mn: '' })), model: '', at: Date.now(), manual: true });
+      await rtPut(rtKey(RT.unit), { paras: rtReflow(paras).map(en => ({ en, mn: '' })), model: '', at: Date.now(), manual: true });
       RT.noText = false; RT.rec = await rtGet(rtKey(RT.unit)); return rtRunPage(false);
     }
+    case 'goto': { const n = +el.dataset.n; if (RD.mode === 'epub') { toast(t('Use the chapter arrows to reach this section')); return; } rdGo(n); return; }
+    case 'goto-tr': { const n = +el.dataset.n; if (RD.mode !== 'epub') { rdGo(n); setTimeout(() => rtRunPage(false), 400); } return; }
+    case 'type': return rtShowPanel('type');
     case 'ai': return rtShowPanel('ai');
     case 'ai-copy': {
       const max = RD.mode === 'epub' ? RD.ep.spine.length : RD.pages, off = RD.mode === 'epub' ? 1 : 0;
@@ -6950,10 +7030,71 @@ async function rtAiApply(reply) {
   return { n, miss, pages: keys.length };
 }
 
+/* ---- Reader reading surface: themes + typography (stoa_reader_prefs_v1), scoped to #reader ---- */
+const RPK = 'stoa_reader_prefs_v1';
+const RP_FONT = { sans: '"Segoe UI", system-ui, -apple-system, sans-serif', serif: 'Cambria, Georgia, "Times New Roman", serif' };
+const RP_GAP = { compact: '1em', book: '1.5em', airy: '2em' }, RP_MEAS = { narrow: '54ch', optimal: '64ch', wide: '74ch' };
+const RP = (() => {
+  let s = {}; try { s = JSON.parse(localStorage.getItem(RPK) || '{}') || {}; } catch (e) { s = {}; }
+  return { theme: ['paper', 'charcoal', 'dim'].includes(s.theme) ? s.theme : 'charcoal', font: RP_FONT[s.font] ? s.font : 'sans', size: Math.min(22, Math.max(15, Math.round(+s.size) || 17)),
+    lh: ['1.5', '1.65', '1.75', '1.8', '2'].includes(String(s.lh)) ? String(s.lh) : '1.75', gap: RP_GAP[s.gap] ? s.gap : 'book', measure: RP_MEAS[s.measure] ? s.measure : 'optimal', focus: !!s.focus, split: Math.min(75, Math.max(30, +s.split || 55)) };
+})();
+function rpSave() { try { localStorage.setItem(RPK, JSON.stringify(RP)); } catch (e) { } }
+function rpApply() {
+  const r = $('#reader'); if (!r) return;
+  ['paper', 'charcoal', 'dim'].forEach(x => r.classList.toggle('rp-' + x, RP.theme === x)); r.classList.toggle('rp-focus', RP.focus);
+  const v = { '--rp-font': RP_FONT[RP.font], '--rp-size': RP.size + 'px', '--rp-lh': RP.lh, '--rp-gap': RP_GAP[RP.gap], '--rp-measure': RP_MEAS[RP.measure], '--rp-split': RP.split + '%' };
+  Object.entries(v).forEach(([k, x]) => r.style.setProperty(k, x));
+  $$('#rdTr [data-act="rp"][data-v]').forEach(b => b.classList.toggle('on', String(RP[b.dataset.k]) === b.dataset.v));
+  const s = $('#rpSize'); if (s) s.textContent = RP.size + 'px';
+  const f = $('#rpFocus'); if (f) { f.classList.toggle('on', RP.focus); f.textContent = RP.focus ? 'ON' : 'OFF'; }
+}
+function rpSet(k, v) {
+  if (k === 'size') RP.size = Math.min(22, Math.max(15, RP.size + +v)); else if (k === 'focus') RP.focus = !RP.focus; else RP[k] = v;
+  rpSave(); rpApply();
+}
+function rpDrawer() {
+  const seg = (k, o) => `<div class="seg">${o.map(([v, l]) => `<button type="button" data-act="rp" data-k="${k}" data-v="${v}" class="${String(RP[k]) === v ? 'on' : ''}">${l}</button>`).join('')}</div>`;
+  return `<div class="rt-drw"><div class="rt-dh">${t('Reading surface')}<small>${t('Reader only · the rest of STOA stays dark')}</small></div><div class="rp-grid">
+    <small>${t('Theme')}</small>${seg('theme', [['paper', t('Paper')], ['charcoal', t('Charcoal')], ['dim', t('Dim')]])}
+    <small>${t('Font')}</small>${seg('font', [['sans', t('Sans (Clean)')], ['serif', t('Serif (Book)')]])}
+    <small>${t('Size')}</small><div class="rt-row"><button class="btn icon" data-act="rp" data-k="size" data-d="-1" aria-label="Smaller text">−</button><span class="rt-mono" id="rpSize">${RP.size}px</span><button class="btn icon" data-act="rp" data-k="size" data-d="1" aria-label="Larger text">+</button></div>
+    <small>${t('Line height')}</small>${seg('lh', [['1.5', '1.5'], ['1.65', '1.65'], ['1.75', '1.75'], ['1.8', '1.8'], ['2', '2.0']])}
+    <small>${t('Paragraph gap')}</small>${seg('gap', [['compact', t('Compact')], ['book', t('Book')], ['airy', t('Airy')]])}
+    <small>${t('Line width')}</small>${seg('measure', [['narrow', t('Narrow')], ['optimal', t('Optimal')], ['wide', t('Wide')]])}
+    <small>${t('Paragraph Focus')}</small><div class="rt-row"><button type="button" class="btn sm rp-tg${RP.focus ? ' on' : ''}" id="rpFocus" data-act="rp" data-k="focus">${RP.focus ? 'ON' : 'OFF'}</button></div>
+  </div></div>`;
+}
+/* PDF hard-wrap sanitizer: joins lines/fragments that continue a sentence, keeps headings and dialogue starts */
+function rtReflow(paras) {
+  const isHead = s => s.length < 70 && /[A-ZА-ЯӨҮ]{3}/.test(s) && s === s.toUpperCase();
+  const out = [];
+  (paras || []).forEach(raw => {
+    const p = String(raw).replace(/\s*\n\s*/g, ' ').replace(/\s{2,}/g, ' ').trim(); if (!p) return;
+    const prev = out[out.length - 1];
+    if (prev && !isHead(prev) && !isHead(p) && !/[.!?…:;"”»)\]]$/.test(prev) && /^[a-zа-яөү(,;]/.test(p) && !/^[—–]/.test(p))
+      out[out.length - 1] = /[A-Za-z]-$/.test(prev) && /^[a-z]/.test(p) ? prev.slice(0, -1) + p : prev + ' ' + p;
+    else out.push(p);
+  });
+  return out;
+}
+/* Mongolian output: drop stray single breaks inside sentences, keep breaks before dialogue dashes */
+const rtMnFlow = s => String(s).replace(/\r/g, '').replace(/([^\n.!?…:"”»])\n(?![\n—–-])/g, '$1 ').replace(/\n{3,}/g, '\n\n').trim();
+function rpInitDrag() {
+  const h = $('#rtDrag'); if (!h || h._on) return; h._on = true;
+  h.addEventListener('pointerdown', e => {
+    e.preventDefault(); h.setPointerCapture(e.pointerId); const body = h.parentElement, r = body.getBoundingClientRect(); $('#reader').classList.add('rp-dragging');
+    const move = ev => { RP.split = Math.round(Math.min(75, Math.max(30, (r.right - ev.clientX) / r.width * 100))); $('#reader').style.setProperty('--rp-split', RP.split + '%'); };
+    const up = () => { h.removeEventListener('pointermove', move); h.removeEventListener('pointerup', up); $('#reader').classList.remove('rp-dragging'); rpSave(); if (RD.mode === 'pdfjs') rdRender(); };
+    h.addEventListener('pointermove', move); h.addEventListener('pointerup', up);
+  });
+  h.addEventListener('dblclick', () => { RP.split = 55; rpSave(); rpApply(); if (RD.mode === 'pdfjs') rdRender(); });
+}
+
 /* page changes in the reader → keep the MN pane on the same page */
 { const _rdBar = rdBar; rdBar = function () { _rdBar(); if (RD.id) { rtSync(); rtTool(); } }; }
 { const _close = closeReader; closeReader = function () { if (RT.job) { RT.job.stop = true; try { RT.job.ctl.abort(); } catch (e) { } } RT.unit = null; RT.rec = null; RT.panel = ''; RT.diag = null; _close(); }; }
-{ const _open = openReader; openReader = async function (id) { await _open(id); rtApplyMode(); }; }
+{ const _open = openReader; openReader = async function (id) { rpApply(); rpInitDrag(); await _open(id); rtApplyMode(); }; }
 
 /* ---------- Vault: local-first second brain (isolated state: stoa_vault_v1) ---------- */
 /* Multiple vaults: registry in stoa_vaults_meta. "default" (Main Vault) keeps the original key stoa_vault_v1; others use stoa_vault_<id>. */
@@ -9085,6 +9226,7 @@ const ACT = {
   'fa-sdel': el => { if (!confirm('Delete this session record?')) return; FA.sessions = FA.sessions.filter(s => s.id !== el.dataset.id); faSave(); renderExec(); },
   'dl': el => dlOp(el.dataset.op, el),
   'lang': el => setLang(el.dataset.v),
+  'rp': el => rpSet(el.dataset.k, el.dataset.k === 'size' ? el.dataset.d : el.dataset.v),
   'lb-open': () => lbShow(), 'lb': el => lbOp(el.dataset.op, el), 'rt': el => rtOp(el.dataset.op, el),
   'gl-open': () => glOpen(), 'gl-close': () => glOp('close'), 'gl-new': () => glOp('new'), 'gl-edit': el => glOp('edit', el), 'gl-cancel': () => glOp('cancel'), 'gl-save': () => glOp('save'), 'gl-del': el => glOp('del', el), 'gl-exp': () => glOp('exp'), 'gl-imp': () => glOp('imp'),
   'v-open': el => vOpen(el.dataset.id),

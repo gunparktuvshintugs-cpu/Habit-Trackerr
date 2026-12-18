@@ -2,7 +2,7 @@
    The page (index.html) is fetched network-first so updates arrive on the next
    open; everything else is served from cache. Your data never passes through
    here: it lives in this device's localStorage. Bump VERSION after an update. */
-const VERSION = 'stoa-v9';
+const VERSION = 'stoa-v11';
 const CORE = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './icon-maskable-512.png', './apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
